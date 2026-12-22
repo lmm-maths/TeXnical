@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxsingleapplication.cpp -->
+  <meta name="description" content="Implements the shared-memory election and framed local-socket IPC protocol backing LtxApplication.">
+  <title>LtxSingleApplication Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxSingleApplication</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxSingleApplication Class</h1>
+<!-- $$$LtxSingleApplication-brief -->
+<p>Implements the shared-memory election and framed local-socket IPC protocol backing <a href="ltxapplication.html" translate="no">LtxApplication</a>. <a href="#details">More...</a></p>
+<!-- @@@LtxSingleApplication -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxSingleApplication&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxsingleapplication-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#addAppData" translate="no">addAppData</a></b>(const int &amp;<i>data</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#appData" translate="no">appData</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#blockChecksum" translate="no">blockChecksum</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#connectToPrimary" translate="no">connectToPrimary</a></b>(int <i>millisecs</i>, int <i>connectionType</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#generateBlockServerName" translate="no">generateBlockServerName</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#initializeMemoryBlock" translate="no">initializeMemoryBlock</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#isFrameComplete" translate="no">isFrameComplete</a></b>(int *<i>socket</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#onConnectionEstablished" translate="no">onConnectionEstablished</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#onDataAvailable" translate="no">onDataAvailable</a></b>(int *<i>socket</i>, int <i>instanceId</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#primaryPid" translate="no">primaryPid</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#primaryUser" translate="no">primaryUser</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#readInitMessageBody" translate="no">readInitMessageBody</a></b>(int *<i>socket</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#startPrimary" translate="no">startPrimary</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#startSecondary" translate="no">startSecondary</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#writeAcknowledgement" translate="no">writeAcknowledgement</a></b>(int *<i>socket</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#writeConfirmedFrame" translate="no">writeConfirmedFrame</a></b>(int <i>millisecs</i>, const int &amp;<i>message</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#writeConfirmedMessage" translate="no">writeConfirmedMessage</a></b>(int <i>millisecs</i>, const int &amp;<i>message</i>, int <i>sendMode</i>)</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#getUsername" translate="no">getUsername</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxsingleapplication.html#randomSleep" translate="no">randomSleep</a></b>()</td></tr>
+</table></div>
+<!-- $$$LtxSingleApplication-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxSingleApplication encapsulates the low-level Qt IPC primitives required to enforce single-instance execution across Windows and Unix-like operating systems. It coordinates process roles via <code translate="no">QSharedMemory</code> guarded by a CRC-16 integrity checksum (<code translate="no">qChecksum()</code>), derives a collision-resistant local server name via <code translate="no">QCryptographicHash</code>, and implements a two-phase length-prefixed, acknowledgment-confirmed message protocol over <code translate="no">QLocalServer</code> and <code translate="no">QLocalSocket</code> using <code translate="no">QDataStream</code> (version <code translate="no">QDataStream::Qt_5_6</code>).</p>
+<p>The handshake and message exchange follow a strict four-stage state machine defined by ConnectionStage:</p>
+<ol class="1" type="1"><li>StageInitHeader: Reads an 8-byte <code translate="no">quint64</code> length prefix for the initialization frame and replies with a single-byte <code translate="no">'\n'</code> acknowledgment.</li>
+<li>StageInitBody: Validates the server name, ConnectionType, instance ID, and trailing CRC-16 checksum. Emits LtxApplication::instanceStarted() when applicable and replies with an acknowledgment.</li>
+<li>StageConnectedHeader: Reads an 8-byte <code translate="no">quint64</code> length prefix for a subsequent payload frame and replies with an acknowledgment.</li>
+<li>StageConnectedBody: Reads the complete payload, emits <a href="ltxapplication.html#messageReceived" translate="no">LtxApplication::messageReceived</a>(), replies with an acknowledgment, and transitions back to StageConnectedHeader.</li>
+</ol>
+<div class="admonition note">
+<p><b>Note: </b>On Qt 6.3 and later, <a href="ltxsingleapplication.html#generateBlockServerName" translate="no">generateBlockServerName</a>() seeds the hash with the literal <code translate="no">&quot;SingleApplication&quot;</code> domain salt (and <code translate="no">&quot;LtxApplication&quot;</code> on earlier Qt versions) to maintain wire-level server-name derivation consistency. SHA-256 is used on Windows and Linux; MD5 is used on macOS to stay within platform Unix-domain socket path limits.</p>
+</div>
+</div>
+<p><b>See also </b><a href="ltxapplication.html" translate="no">LtxApplication</a>, <a href="https://doc.qt.io/qt/qsharedmemory.html" translate="no">QSharedMemory</a>, QLocalServer, and QLocalSocket.</p>
+<!-- @@@LtxSingleApplication -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$addAppData[overload1]$$$addAppDataconstint& -->
+<h3 class="fn" translate="no" id="addAppData"><span class="type">void</span> LtxSingleApplication::<span class="name">addAppData</span>(const <span class="type">int</span> &amp;<i>data</i>)</h3>
+<p>Appends <i translate="no">data</i> to the internal list of custom discriminator strings folded into the IPC server name by <a href="ltxsingleapplication.html#generateBlockServerName" translate="no">generateBlockServerName</a>().</p>
+<!-- @@@addAppData -->
+<!-- $$$appData[overload1]$$$appData -->
+<h3 class="fn" translate="no" id="appData"><span class="type">int</span> LtxSingleApplication::<span class="name">appData</span>() const</h3>
+<p>Returns the list of custom discriminator strings previously registered via <a href="ltxsingleapplication.html#addAppData" translate="no">addAppData</a>().</p>
+<!-- @@@appData -->
+<!-- $$$blockChecksum[overload1]$$$blockChecksum -->
+<h3 class="fn" translate="no" id="blockChecksum"><span class="type">int</span> LtxSingleApplication::<span class="name">blockChecksum</span>() const</h3>
+<p>Computes and returns the CRC-16 checksum (<code translate="no">qChecksum()</code>) over the <a href="ltxappinstanceinfo.html" translate="no">LtxAppInstanceInfo</a> header fields preceding <code translate="no">checksum</code>. The caller must hold the shared-memory lock while invoking this method.</p>
+<!-- @@@blockChecksum -->
+<!-- $$$connectToPrimary[overload1]$$$connectToPrimaryintint -->
+<h3 class="fn" translate="no" id="connectToPrimary"><span class="type">bool</span> LtxSingleApplication::<span class="name">connectToPrimary</span>(<span class="type">int</span> <i>millisecs</i>, <span class="type">int</span> <i>connectionType</i>)</h3>
+<p>Establishes a local-socket connection to the primary instance and transmits a checksum-verified initialization frame declaring <i translate="no">connectionType</i>.</p>
+<p>Retries with randomized backoff until connected or until <i translate="no">millisecs</i> milliseconds have elapsed. Returns <code translate="no">true</code> if the connection is established and the initialization frame is acknowledged; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@connectToPrimary -->
+<!-- $$$generateBlockServerName[overload1]$$$generateBlockServerName -->
+<h3 class="fn" translate="no" id="generateBlockServerName"><span class="type">void</span> LtxSingleApplication::<span class="name">generateBlockServerName</span>()</h3>
+<p>Computes and stores the URL-safe Base64-encoded IPC identifier in <code translate="no">appBlockServerName</code> (replacing <code translate="no">'/'</code> with <code translate="no">'_'</code>).</p>
+<p>The cryptographic digest incorporates the domain salt, application name, organization name and domain, optional <a href="ltxsingleapplication.html#appData" translate="no">appData</a>() strings, and&mdash;unless excluded by LtxApplication::Options&mdash;the application version and executable path (normalized to lowercase on Windows, or replaced by <code translate="no">APPIMAGE</code> when set on Linux). When LtxApplication::User is enabled, the current username is also included.</p>
+<!-- @@@generateBlockServerName -->
+<!-- $$$getUsername[overload1]$$$getUsername -->
+<h3 class="fn" translate="no" id="getUsername"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> LtxSingleApplication::<span class="name">getUsername</span>()</h3>
+<p>Returns the operating system username of the calling process.</p>
+<p>On Windows, queries <code translate="no">GetUserNameW()</code> and falls back to the <code translate="no">USERNAME</code> environment variable. On Unix platforms, queries <code translate="no">getpwuid()</code> for the effective user ID (<code translate="no">geteuid()</code>) and falls back to the <code translate="no">USER</code> environment variable.</p>
+<!-- @@@getUsername -->
+<!-- $$$initializeMemoryBlock[overload1]$$$initializeMemoryBlock -->
+<h3 class="fn" translate="no" id="initializeMemoryBlock"><span class="type">void</span> LtxSingleApplication::<span class="name">initializeMemoryBlock</span>() const</h3>
+<p>Resets the <a href="ltxappinstanceinfo.html" translate="no">LtxAppInstanceInfo</a> shared-memory block to a clean state with no primary owner, a secondary counter of <code translate="no">0</code>, an empty username, and a freshly computed checksum. The caller must hold the shared-memory lock.</p>
+<!-- @@@initializeMemoryBlock -->
+<!-- $$$isFrameComplete[overload1]$$$isFrameCompleteint* -->
+<h3 class="fn" translate="no" id="isFrameComplete"><span class="type">bool</span> LtxSingleApplication::<span class="name">isFrameComplete</span>(<span class="type">int</span> *<i>socket</i>)</h3>
+<p>Returns <code translate="no">true</code> if <i translate="no">socket</i> is tracked in <code translate="no">appConnectionMap</code> and has at least the expected frame length of bytes available for reading; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@isFrameComplete -->
+<!-- $$$onConnectionEstablished[overload1]$$$onConnectionEstablished -->
+<h3 class="fn" translate="no" id="onConnectionEstablished"><span class="type">void</span> LtxSingleApplication::<span class="name">onConnectionEstablished</span>()</h3>
+<p>Accepts the next pending connection from <code translate="no">appServer</code>, registers an <a href="ltxappconnectioninfo.html" translate="no">LtxAppConnectionInfo</a> entry initialized to StageInitHeader, and connects socket lifecycle and <code translate="no">readyRead()</code> signals to drive the framing state machine and automatic cleanup on disconnect.</p>
+<!-- @@@onConnectionEstablished -->
+<!-- $$$onDataAvailable[overload1]$$$onDataAvailableint*int -->
+<h3 class="fn" translate="no" id="onDataAvailable"><span class="type">void</span> LtxSingleApplication::<span class="name">onDataAvailable</span>(<span class="type">int</span> *<i>socket</i>, <span class="type">int</span> <i>instanceId</i>)</h3>
+<p>Reads a completed payload frame from <i translate="no">socket</i>, sends an acknowledgment byte, resets the connection stage to StageConnectedHeader, and emits <a href="ltxapplication.html#messageReceived" translate="no">LtxApplication::messageReceived</a>() with <i translate="no">instanceId</i> and the payload.</p>
+<!-- @@@onDataAvailable -->
+<!-- $$$primaryPid[overload1]$$$primaryPid -->
+<h3 class="fn" translate="no" id="primaryPid"><span class="type">int</span> LtxSingleApplication::<span class="name">primaryPid</span>() const</h3>
+<p>Locks the shared-memory segment, reads and returns the recorded primary process identifier, and releases the lock.</p>
+<!-- @@@primaryPid -->
+<!-- $$$primaryUser[overload1]$$$primaryUser -->
+<h3 class="fn" translate="no" id="primaryUser"><span class="type">int</span> LtxSingleApplication::<span class="name">primaryUser</span>() const</h3>
+<p>Locks the shared-memory segment, reads and returns the recorded primary username as a UTF-8 <a href="https://doc.qt.io/qt/qstring.html" translate="no">QString</a>, and releases the lock.</p>
+<!-- @@@primaryUser -->
+<!-- $$$randomSleep[overload1]$$$randomSleep -->
+<h3 class="fn" translate="no" id="randomSleep"><code class="details extra" translate="no">[static]</code> <span class="type">void</span> LtxSingleApplication::<span class="name">randomSleep</span>()</h3>
+<p>Suspends the calling thread for a pseudo-random interval between 8 ms and 17 ms inclusive to reduce contention during shared-memory election and local-socket connection retries.</p>
+<!-- @@@randomSleep -->
+<!-- $$$readInitMessageBody[overload1]$$$readInitMessageBodyint* -->
+<h3 class="fn" translate="no" id="readInitMessageBody"><span class="type">void</span> LtxSingleApplication::<span class="name">readInitMessageBody</span>(<span class="type">int</span> *<i>socket</i>)</h3>
+<p>Reads and validates the initialization frame from <i translate="no">socket</i> once complete.</p>
+<p>Verifies stream status, matching <code translate="no">appBlockServerName</code>, and CRC-16 checksum; closes <i translate="no">socket</i> if validation fails. On success, records the peer's <code translate="no">instanceId</code>, transitions the connection to StageConnectedHeader, emits LtxApplication::instanceStarted() when required by ConnectionType and LtxApplication::Options, and sends an acknowledgment byte.</p>
+<!-- @@@readInitMessageBody -->
+<!-- $$$startPrimary[overload1]$$$startPrimary -->
+<h3 class="fn" translate="no" id="startPrimary"><span class="type">void</span> LtxSingleApplication::<span class="name">startPrimary</span>()</h3>
+<p>Promotes this instance to primary ownership in the locked shared-memory block, removes any stale socket server with the same name, configures <code translate="no">QLocalServer</code> socket access permissions according to LtxApplication::User, starts listening on <code translate="no">appBlockServerName</code>, and connects <code translate="no">QLocalServer::newConnection()</code> to <a href="ltxsingleapplication.html#onConnectionEstablished" translate="no">onConnectionEstablished</a>().</p>
+<!-- @@@startPrimary -->
+<!-- $$$startSecondary[overload1]$$$startSecondary -->
+<h3 class="fn" translate="no" id="startSecondary"><span class="type">void</span> LtxSingleApplication::<span class="name">startSecondary</span>()</h3>
+<p>Increments the secondary instance counter in the locked shared-memory block, updates the block checksum, and assigns the resulting identifier to <code translate="no">appInstanceNumber</code>.</p>
+<!-- @@@startSecondary -->
+<!-- $$$writeAcknowledgement[overload1]$$$writeAcknowledgementint* -->
+<h3 class="fn" translate="no" id="writeAcknowledgement"><span class="type">void</span> LtxSingleApplication::<span class="name">writeAcknowledgement</span>(<span class="type">int</span> *<i>socket</i>)</h3>
+<p>Writes a single newline delimiter byte (<code translate="no">'\n'</code>) to <i translate="no">socket</i> to confirm receipt of a header or message frame.</p>
+<!-- @@@writeAcknowledgement -->
+<!-- $$$writeConfirmedFrame[overload1]$$$writeConfirmedFrameintconstint& -->
+<h3 class="fn" translate="no" id="writeConfirmedFrame"><span class="type">bool</span> LtxSingleApplication::<span class="name">writeConfirmedFrame</span>(<span class="type">int</span> <i>millisecs</i>, const <span class="type">int</span> &amp;<i>message</i>)</h3>
+<p>Writes <i translate="no">message</i> to <code translate="no">appSocket</code>, flushes the buffer, and waits up to <i translate="no">millisecs</i> milliseconds for a single-byte acknowledgment from the primary instance. Returns <code translate="no">true</code> if acknowledged; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@writeConfirmedFrame -->
+<!-- $$$writeConfirmedMessage[overload1]$$$writeConfirmedMessageintconstint&int -->
+<h3 class="fn" translate="no" id="writeConfirmedMessage"><span class="type">bool</span> LtxSingleApplication::<span class="name">writeConfirmedMessage</span>(<span class="type">int</span> <i>millisecs</i>, const <span class="type">int</span> &amp;<i>message</i>, <span class="type">int</span> <i>sendMode</i>)</h3>
+<p>Sends <i translate="no">message</i> prefixed with its 64-bit byte length using two acknowledgment-confirmed frames within a combined budget of <i translate="no">millisecs</i> milliseconds.</p>
+<p>If <i translate="no">sendMode</i> is LtxApplication::BlockUntilPrimaryExit, blocks after confirmation until the primary instance disconnects. Returns <code translate="no">true</code> if both header and payload frames are acknowledged; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@writeConfirmedMessage -->
+</div>
+</body>
+</html>

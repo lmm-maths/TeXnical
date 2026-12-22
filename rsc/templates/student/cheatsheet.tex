@@ -1,0 +1,38 @@
+\documentclass[8pt,landscape]{article}
+\usepackage[a4paper,landscape,margin=0.8cm]{geometry}
+\usepackage{amsmath,amssymb,multicol,tcolorbox,xcolor}
+
+\pagestyle{empty}
+\setlength{\columnsep}{0.4cm}
+\tcbset{colback=white,colframe=blue!55!black,boxrule=0.6pt,left=4pt,right=4pt,top=3pt,bottom=3pt,fonttitle=\bfseries\small}
+
+\begin{document}
+\begin{center}
+    {\large\bfseries [Course / Exam Formula Cheatsheet]} \quad {\small ([Name] — [Term])}
+\end{center}
+\vspace{-4pt}
+
+\begin{multicols*}{3}
+\begin{tcolorbox}[title={[Topic 1]}]
+    \begin{itemize}
+        \item Formula A: $a^2 + b^2 = c^2$
+        \item Formula B: $\int u\,dv = uv - \int v\,du$
+    \end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={[Topic 2]}]
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    \[
+        e^{i\pi} + 1 = 0
+    \]
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={[Topic 3]}]
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{tcolorbox}
+
+\begin{tcolorbox}[title={[Topic 4]}]
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{tcolorbox}
+\end{multicols*}
+\end{document}

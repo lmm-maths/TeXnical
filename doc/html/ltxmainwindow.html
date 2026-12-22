@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxmainwindow.cpp -->
+  <meta name="description" content="Provides the primary three-pane IDE window for TeXnical.">
+  <title>LtxMainWindow Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxMainWindow</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#protected-functions">Protected Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxMainWindow Class</h1>
+<!-- $$$LtxMainWindow-brief -->
+<p>Provides the primary three-pane IDE window for <a href="texnical-module.html" translate="no">TeXnical</a>. <a href="#details">More...</a></p>
+<!-- @@@LtxMainWindow -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxMainWindow&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxmainwindow-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxmainwindow.html#applyCommandLine" translate="no">applyCommandLine</a></b>(const LtxCommandLine::Result &amp;<i>cmd</i>)</td></tr>
+</table></div>
+<h2 id="protected-functions">Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxmainwindow.html#closeEvent" translate="no">closeEvent</a></b>(int *<i>event</i>) override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxmainwindow.html#eventFilter" translate="no">eventFilter</a></b>(int *<i>watched</i>, QEvent *<i>event</i>) override</td></tr>
+</table></div>
+<!-- $$$LtxMainWindow-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxMainWindow coordinates the project sidebar (<a href="ltxsidebar.html" translate="no">LtxSidebar</a>), optional symbol drawer (<a href="ltxsymboldrawer.html" translate="no">LtxSymbolDrawer</a>), tabbed editor stack (<a href="ltxstackedwidget.html" translate="no">LtxStackedWidget</a>) with inline find bar (<a href="ltxfindbar.html" translate="no">LtxFindBar</a>), log and project search drawer (<a href="ltxlogdrawer.html" translate="no">LtxLogDrawer</a>), and PDF preview pane (<a href="ltxpdfpane.html" translate="no">LtxPdfPane</a>). It also integrates compilation (<a href="ltxcompiler.html" translate="no">LtxCompiler</a>), automatic package installation (<a href="ltxpackagemanager.html" translate="no">LtxPackageManager</a>), local Git tracking (<a href="ltxgitmanager.html" translate="no">LtxGitManager</a>), per-project indexing (<a href="ltxprojectindexer.html" translate="no">LtxProjectIndexer</a>), session persistence, external file watching, the command palette (<a href="ltxcommandpalette.html" translate="no">LtxCommandPalette</a>), and wizard dialogs.</p>
+</div>
+<!-- @@@LtxMainWindow -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$applyCommandLine[overload1]$$$applyCommandLineconstLtxCommandLine::Result& -->
+<h3 class="fn" translate="no" id="applyCommandLine"><span class="type">void</span> LtxMainWindow::<span class="name">applyCommandLine</span>(const <span class="type"><a href="ltxcommandline-result.html" translate="no">LtxCommandLine::Result</a></span> &amp;<i>cmd</i>)</h3>
+<p>Applies the parsed command-line directives in <i translate="no">cmd</i> to this window.</p>
+<p>Raises and activates the window, applies optional theme and engine overrides, opens specified project directories and files (loading owning projects automatically when a file is outside currently open projects), populates piped standard input tabs when requested, and triggers optional auxiliary cleanup, compilation, or the package manager dialog.</p>
+<!-- @@@applyCommandLine -->
+<!-- $$$closeEvent[overload1]$$$closeEventint* -->
+<h3 class="fn" translate="no" id="closeEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxMainWindow::<span class="name">closeEvent</span>(<span class="type">int</span> *<i>event</i>)</h3>
+<!-- @@@closeEvent -->
+<!-- $$$eventFilter[overload1]$$$eventFilterint*QEvent* -->
+<h3 class="fn" translate="no" id="eventFilter"><code class="details extra" translate="no">[protected]</code> <span class="type">bool</span> LtxMainWindow::<span class="name">eventFilter</span>(<span class="type">int</span> *<i>watched</i>, <span class="type"><a href="https://doc.qt.io/qt/qevent.html" translate="no">QEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@eventFilter -->
+</div>
+</body>
+</html>

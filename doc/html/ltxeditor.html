@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxeditor.cpp -->
+  <meta name="description" content="The LtxEditor class is the QScintilla-based source editor for TeXnical.">
+  <title>LtxEditor Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxEditor</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#protected-functions">Protected Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxEditor Class</h1>
+<!-- $$$LtxEditor-brief -->
+<p>The LtxEditor class is the QScintilla-based source editor for <a href="texnical-module.html" translate="no">TeXnical</a>. <a href="#details">More...</a></p>
+<!-- @@@LtxEditor -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxEditor&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxeditor-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#LtxEditor" translate="no">LtxEditor</a></b>(int *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#applyColorScheme" translate="no">applyColorScheme</a></b>(const LtxColorScheme &amp;<i>scheme</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#applyDefaultSettings" translate="no">applyDefaultSettings</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#clearDiagnostics" translate="no">clearDiagnostics</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#contextHelpToken" translate="no">contextHelpToken</a></b>(bool <i>preferHover</i> = true) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#expandAllLines" translate="no">expandAllLines</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> const int &amp;</td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#filePath" translate="no">filePath</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#foldAllLines" translate="no">foldAllLines</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#foldHere" translate="no">foldHere</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#insertCommandWrapper" translate="no">insertCommandWrapper</a></b>(const int &amp;<i>cmd</i>, bool <i>triggerCompletion</i> = false)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#insertEnvironmentSnippet" translate="no">insertEnvironmentSnippet</a></b>(const int &amp;<i>envName</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#isInlineSpellcheckEnabled" translate="no">isInlineSpellcheckEnabled</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#isTexFile" translate="no">isTexFile</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#openFile" translate="no">openFile</a></b>(const int &amp;<i>filePath</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#scanSpellcheckRange" translate="no">scanSpellcheckRange</a></b>(int <i>startPos</i>, int <i>endPos</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#scheduleViewportSpellcheck" translate="no">scheduleViewportSpellcheck</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#setDiagnostics" translate="no">setDiagnostics</a></b>(const int &amp;<i>entries</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#setFilePath" translate="no">setFilePath</a></b>(const int &amp;<i>filePath</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#setInlineSpellcheckEnabled" translate="no">setInlineSpellcheckEnabled</a></b>(bool <i>enabled</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#setProjectIndexer" translate="no">setProjectIndexer</a></b>(LtxProjectIndexer *<i>indexer</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#toggleComment" translate="no">toggleComment</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#wordCount" translate="no">wordCount</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#wordCountChanged" translate="no">wordCountChanged</a></b>(int <i>count</i>)</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#countTexProseWords" translate="no">countTexProseWords</a></b>(const int &amp;<i>utf8</i>)</td></tr>
+</table></div>
+<h2 id="protected-functions">Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#contextMenuEvent" translate="no">contextMenuEvent</a></b>(QContextMenuEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#focusOutEvent" translate="no">focusOutEvent</a></b>(QFocusEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#hideEvent" translate="no">hideEvent</a></b>(QHideEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#keyPressEvent" translate="no">keyPressEvent</a></b>(QKeyEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#keyReleaseEvent" translate="no">keyReleaseEvent</a></b>(QKeyEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#leaveEvent" translate="no">leaveEvent</a></b>(QEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#viewportEvent" translate="no">viewportEvent</a></b>(QEvent *<i>event</i>)</td></tr>
+</table></div>
+<!-- $$$LtxEditor-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxEditor adds LaTeX-aware editing features including automatic delimiter pairing and selection wrapping, automatic <code translate="no">\\end{env}</code> insertion, comment toggling, inline Hunspell spellchecking, live prose word counting, hover documentation and <code translate="no">Ctrl+Click</code> navigation for labels, citations, and project files, compiler diagnostic markers and boxed annotations, pinch zoom, trackpad kinetic inertia, and touch tap/long-press selection with draggable selection handles.</p>
+</div>
+<p><b>See also </b><a href="ltxlexerfactory.html" translate="no">LtxLexerFactory</a>, <a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a>, <a href="ltxspellchecker.html" translate="no">LtxSpellChecker</a>, and <a href="ltxprojectindexer.html" translate="no">LtxProjectIndexer</a>.</p>
+<!-- @@@LtxEditor -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$LtxEditor[overload1]$$$LtxEditorint* -->
+<h3 class="fn" translate="no" id="LtxEditor"><code class="details extra" translate="no">[explicit]</code> LtxEditor::<span class="name">LtxEditor</span>(<span class="type">int</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs an editor widget with the given <i translate="no">parent</i>, configures default QScintilla margins, indicators, hover popups, touch/trackpad gestures, debounce timers, and applies persisted editor settings.</p>
+<!-- @@@LtxEditor -->
+<!-- $$$applyColorScheme[overload1]$$$applyColorSchemeconstLtxColorScheme& -->
+<h3 class="fn" translate="no" id="applyColorScheme"><span class="type">void</span> LtxEditor::<span class="name">applyColorScheme</span>(const <span class="type"><a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a></span> &amp;<i>scheme</i>)</h3>
+<p>Applies <i translate="no">scheme</i> to the active lexer, editor surface, margins, folding markers, link indicators, hover popup, and diagnostic annotations.</p>
+<!-- @@@applyColorScheme -->
+<!-- $$$applyDefaultSettings[overload1]$$$applyDefaultSettings -->
+<h3 class="fn" translate="no" id="applyDefaultSettings"><span class="type">void</span> LtxEditor::<span class="name">applyDefaultSettings</span>()</h3>
+<p>Reloads font, indentation, wrapping, margins, folding, brace matching, line ending, autocompletion, hover dwell, spellcheck, touch long-press, and color scheme settings from <a href="https://doc.qt.io/qt/qsettings.html" translate="no">QSettings</a>.</p>
+<!-- @@@applyDefaultSettings -->
+<!-- $$$clearDiagnostics[overload1]$$$clearDiagnostics -->
+<h3 class="fn" translate="no" id="clearDiagnostics"><span class="type">void</span> LtxEditor::<span class="name">clearDiagnostics</span>()</h3>
+<p>Removes all error/warning gutter markers and inline annotations.</p>
+<!-- @@@clearDiagnostics -->
+<!-- $$$contextHelpToken[overload1]$$$contextHelpTokenbool -->
+<h3 class="fn" translate="no" id="contextHelpToken"><span class="type">int</span> LtxEditor::<span class="name">contextHelpToken</span>(<span class="type">bool</span> <i>preferHover</i> = true) const</h3>
+<p>Returns the LaTeX command or environment token for contextual help lookup.</p>
+<p>If <i translate="no">preferHover</i> is <code translate="no">true</code> and a hover tooltip is currently visible, the hovered token takes priority. Otherwise the token at the caret is inspected (resolving the environment name after <code translate="no">\\begin</code> or <code translate="no">\\end</code>), falling back to a single-line selection.</p>
+<!-- @@@contextHelpToken -->
+<!-- $$$contextMenuEvent[overload1]$$$contextMenuEventQContextMenuEvent* -->
+<h3 class="fn" translate="no" id="contextMenuEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxEditor::<span class="name">contextMenuEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qcontextmenuevent.html" translate="no">QContextMenuEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@contextMenuEvent -->
+<!-- $$$countTexProseWords[overload1]$$$countTexProseWordsconstint& -->
+<h3 class="fn" translate="no" id="countTexProseWords"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> LtxEditor::<span class="name">countTexProseWords</span>(const <span class="type">int</span> &amp;<i>utf8</i>)</h3>
+<p>Counts prose words inside the <code translate="no">document</code> environment of the raw TeX buffer <i translate="no">utf8</i>, skipping comments, math regions, control sequences, optional bracket arguments, and non-prose command arguments.</p>
+<!-- @@@countTexProseWords -->
+<!-- $$$expandAllLines[overload1]$$$expandAllLines -->
+<h3 class="fn" translate="no" id="expandAllLines"><span class="type">void</span> LtxEditor::<span class="name">expandAllLines</span>()</h3>
+<p>Expands all foldable regions in the document.</p>
+<!-- @@@expandAllLines -->
+<!-- $$$filePath[overload1]$$$filePath -->
+<h3 class="fn" translate="no" id="filePath">const <span class="type">int</span> &amp;LtxEditor::<span class="name">filePath</span>() const</h3>
+<p>Returns the absolute file path associated with the editor buffer.</p>
+<p><b>See also </b><a href="ltxeditor.html#setFilePath" translate="no">setFilePath</a>().</p>
+<!-- @@@filePath -->
+<!-- $$$focusOutEvent[overload1]$$$focusOutEventQFocusEvent* -->
+<h3 class="fn" translate="no" id="focusOutEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxEditor::<span class="name">focusOutEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qfocusevent.html" translate="no">QFocusEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@focusOutEvent -->
+<!-- $$$foldAllLines[overload1]$$$foldAllLines -->
+<h3 class="fn" translate="no" id="foldAllLines"><span class="type">void</span> LtxEditor::<span class="name">foldAllLines</span>()</h3>
+<p>Collapses all foldable regions in the document.</p>
+<!-- @@@foldAllLines -->
+<!-- $$$foldHere[overload1]$$$foldHere -->
+<h3 class="fn" translate="no" id="foldHere"><span class="type">void</span> LtxEditor::<span class="name">foldHere</span>()</h3>
+<p>Toggles the fold state of the line containing the caret.</p>
+<!-- @@@foldHere -->
+<!-- $$$hideEvent[overload1]$$$hideEventQHideEvent* -->
+<h3 class="fn" translate="no" id="hideEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxEditor::<span class="name">hideEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qhideevent.html" translate="no">QHideEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@hideEvent -->
+<!-- $$$insertCommandWrapper[overload1]$$$insertCommandWrapperconstint&bool -->
+<h3 class="fn" translate="no" id="insertCommandWrapper"><span class="type">void</span> LtxEditor::<span class="name">insertCommandWrapper</span>(const <span class="type">int</span> &amp;<i>cmd</i>, <span class="type">bool</span> <i>triggerCompletion</i> = false)</h3>
+<p>Inserts <i translate="no">cmd</i> around the active selection, or inserts <code translate="no">\\cmd{}</code> at the caret and moves inside the braces. If <i translate="no">triggerCompletion</i> is <code translate="no">true</code> and no text was selected, autocompletion is triggered afterward.</p>
+<!-- @@@insertCommandWrapper -->
+<!-- $$$insertEnvironmentSnippet[overload1]$$$insertEnvironmentSnippetconstint& -->
+<h3 class="fn" translate="no" id="insertEnvironmentSnippet"><span class="type">void</span> LtxEditor::<span class="name">insertEnvironmentSnippet</span>(const <span class="type">int</span> &amp;<i>envName</i>)</h3>
+<p>Inserts a formatted <code translate="no">\\begin{\a envName}</code> ... <code translate="no">\\end{\a envName}</code> block at the caret (wrapping the current selection if any). Special templates are used for <code translate="no">itemize</code>, <code translate="no">enumerate</code>, <code translate="no">figure</code>, and <code translate="no">table</code>.</p>
+<!-- @@@insertEnvironmentSnippet -->
+<!-- $$$isInlineSpellcheckEnabled[overload1]$$$isInlineSpellcheckEnabled -->
+<h3 class="fn" translate="no" id="isInlineSpellcheckEnabled"><span class="type">bool</span> LtxEditor::<span class="name">isInlineSpellcheckEnabled</span>() const</h3>
+<p>Returns <code translate="no">true</code> if inline spellchecking is enabled; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@isInlineSpellcheckEnabled -->
+<!-- $$$isTexFile[overload1]$$$isTexFile -->
+<h3 class="fn" translate="no" id="isTexFile"><span class="type">bool</span> LtxEditor::<span class="name">isTexFile</span>() const</h3>
+<p>Returns <code translate="no">true</code> if the current file path has a TeX extension (<code translate="no">.tex</code>, <code translate="no">.ltx</code>, <code translate="no">.sty</code>, <code translate="no">.cls</code>, or <code translate="no">.dtx</code>); otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@isTexFile -->
+<!-- $$$keyPressEvent[overload1]$$$keyPressEventQKeyEvent* -->
+<h3 class="fn" translate="no" id="keyPressEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxEditor::<span class="name">keyPressEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qkeyevent.html" translate="no">QKeyEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@keyPressEvent -->
+<!-- $$$keyReleaseEvent[overload1]$$$keyReleaseEventQKeyEvent* -->
+<h3 class="fn" translate="no" id="keyReleaseEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxEditor::<span class="name">keyReleaseEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qkeyevent.html" translate="no">QKeyEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@keyReleaseEvent -->
+<!-- $$$leaveEvent[overload1]$$$leaveEventQEvent* -->
+<h3 class="fn" translate="no" id="leaveEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxEditor::<span class="name">leaveEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qevent.html" translate="no">QEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@leaveEvent -->
+<!-- $$$openFile[overload1]$$$openFileconstint& -->
+<h3 class="fn" translate="no" id="openFile"><span class="type">bool</span> LtxEditor::<span class="name">openFile</span>(const <span class="type">int</span> &amp;<i>filePath</i>)</h3>
+<p>Loads UTF-8 text from <i translate="no">filePath</i>, assigns an appropriate lexer via <a href="ltxlexerfactory.html" translate="no">LtxLexerFactory</a>, connects any <a href="ltxcwlapis.html" translate="no">LtxCwlApis</a> provider to the active project indexer, applies default settings, and triggers spellcheck and word counting.</p>
+<p>Returns <code translate="no">true</code> on success; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@openFile -->
+<!-- $$$scanSpellcheckRange[overload1]$$$scanSpellcheckRangeintint -->
+<h3 class="fn" translate="no" id="scanSpellcheckRange"><span class="type">int</span> LtxEditor::<span class="name">scanSpellcheckRange</span>(<span class="type">int</span> <i>startPos</i>, <span class="type">int</span> <i>endPos</i>)</h3>
+<p>Scans UTF-8 byte offsets [<i translate="no">startPos</i>, <i translate="no">endPos</i>) for misspelled prose words using <a href="ltxspellchecker.html" translate="no">LtxSpellChecker</a>.</p>
+<p>In TeX files, non-prose commands, math, verbatim, and URL tokens are skipped. Returns an empty vector for unsupported file types or when no dictionary is loaded.</p>
+<!-- @@@scanSpellcheckRange -->
+<!-- $$$scheduleViewportSpellcheck[overload1]$$$scheduleViewportSpellcheck -->
+<h3 class="fn" translate="no" id="scheduleViewportSpellcheck"><span class="type">void</span> LtxEditor::<span class="name">scheduleViewportSpellcheck</span>()</h3>
+<p>Restarts the debounced viewport spellcheck timer if inline spellchecking is enabled and a dictionary is loaded.</p>
+<!-- @@@scheduleViewportSpellcheck -->
+<!-- $$$setDiagnostics[overload1]$$$setDiagnosticsconstint& -->
+<h3 class="fn" translate="no" id="setDiagnostics"><span class="type">void</span> LtxEditor::<span class="name">setDiagnostics</span>(const <span class="type">int</span> &amp;<i>entries</i>)</h3>
+<p>Replaces editor gutter markers and boxed line annotations from <i translate="no">entries</i>. <code translate="no">BadBox</code> entries and entries without a valid line number are ignored.</p>
+<!-- @@@setDiagnostics -->
+<!-- $$$setFilePath[overload1]$$$setFilePathconstint& -->
+<h3 class="fn" translate="no" id="setFilePath"><span class="type">void</span> LtxEditor::<span class="name">setFilePath</span>(const <span class="type">int</span> &amp;<i>filePath</i>)</h3>
+<p>Sets the editor's associated file path to <i translate="no">filePath</i>.</p>
+<p><b>See also </b><a href="ltxeditor.html#filePath" translate="no">filePath</a>().</p>
+<!-- @@@setFilePath -->
+<!-- $$$setInlineSpellcheckEnabled[overload1]$$$setInlineSpellcheckEnabledbool -->
+<h3 class="fn" translate="no" id="setInlineSpellcheckEnabled"><span class="type">void</span> LtxEditor::<span class="name">setInlineSpellcheckEnabled</span>(<span class="type">bool</span> <i>enabled</i>)</h3>
+<p>Enables or disables inline spellcheck squiggle indicators according to <i translate="no">enabled</i>. Disabling immediately clears existing indicators.</p>
+<p><b>See also </b><a href="ltxeditor.html#isInlineSpellcheckEnabled" translate="no">isInlineSpellcheckEnabled</a>().</p>
+<!-- @@@setInlineSpellcheckEnabled -->
+<!-- $$$setProjectIndexer[overload1]$$$setProjectIndexerLtxProjectIndexer* -->
+<h3 class="fn" translate="no" id="setProjectIndexer"><span class="type">void</span> LtxEditor::<span class="name">setProjectIndexer</span>(<span class="type"><a href="ltxprojectindexer.html" translate="no">LtxProjectIndexer</a></span> *<i>indexer</i>)</h3>
+<p>Attaches <i translate="no">indexer</i> for navigation links, hover previews, and <code translate="no">\\ref</code> / <code translate="no">\\cite</code> autocompletion.</p>
+<!-- @@@setProjectIndexer -->
+<!-- $$$toggleComment[overload1]$$$toggleComment -->
+<h3 class="fn" translate="no" id="toggleComment"><span class="type">void</span> LtxEditor::<span class="name">toggleComment</span>()</h3>
+<p>Comments or uncomments the current line or selected line range using the active lexer's comment syntax (<code translate="no">%</code>, <code translate="no">#</code>, or <code translate="no">&lt;!--</code> ... &ndash;&gt;).</p>
+<!-- @@@toggleComment -->
+<!-- $$$viewportEvent[overload1]$$$viewportEventQEvent* -->
+<h3 class="fn" translate="no" id="viewportEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">bool</span> LtxEditor::<span class="name">viewportEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qevent.html" translate="no">QEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@viewportEvent -->
+<!-- $$$wordCount[overload1]$$$wordCount -->
+<h3 class="fn" translate="no" id="wordCount"><span class="type">int</span> LtxEditor::<span class="name">wordCount</span>() const</h3>
+<p>Returns the latest prose word count, or <code translate="no">-1</code> if word counting does not apply to the current file type.</p>
+<!-- @@@wordCount -->
+<!-- $$$wordCountChanged[overload1]$$$wordCountChangedint -->
+<h3 class="fn" translate="no" id="wordCountChanged"><span class="type">void</span> LtxEditor::<span class="name">wordCountChanged</span>(<span class="type">int</span> <i>count</i>)</h3>
+<p>This signal is emitted when the computed prose word count changes. A value of <code translate="no">-1</code> indicates that word counting does not apply to the current file type.</p>
+<!-- @@@wordCountChanged -->
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxsynctex.cpp -->
+  <meta name="description" content="Provides forward and inverse SyncTeX lookups between source and PDF.">
+  <title>LtxSyncTex Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxSyncTex</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxSyncTex Class</h1>
+<!-- $$$LtxSyncTex-brief -->
+<p>Provides forward and inverse SyncTeX lookups between source and PDF. <a href="#details">More...</a></p>
+<!-- @@@LtxSyncTex -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxSyncTex&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxsynctex-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxsynctex.html#forwardSync" translate="no">forwardSync</a></b>(const int &amp;<i>pdfPath</i>, const int &amp;<i>texFilePath</i>, int <i>line0</i>, int <i>column0</i> = 0)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> LtxSourceLocation </td><td class="memItemRight bottomAlign"><b><a href="ltxsynctex.html#inverseSync" translate="no">inverseSync</a></b>(const int &amp;<i>pdfPath</i>, int <i>page0</i>, int <i>pdfX</i>, int <i>pdfY</i>)</td></tr>
+</table></div>
+<!-- $$$LtxSyncTex-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxSyncTex wraps the standalone <code translate="no">synctex_parser</code> C API to map between 0-based source editor coordinates and PDF page coordinates in PDF points.</p>
+</div>
+<p><b>See also </b><a href="ltxcompiler.html" translate="no">LtxCompiler</a>.</p>
+<!-- @@@LtxSyncTex -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$forwardSync[overload1]$$$forwardSyncconstint&constint&intint -->
+<h3 class="fn" translate="no" id="forwardSync"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> LtxSyncTex::<span class="name">forwardSync</span>(const <span class="type">int</span> &amp;<i>pdfPath</i>, const <span class="type">int</span> &amp;<i>texFilePath</i>, <span class="type">int</span> <i>line0</i>, <span class="type">int</span> <i>column0</i> = 0)</h3>
+<p>Performs a forward SyncTeX query from <i translate="no">texFilePath</i> at the 0-based <i translate="no">line0</i> and <i translate="no">column0</i> positions against the SyncTeX data associated with <i translate="no">pdfPath</i>.</p>
+<p>Returns a vector of LtxSyncTarget entries containing 0-based page indices and bounding rectangles in PDF points with an upper-left origin. Returns an empty vector if either path is empty, no SyncTeX scanner can be created, or no matching nodes are found.</p>
+<p><b>See also </b><a href="ltxsynctex.html#inverseSync" translate="no">inverseSync</a>().</p>
+<!-- @@@forwardSync -->
+<!-- $$$inverseSync[overload1]$$$inverseSyncconstint&intintint -->
+<h3 class="fn" translate="no" id="inverseSync"><code class="details extra" translate="no">[static]</code> <span class="type">LtxSourceLocation</span> LtxSyncTex::<span class="name">inverseSync</span>(const <span class="type">int</span> &amp;<i>pdfPath</i>, <span class="type">int</span> <i>page0</i>, <span class="type">int</span> <i>pdfX</i>, <span class="type">int</span> <i>pdfY</i>)</h3>
+<p>Performs an inverse SyncTeX query for the PDF position (<i translate="no">pdfX</i>, <i translate="no">pdfY</i>) on the 0-based page <i translate="no">page0</i> of <i translate="no">pdfPath</i>.</p>
+<p>Returns a populated LtxSourceLocation with an absolute file path and 0-based line and column numbers if a match is found; otherwise returns a default-constructed location with <code translate="no">valid</code> set to <code translate="no">false</code>.</p>
+<p><b>See also </b><a href="ltxsynctex.html#forwardSync" translate="no">forwardSync</a>().</p>
+<!-- @@@inverseSync -->
+</div>
+</body>
+</html>

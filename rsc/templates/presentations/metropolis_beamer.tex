@@ -1,0 +1,38 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{metropolis} % Falls back cleanly to default if metropolis isn't installed
+\usepackage{booktabs}
+
+\title{[Presentation Title]}
+\subtitle{[Optional Subtitle]}
+\author{[Presenter Name]}
+\institute{[Institution / Organization]}
+\date{[Date]}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{Agenda}
+    \tableofcontents
+\end{frame}
+
+\section{[Section One]}
+\begin{frame}{[Key Slide Title]}
+    \begin{itemize}
+        \item Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+        \item Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    \end{itemize}
+\end{frame}
+
+\section{[Results]}
+\begin{frame}{[Summary Table]}
+    \begin{table}
+        \begin{tabular}{lcc}
+            \toprule
+            [Item] & [Before] & [After] \\
+            \midrule
+            [Metric 1] & 0.0 & 0.0 \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+\end{document}

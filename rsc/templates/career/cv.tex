@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{tabularx,hyperref}
+
+\setlength{\parindent}{0pt}
+\newcommand{\cvsec}[1]{\vspace{10pt}{\large\bfseries #1}\vspace{2pt}\hrule\vspace{5pt}}
+
+\begin{document}
+\begin{center}
+    {\LARGE\bfseries [Dr. First Last]}\\[4pt]
+    [Position Title], [Department] $\;\bullet\;$ [University Name] \\
+    \href{mailto:name@university.edu}{[name@university.edu]} $\;\bullet\;$ [ORCID / Website]
+\end{center}
+
+\cvsec{Education}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+    [2020--2024] & \textbf{Ph.D. in [Field]}, [University]. Thesis: \textit{[Title]}. \\
+    [2016--2020] & \textbf{B.S. in [Field]}, [University].
+\end{tabularx}
+
+\cvsec{Publications}
+\begin{enumerate}
+    \item \textbf{[Last, F.]}, [Coauthor, B.] ([Year]). [Article title]. \textit{[Journal]}, [Vol(Issue)], [Pages].
+\end{enumerate}
+
+\cvsec{Grants & Fellowships}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+    [Year] & [Grant Name], [Funding Agency] ([\$00,000]).
+\end{tabularx}
+
+\cvsec{Teaching Experience}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+    [Term Year] & [Instructor / TA], [Course Code: Course Title].
+\end{tabularx}
+
+\cvsec{Invited Talks & Conferences}
+\begin{itemize}
+    \item [Talk Title], [Conference / Seminar], [City, Year].
+\end{itemize}
+\end{document}

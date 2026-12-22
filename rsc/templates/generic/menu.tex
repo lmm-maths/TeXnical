@@ -1,0 +1,26 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{multicol,xcolor}
+
+\pagestyle{empty}
+\definecolor{menuGold}{HTML}{92400E}
+\newcommand{\menuitem}[3]{\noindent\textbf{#1} \dotfill \textbf{#3}\\{\small\itshape #2}\par\vspace{6pt}}
+
+\begin{document}
+\begin{center}
+    {\Huge\bfseries\color{menuGold} [Restaurant / Event Name]}\\[4pt]
+    {\itshape [Seasonal Menu / Program]}
+\end{center}
+\vspace{6pt}{\color{menuGold}\hrule height 1.2pt}\vspace{10pt}
+
+\begin{multicols}{2}
+\section*{\color{menuGold} Starters}
+\menuitem{[Dish Name 1]}{Lorem ipsum dolor sit amet, consectetur adipiscing elit.}{[\$0.00]}
+\menuitem{[Dish Name 2]}{Sed do eiusmod tempor incididunt ut labore.}{[\$0.00]}
+
+\columnbreak
+\section*{\color{menuGold} Mains}
+\menuitem{[Main Dish 1]}{Ut enim ad minim veniam, quis nostrud exercitation.}{[\$0.00]}
+\menuitem{[Main Dish 2]}{Duis aute irure dolor in reprehenderit in voluptate.}{[\$0.00]}
+\end{multicols}
+\end{document}

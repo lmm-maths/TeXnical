@@ -1,0 +1,44 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.2cm]{geometry}
+\usepackage{multicol,tikz,tcolorbox,xcolor}
+
+\pagestyle{empty}
+\definecolor{navy}{HTML}{0F172A}
+\definecolor{sky}{HTML}{0284C7}
+\tcbset{colback=white,colframe=sky,boxrule=1pt,fonttitle=\bfseries}
+
+\begin{document}
+\begin{tcolorbox}[colback=navy,colframe=navy,coltext=white]
+    {\Huge\bfseries [Infographic Headline]}\\[4pt]
+    {\large [Concise One-Line Takeaway or Subtitle]}
+\end{tcolorbox}
+
+\vspace{6pt}
+\begin{multicols}{3}
+\begin{tcolorbox}[title={[Metric 1]}]
+    {\Huge\bfseries\color{sky} [94\%]}\\[4pt]
+    Lorem ipsum dolor sit amet.
+\end{tcolorbox}
+\columnbreak
+\begin{tcolorbox}[title={[Metric 2]}]
+    {\Huge\bfseries\color{sky} [3.2x]}\\[4pt]
+    Consectetur adipiscing elit.
+\end{tcolorbox}
+\columnbreak
+\begin{tcolorbox}[title={[Metric 3]}]
+    {\Huge\bfseries\color{sky} [100\%]}\\[4pt]
+    Sed do eiusmod tempor.
+\end{tcolorbox}
+\end{multicols}
+
+\begin{tcolorbox}[title={[Visual Workflow / Timeline]}]
+\centering
+\begin{tikzpicture}[node distance=3.5cm]
+    \node[draw=sky,fill=sky!10,rounded corners,minimum width=2.8cm,minimum height=1cm] (a) {[Step 1]};
+    \node[draw=sky,fill=sky!10,rounded corners,minimum width=2.8cm,minimum height=1cm] (b) at (5,0) {[Step 2]};
+    \node[draw=sky,fill=sky!10,rounded corners,minimum width=2.8cm,minimum height=1cm] (c) at (10,0) {[Step 3]};
+    \draw[->,thick,sky] (a) -- (b);
+    \draw[->,thick,sky] (b) -- (c);
+\end{tikzpicture}
+\end{tcolorbox}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tcolorbox,xcolor}
+
+\definecolor{probBlue}{HTML}{1D4ED8}
+\newtcolorbox{problem}[1][]{colback=blue!4,colframe=probBlue,fonttitle=\bfseries,title={Problem #1}}
+\newtcolorbox{solution}{colback=gray!4,colframe=gray!50,fonttitle=\bfseries,title={Solution}}
+
+\begin{document}
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+    \textbf{[Course Code: Course Title]} & \textbf{[Student Name]} \\
+    [Assignment \# / Topic] & Student ID: [000000] \\
+    & Due: [Date]
+\end{tabular*}
+\vspace{4pt}\hrule\vspace{12pt}
+
+\begin{problem}[1]
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Compute or prove [statement].
+\end{problem}
+
+\begin{solution}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit:
+\[
+    x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+\]
+\end{solution}
+
+\begin{problem}[2]
+Consectetur adipiscing elit. Evaluate [expression].
+\end{problem}
+
+\begin{solution}
+[Write your solution here.]
+\end{solution}
+\end{document}

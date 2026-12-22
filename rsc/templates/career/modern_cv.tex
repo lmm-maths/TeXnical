@@ -1,0 +1,55 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.8cm]{geometry}
+\usepackage{tikz,tabularx,xcolor,hyperref}
+
+\pagestyle{empty}
+\definecolor{sidebarBg}{HTML}{1E293B}
+\definecolor{accent}{HTML}{0284C7}
+\newcommand{\skillbar}[2]{\textbf{#1}\\[2pt]
+\begin{tikzpicture}\fill[gray!30] (0,0) rectangle (4.2,0.16);\fill[accent] (0,0) rectangle (#2*4.2,0.16);\end{tikzpicture}\\[4pt]}
+
+\begin{document}
+\noindent
+\begin{minipage}[t]{0.31\textwidth}
+\vspace{0pt}
+\colorbox{sidebarBg}{%
+\begin{minipage}[t][26cm][t]{0.92\linewidth}
+\color{white}\vspace{8pt}
+\begin{center}
+    \begin{tikzpicture}
+        \draw[white,thick,fill=white!15] (0,0) circle (1.3cm);
+        \node[white] at (0,0) {\small [Photo]};
+    \end{tikzpicture}\\[8pt]
+    {\Large\bfseries [Full Name]}\\[4pt]
+    {\small\color{white!80} [Target Role / Title]}
+\end{center}
+\vspace{10pt}
+\textbf{CONTACT}\\[3pt]{\small [Phone]\\[2pt] [email@example.com]\\[2pt] [City, Country]}\\[12pt]
+\textbf{SKILLS}\\[4pt]
+{\small
+\skillbar{[Skill 1]}{0.9}
+\skillbar{[Skill 2]}{0.8}
+\skillbar{[Skill 3]}{0.75}
+}
+\textbf{LANGUAGES}\\[3pt]{\small [English (Native)]\\[2pt] [Language 2]}
+\end{minipage}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.66\textwidth}
+\vspace{6pt}
+{\color{accent}\Large\bfseries Profile}\\[2pt]\hrule\vspace{4pt}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+\vspace{10pt}
+{\color{accent}\Large\bfseries Experience}\\[2pt]\hrule\vspace{4pt}
+\textbf{[Role Title]} — \textit{[Company]} \hfill {\color{gray}[2023 -- Present]}
+\begin{itemize}
+    \item Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    \item Ut enim ad minim veniam, quis nostrud exercitation.
+\end{itemize}
+
+\vspace{10pt}
+{\color{accent}\Large\bfseries Education}\\[2pt]\hrule\vspace{4pt}
+\textbf{[Degree Name]} — \textit{[University]} \hfill {\color{gray}[2019 -- 2023]}
+\end{minipage}
+\end{document}

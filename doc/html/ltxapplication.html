@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxapplication.cpp -->
+  <meta name="description" content="Provides single-instance enforcement, inter-process messaging, and file-open event dispatch for TeXnical.">
+  <title>LtxApplication Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxApplication</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#protected-functions">Protected Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxApplication Class</h1>
+<!-- $$$LtxApplication-brief -->
+<p>Provides single-instance enforcement, inter-process messaging, and file-open event dispatch for <a href="texnical-module.html" translate="no">TeXnical</a>. <a href="#details">More...</a></p>
+<!-- @@@LtxApplication -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxApplication&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxapplication-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#LtxApplication" translate="no">LtxApplication</a></b>(int &amp;<i>argc</i>, char *[] <i>argv</i>, bool <i>allowSecondary</i> = false, int <i>options</i>, int <i>timeout</i> = 1000, const int &amp;<i>userData</i> = {})</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#dtor.LtxApplication" translate="no">~LtxApplication</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#currentUser" translate="no">currentUser</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#fileOpenRequested" translate="no">fileOpenRequested</a></b>(const int &amp;<i>filePath</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#instanceId" translate="no">instanceId</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#isPrimary" translate="no">isPrimary</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#isSecondary" translate="no">isSecondary</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#messageReceived" translate="no">messageReceived</a></b>(int <i>instanceId</i>, int <i>message</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#primaryPid" translate="no">primaryPid</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#primaryUser" translate="no">primaryUser</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#sendMessage" translate="no">sendMessage</a></b>(const int &amp;<i>message</i>, int <i>timeout</i> = 100, int <i>sendMode</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#sendMessage-1" translate="no">sendMessage</a></b>(int <i>message</i>, int <i>timeout</i> = 100, int <i>sendMode</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#takePendingOpenFiles" translate="no">takePendingOpenFiles</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#userData" translate="no">userData</a></b>() const</td></tr>
+</table></div>
+<h2 id="protected-functions">Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxapplication.html#event" translate="no">event</a></b>(QEvent *<i>event</i>)</td></tr>
+</table></div>
+<!-- $$$LtxApplication-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxApplication subclasses <a href="https://doc.qt.io/qt/qapplication.html" translate="no">QApplication</a> to enforce single-instance execution semantics via a shared-memory lock block (<code translate="no">QSharedMemory</code>) and a local domain socket server (<code translate="no">QLocalServer</code>) managed by <a href="ltxsingleapplication.html" translate="no">LtxSingleApplication</a>. When an instance starts, it derives a deterministic IPC key from the application metadata and selected Mode flags, acquires or attaches to the shared memory segment, and elects itself either the primary instance (listening for incoming connections) or a secondary instance.</p>
+<p>If <i translate="no">allowSecondary</i> is <code translate="no">false</code> and a primary instance is already active, the newly launched process transmits a <code translate="no">NewInstance</code> handshake to the primary instance and terminates immediately with exit code <code translate="no">0</code>. When <i translate="no">allowSecondary</i> is <code translate="no">true</code>, the secondary instance remains alive and may exchange framed messages with the primary instance via <a href="ltxapplication.html#sendMessage" translate="no">sendMessage</a>().</p>
+<div class="admonition note">
+<p><b>Note: </b>On Android and iOS (<code translate="no">Q_OS_ANDROID</code>, <code translate="no">Q_OS_IOS</code>), single-instance enforcement is unavailable; the constructor emits a warning and returns without initializing IPC resources.</p>
+</div>
+</div>
+<p><b>See also </b><a href="ltxsingleapplication.html" translate="no">LtxSingleApplication</a> and <a href="https://doc.qt.io/qt/qapplication.html" translate="no">QApplication</a>.</p>
+<!-- @@@LtxApplication -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$LtxApplication[overload1]$$$LtxApplicationint&char*[]boolintintconstint& -->
+<h3 class="fn" translate="no" id="LtxApplication"><code class="details extra" translate="no">[explicit]</code> LtxApplication::<span class="name">LtxApplication</span>(<span class="type">int</span> &amp;<i>argc</i>, <span class="type">char</span> *[] <i>argv</i>, <span class="type">bool</span> <i>allowSecondary</i> = false, <span class="type">int</span> <i>options</i>, <span class="type">int</span> <i>timeout</i> = 1000, const <span class="type">int</span> &amp;<i>userData</i> = {})</h3>
+<p>Constructs an LtxApplication object using command-line arguments <i translate="no">argc</i> and <i translate="no">argv</i>, configures application identity metadata, and initializes the single-instance coordination layer.</p>
+<p>If a primary instance is already running and <i translate="no">allowSecondary</i> is <code translate="no">false</code>, this constructor notifies the primary instance (waiting up to <i translate="no">timeout</i> milliseconds) and terminates the process with <code translate="no">::exit(0)</code>. If <i translate="no">allowSecondary</i> is <code translate="no">true</code>, this instance registers itself as a secondary instance and optionally notifies the primary instance when Mode::SecondaryNotification is set in <i translate="no">options</i>.</p>
+<p>If <i translate="no">userData</i> is non-empty, it is appended to the hash input used to generate the IPC server name so distinct application groups can run independently.</p>
+<div class="admonition warning">
+<p><b>Warning: </b>If the shared memory block cannot be created, attached, or locked, the process logs a critical error and terminates with <code translate="no">::exit(1)</code>.</p>
+</div>
+<div class="admonition note">
+<p><b>Note: </b>On Unix platforms, the constructor performs a transient attach-and-delete cycle prior to creation to reclaim stale System V / POSIX shared memory segments left behind by abnormal termination. If an existing block remains checksum-inconsistent for more than 5,000 ms, primary failure is assumed and the block is reinitialized.</p>
+</div>
+<!-- @@@LtxApplication -->
+<!-- $$$~LtxApplication[overload1]$$$~LtxApplication -->
+<h3 class="fn" translate="no" id="dtor.LtxApplication"><code class="details extra" translate="no">[noexcept]</code> LtxApplication::<span class="name">~LtxApplication</span>()</h3>
+<p>Destroys the <a href="ltxapplication.html" translate="no">LtxApplication</a> and releases its internal <a href="ltxsingleapplication.html" translate="no">LtxSingleApplication</a> coordinator. If this is the primary instance, the local socket server is closed and primary ownership flags in shared memory are cleared atomically under the shared-memory lock.</p>
+<!-- @@@~LtxApplication -->
+<!-- $$$currentUser[overload1]$$$currentUser -->
+<h3 class="fn" translate="no" id="currentUser"><span class="type">int</span> LtxApplication::<span class="name">currentUser</span>() const</h3>
+<p>Returns the operating system username of the current process as resolved by <a href="ltxsingleapplication.html#getUsername" translate="no">LtxSingleApplication::getUsername</a>().</p>
+<!-- @@@currentUser -->
+<!-- $$$event[overload1]$$$eventQEvent* -->
+<h3 class="fn" translate="no" id="event"><code class="details extra" translate="no">[protected]</code> <span class="type">bool</span> LtxApplication::<span class="name">event</span>(<span class="type"><a href="https://doc.qt.io/qt/qevent.html" translate="no">QEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@event -->
+<!-- $$$fileOpenRequested[overload1]$$$fileOpenRequestedconstint& -->
+<h3 class="fn" translate="no" id="fileOpenRequested"><span class="type">void</span> LtxApplication::<span class="name">fileOpenRequested</span>(const <span class="type">int</span> &amp;<i>filePath</i>)</h3>
+<p>This signal is emitted when the platform delivers a <code translate="no">QEvent::FileOpen</code> request for <i translate="no">filePath</i> while a receiver is connected.</p>
+<!-- @@@fileOpenRequested -->
+<!-- $$$instanceId[overload1]$$$instanceId -->
+<h3 class="fn" translate="no" id="instanceId"><span class="type">int</span> LtxApplication::<span class="name">instanceId</span>() const</h3>
+<p>Returns the numeric instance identifier assigned to this process. The primary instance is always assigned <code translate="no">0</code>; secondary instances receive monotonically incremented identifiers starting from <code translate="no">1</code>.</p>
+<!-- @@@instanceId -->
+<!-- $$$isPrimary[overload1]$$$isPrimary -->
+<h3 class="fn" translate="no" id="isPrimary"><span class="type">bool</span> LtxApplication::<span class="name">isPrimary</span>() const</h3>
+<p>Returns <code translate="no">true</code> if this process is the primary application instance holding the active <code translate="no">QLocalServer</code>; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@isPrimary -->
+<!-- $$$isSecondary[overload1]$$$isSecondary -->
+<h3 class="fn" translate="no" id="isSecondary"><span class="type">bool</span> LtxApplication::<span class="name">isSecondary</span>() const</h3>
+<p>Returns <code translate="no">true</code> if this process is a secondary application instance without an active <code translate="no">QLocalServer</code>; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@isSecondary -->
+<!-- $$$messageReceived[overload1]$$$messageReceivedintint -->
+<h3 class="fn" translate="no" id="messageReceived"><span class="type">void</span> LtxApplication::<span class="name">messageReceived</span>(<span class="type">int</span> <i>instanceId</i>, <span class="type">int</span> <i>message</i>)</h3>
+<p>This signal is emitted by the primary instance when a complete framed <i translate="no">message</i> is received from the secondary instance identified by <i translate="no">instanceId</i>.</p>
+<!-- @@@messageReceived -->
+<!-- $$$primaryPid[overload1]$$$primaryPid -->
+<h3 class="fn" translate="no" id="primaryPid"><span class="type">int</span> LtxApplication::<span class="name">primaryPid</span>() const</h3>
+<p>Returns the operating system process identifier (PID) of the currently registered primary instance, or <code translate="no">-1</code> if no primary instance is recorded in shared memory.</p>
+<!-- @@@primaryPid -->
+<!-- $$$primaryUser[overload1]$$$primaryUser -->
+<h3 class="fn" translate="no" id="primaryUser"><span class="type">int</span> LtxApplication::<span class="name">primaryUser</span>() const</h3>
+<p>Returns the operating system username recorded for the primary instance in shared memory.</p>
+<!-- @@@primaryUser -->
+<!-- $$$sendMessage[overload1]$$$sendMessageconstint&intint -->
+<h3 class="fn" translate="no" id="sendMessage"><span class="type">bool</span> LtxApplication::<span class="name">sendMessage</span>(const <span class="type">int</span> &amp;<i>message</i>, <span class="type">int</span> <i>timeout</i> = 100, <span class="type">int</span> <i>sendMode</i>)</h3>
+<p>Transmits <i translate="no">message</i> to the primary instance over the local socket, waiting up to <i translate="no">timeout</i> milliseconds for connection and acknowledgment frames.</p>
+<p>Returns <code translate="no">false</code> immediately if called on the primary instance or if connection to the primary instance fails. <i translate="no">sendMode</i> controls whether the call returns upon acknowledgment or blocks until the primary disconnects.</p>
+<p><b>See also </b><a href="ltxapplication.html#messageReceived" translate="no">messageReceived</a>().</p>
+<!-- @@@sendMessage -->
+<!-- $$$sendMessage$$$sendMessageintintint -->
+<h3 class="fn" translate="no" id="sendMessage-1"><span class="type">bool</span> LtxApplication::<span class="name">sendMessage</span>(<span class="type">int</span> <i>message</i>, <span class="type">int</span> <i>timeout</i> = 100, <span class="type">int</span> <i>sendMode</i>)</h3>
+<p>Encodes <i translate="no">message</i> as UTF-8 and forwards it to the primary instance with the given <i translate="no">timeout</i> in milliseconds and <i translate="no">sendMode</i>. Returns <code translate="no">true</code> if the message is delivered and acknowledged; otherwise returns <code translate="no">false</code>.</p>
+<div class="admonition auto"><p>This is an overloaded function.</p>
+</div><!-- @@@sendMessage -->
+<!-- $$$takePendingOpenFiles[overload1]$$$takePendingOpenFiles -->
+<h3 class="fn" translate="no" id="takePendingOpenFiles"><span class="type">int</span> LtxApplication::<span class="name">takePendingOpenFiles</span>()</h3>
+<p>Returns and clears the list of file paths received via <code translate="no">QEvent::FileOpen</code> before any receiver was connected to <a href="ltxapplication.html#fileOpenRequested" translate="no">fileOpenRequested</a>().</p>
+<!-- @@@takePendingOpenFiles -->
+<!-- $$$userData[overload1]$$$userData -->
+<h3 class="fn" translate="no" id="userData"><span class="type">int</span> LtxApplication::<span class="name">userData</span>() const</h3>
+<p>Returns the list of custom user data strings supplied during IPC name generation.</p>
+<!-- @@@userData -->
+</div>
+</body>
+</html>

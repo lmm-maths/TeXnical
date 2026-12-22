@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxcompiler.cpp -->
+  <meta name="description" content="Manages asynchronous LaTeX compilation using latexmk.">
+  <title>LtxCompiler Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxCompiler</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxCompiler Class</h1>
+<!-- $$$LtxCompiler-brief -->
+<p>Manages asynchronous LaTeX compilation using <code translate="no">latexmk</code>. <a href="#details">More...</a></p>
+<!-- @@@LtxCompiler -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxCompiler&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxcompiler-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#LtxCompiler" translate="no">LtxCompiler</a></b>(int *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#dtor.LtxCompiler" translate="no">~LtxCompiler</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#activeMainTex" translate="no">activeMainTex</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#cleanAux" translate="no">cleanAux</a></b>(const int &amp;<i>mainTexPath</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#compileFinished" translate="no">compileFinished</a></b>(bool <i>success</i>, int <i>exitCode</i>, const int &amp;<i>pdfPath</i>, const int &amp;<i>logPath</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#isRunning" translate="no">isRunning</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#outputReceived" translate="no">outputReceived</a></b>(const int &amp;<i>chunk</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#stop" translate="no">stop</a></b>()</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#bundledTexBinDir" translate="no">bundledTexBinDir</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxcompiler.html#findLatexmkExecutable" translate="no">findLatexmkExecutable</a></b>()</td></tr>
+</table></div>
+<!-- $$$LtxCompiler-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxCompiler wraps a <a href="https://doc.qt.io/qt/qprocess.html" translate="no">QProcess</a> configured to run <code translate="no">latexmk</code> with merged standard output and error channels. It resolves the TeX executable using the configured custom binary directory, system <code translate="no">PATH</code>, or the bundled TinyTeX distribution under <code translate="no">assets/texmf/</code>.</p>
+<p>Before invoking <code translate="no">latexmk</code>, LtxCompiler constructs a scoped process environment that prepends the resolved binary directory to <code translate="no">PATH</code> and sets <code translate="no">TEXMFHOME</code> when a user-writable package tree is active.</p>
+</div>
+<p><b>See also </b><a href="ltxlogparser.html" translate="no">LtxLogParser</a> and <a href="ltxpackagemanager.html" translate="no">LtxPackageManager</a>.</p>
+<!-- @@@LtxCompiler -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$LtxCompiler[overload1]$$$LtxCompilerint* -->
+<h3 class="fn" translate="no" id="LtxCompiler"><code class="details extra" translate="no">[explicit]</code> LtxCompiler::<span class="name">LtxCompiler</span>(<span class="type">int</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs a compiler object with the given <i translate="no">parent</i>.</p>
+<!-- @@@LtxCompiler -->
+<!-- $$$~LtxCompiler[overload1]$$$~LtxCompiler -->
+<h3 class="fn" translate="no" id="dtor.LtxCompiler"><code class="details extra" translate="no">[noexcept]</code> LtxCompiler::<span class="name">~LtxCompiler</span>()</h3>
+<p>Destroys the compiler object and requests termination of any running process via <a href="ltxcompiler.html#stop" translate="no">stop</a>().</p>
+<!-- @@@~LtxCompiler -->
+<!-- $$$activeMainTex[overload1]$$$activeMainTex -->
+<h3 class="fn" translate="no" id="activeMainTex"><span class="type">int</span> LtxCompiler::<span class="name">activeMainTex</span>() const</h3>
+<p>Returns the absolute path of the main <code translate="no">.tex</code> file associated with the most recent compile() or <a href="ltxcompiler.html#cleanAux" translate="no">cleanAux</a>() call, or an empty string if none has been started.</p>
+<!-- @@@activeMainTex -->
+<!-- $$$bundledTexBinDir[overload1]$$$bundledTexBinDir -->
+<h3 class="fn" translate="no" id="bundledTexBinDir"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> LtxCompiler::<span class="name">bundledTexBinDir</span>()</h3>
+<p>Returns the absolute path to the bundled TeX binary directory for the current platform, or an empty string if the directory does not exist.</p>
+<!-- @@@bundledTexBinDir -->
+<!-- $$$cleanAux[overload1]$$$cleanAuxconstint& -->
+<h3 class="fn" translate="no" id="cleanAux"><span class="type">bool</span> LtxCompiler::<span class="name">cleanAux</span>(const <span class="type">int</span> &amp;<i>mainTexPath</i>)</h3>
+<p>Removes auxiliary build files generated for <i translate="no">mainTexPath</i> by running <code translate="no">latexmk -c</code>. Returns <code translate="no">true</code> if the process was started; otherwise returns <code translate="no">false</code>.</p>
+<p>Returns <code translate="no">false</code> if another process is currently running, <i translate="no">mainTexPath</i> is empty, or <code translate="no">latexmk</code> cannot be found.</p>
+<!-- @@@cleanAux -->
+<!-- $$$compileFinished[overload1]$$$compileFinishedboolintconstint&constint& -->
+<h3 class="fn" translate="no" id="compileFinished"><span class="type">void</span> LtxCompiler::<span class="name">compileFinished</span>(<span class="type">bool</span> <i>success</i>, <span class="type">int</span> <i>exitCode</i>, const <span class="type">int</span> &amp;<i>pdfPath</i>, const <span class="type">int</span> &amp;<i>logPath</i>)</h3>
+<p>This signal is emitted when a compilation run finishes. <i translate="no">success</i> is <code translate="no">true</code> if the process exited normally with <i translate="no">exitCode</i> equal to <code translate="no">0</code> and the output file at <i translate="no">pdfPath</i> exists; otherwise, <i translate="no">success</i> is <code translate="no">false</code>. <i translate="no">logPath</i> contains the expected path to the generated <code translate="no">.log</code> file.</p>
+<div class="admonition note">
+<p><b>Note: </b>This signal is not emitted when a clean operation initiated by <a href="ltxcompiler.html#cleanAux" translate="no">cleanAux</a>() finishes.</p>
+</div>
+<p><b>See also </b>compile() and compileStarted().</p>
+<!-- @@@compileFinished -->
+<!-- $$$findLatexmkExecutable[overload1]$$$findLatexmkExecutable -->
+<h3 class="fn" translate="no" id="findLatexmkExecutable"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> LtxCompiler::<span class="name">findLatexmkExecutable</span>()</h3>
+<p>Locates and returns the path to the <code translate="no">latexmk</code> executable, or an empty string if it cannot be found.</p>
+<p>The search checks the following locations in order:</p>
+<ol class="1" type="1"><li>The custom binary directory stored under <code translate="no">TeX/CustomBinDir</code>.</li>
+<li>The system <code translate="no">PATH</code>, if <code translate="no">TeX/PreferSystemTex</code> is enabled.</li>
+<li>The bundled binary directory returned by <a href="ltxcompiler.html#bundledTexBinDir" translate="no">bundledTexBinDir</a>().</li>
+<li>The system <code translate="no">PATH</code> as a final fallback.</li>
+</ol>
+<!-- @@@findLatexmkExecutable -->
+<!-- $$$isRunning[overload1]$$$isRunning -->
+<h3 class="fn" translate="no" id="isRunning"><span class="type">bool</span> LtxCompiler::<span class="name">isRunning</span>() const</h3>
+<p>Returns <code translate="no">true</code> if a compilation or clean process is currently running; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@isRunning -->
+<!-- $$$outputReceived[overload1]$$$outputReceivedconstint& -->
+<h3 class="fn" translate="no" id="outputReceived"><span class="type">void</span> LtxCompiler::<span class="name">outputReceived</span>(const <span class="type">int</span> &amp;<i>chunk</i>)</h3>
+<p>This signal is emitted whenever merged output data <i translate="no">chunk</i> is read from the running <code translate="no">latexmk</code> process, or when a process startup error occurs.</p>
+<!-- @@@outputReceived -->
+<!-- $$$stop[overload1]$$$stop -->
+<h3 class="fn" translate="no" id="stop"><span class="type">void</span> LtxCompiler::<span class="name">stop</span>()</h3>
+<p>Requests termination of the running process. If the process is still running after 1500 milliseconds, it is forcefully killed.</p>
+<p>Does nothing if <a href="ltxcompiler.html#isRunning" translate="no">isRunning</a>() returns <code translate="no">false</code>.</p>
+<!-- @@@stop -->
+</div>
+</body>
+</html>

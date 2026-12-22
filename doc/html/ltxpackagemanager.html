@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxpackagemanager.cpp -->
+  <meta name="description" content="Wraps tlmgr and mktexlsr to resolve and manage TeX Live packages.">
+  <title>LtxPackageManager Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxPackageManager</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxPackageManager Class</h1>
+<!-- $$$LtxPackageManager-brief -->
+<p>Wraps <code translate="no">tlmgr</code> and <code translate="no">mktexlsr</code> to resolve and manage TeX Live packages. <a href="#details">More...</a></p>
+<!-- @@@LtxPackageManager -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxPackageManager&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxpackagemanager-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#installFinished" translate="no">installFinished</a></b>(bool <i>success</i>, const int &amp;<i>installedPackages</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#installOutput" translate="no">installOutput</a></b>(const int &amp;<i>chunk</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#installPackages" translate="no">installPackages</a></b>(const int &amp;<i>packages</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#installStarted" translate="no">installStarted</a></b>(const int &amp;<i>packages</i>, const int &amp;<i>targetDir</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#installedListReady" translate="no">installedListReady</a></b>(const int &amp;<i>packages</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#listInstalled" translate="no">listInstalled</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#operationFinished" translate="no">operationFinished</a></b>(bool <i>success</i>, const int &amp;<i>summary</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#removePackages" translate="no">removePackages</a></b>(const int &amp;<i>packages</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#runMktexlsr" translate="no">runMktexlsr</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#searchPackages" translate="no">searchPackages</a></b>(const int &amp;<i>query</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#searchResultsReady" translate="no">searchResultsReady</a></b>(const int &amp;<i>packages</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#stop" translate="no">stop</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpackagemanager.html#updateAll" translate="no">updateAll</a></b>()</td></tr>
+</table></div>
+<!-- $$$LtxPackageManager-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxPackageManager runs <code translate="no">tlmgr</code> and <code translate="no">mktexlsr</code> asynchronously via <a href="https://doc.qt.io/qt/qprocess.html" translate="no">QProcess</a> to search for, install, remove, list, and update TeX Live packages. It supports installing directly into the bundled <code translate="no">texmf-dist</code> tree (when writable), a user-writable tree under <a href="https://doc.qt.io/qt/qstandardpaths.html#StandardLocation-enum" translate="no">QStandardPaths::AppDataLocation</a>, or a custom directory configured in application settings.</p>
+<p>When operating on a non-bundled tree, LtxPackageManager automatically passes <code translate="no">--usermode --usertree</code> to <code translate="no">tlmgr</code> and initializes the user tree with <code translate="no">init-usertree</code> if <code translate="no">tlpkg/texlive.tlpdb</code> is absent.</p>
+</div>
+<p><b>See also </b><a href="ltxcompiler.html" translate="no">LtxCompiler</a> and <a href="ltxlogparser.html" translate="no">LtxLogParser</a>.</p>
+<!-- @@@LtxPackageManager -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$installFinished[overload1]$$$installFinishedboolconstint& -->
+<h3 class="fn" translate="no" id="installFinished"><span class="type">void</span> LtxPackageManager::<span class="name">installFinished</span>(<span class="type">bool</span> <i>success</i>, const <span class="type">int</span> &amp;<i>installedPackages</i>)</h3>
+<p>This signal is emitted when a resolve-and-install or direct install operation completes. <i translate="no">success</i> is <code translate="no">true</code> if the installation succeeded, and <i translate="no">installedPackages</i> contains the installed package names.</p>
+<!-- @@@installFinished -->
+<!-- $$$installOutput[overload1]$$$installOutputconstint& -->
+<h3 class="fn" translate="no" id="installOutput"><span class="type">void</span> LtxPackageManager::<span class="name">installOutput</span>(const <span class="type">int</span> &amp;<i>chunk</i>)</h3>
+<p>This signal is emitted when human-readable progress or error text <i translate="no">chunk</i> is produced by the package manager or its underlying subprocess.</p>
+<!-- @@@installOutput -->
+<!-- $$$installPackages[overload1]$$$installPackagesconstint& -->
+<h3 class="fn" translate="no" id="installPackages"><span class="type">void</span> LtxPackageManager::<span class="name">installPackages</span>(const <span class="type">int</span> &amp;<i>packages</i>)</h3>
+<p>Installs the deduplicated list of TeX Live <i translate="no">packages</i> directly into resolvedTargetDir(), initializing the user tree first if required.</p>
+<p>Does nothing if isBusy() is <code translate="no">true</code> or <i translate="no">packages</i> is empty. When installing into BundledTexmf, <code translate="no">mktexlsr</code> is run automatically after installation succeeds.</p>
+<p><b>See also </b>resolveAndInstall().</p>
+<!-- @@@installPackages -->
+<!-- $$$installStarted[overload1]$$$installStartedconstint&constint& -->
+<h3 class="fn" translate="no" id="installStarted"><span class="type">void</span> LtxPackageManager::<span class="name">installStarted</span>(const <span class="type">int</span> &amp;<i>packages</i>, const <span class="type">int</span> &amp;<i>targetDir</i>)</h3>
+<p>This signal is emitted when installation of <i translate="no">packages</i> into <i translate="no">targetDir</i> begins.</p>
+<!-- @@@installStarted -->
+<!-- $$$installedListReady[overload1]$$$installedListReadyconstint& -->
+<h3 class="fn" translate="no" id="installedListReady"><span class="type">void</span> LtxPackageManager::<span class="name">installedListReady</span>(const <span class="type">int</span> &amp;<i>packages</i>)</h3>
+<p>This signal is emitted when <a href="ltxpackagemanager.html#listInstalled" translate="no">listInstalled</a>() completes, providing <code translate="no">(name, description)</code> pairs in <i translate="no">packages</i>.</p>
+<!-- @@@installedListReady -->
+<!-- $$$listInstalled[overload1]$$$listInstalled -->
+<h3 class="fn" translate="no" id="listInstalled"><span class="type">void</span> LtxPackageManager::<span class="name">listInstalled</span>()</h3>
+<p>Queries the active TeX tree for installed packages using <code translate="no">tlmgr list --only-installed</code>.</p>
+<p>When complete, <a href="ltxpackagemanager.html#installedListReady" translate="no">installedListReady</a>() and <a href="ltxpackagemanager.html#operationFinished" translate="no">operationFinished</a>() are emitted. If a non-bundled tree has not yet been initialized, emits an empty list and returns immediately without starting a process.</p>
+<!-- @@@listInstalled -->
+<!-- $$$operationFinished[overload1]$$$operationFinishedboolconstint& -->
+<h3 class="fn" translate="no" id="operationFinished"><span class="type">void</span> LtxPackageManager::<span class="name">operationFinished</span>(<span class="type">bool</span> <i>success</i>, const <span class="type">int</span> &amp;<i>summary</i>)</h3>
+<p>This signal is emitted when a management operation such as <a href="ltxpackagemanager.html#listInstalled" translate="no">listInstalled</a>(), <a href="ltxpackagemanager.html#searchPackages" translate="no">searchPackages</a>(), <a href="ltxpackagemanager.html#removePackages" translate="no">removePackages</a>(), <a href="ltxpackagemanager.html#updateAll" translate="no">updateAll</a>(), or <a href="ltxpackagemanager.html#runMktexlsr" translate="no">runMktexlsr</a>() completes. <i translate="no">summary</i> contains a brief status message suitable for display.</p>
+<!-- @@@operationFinished -->
+<!-- $$$removePackages[overload1]$$$removePackagesconstint& -->
+<h3 class="fn" translate="no" id="removePackages"><span class="type">void</span> LtxPackageManager::<span class="name">removePackages</span>(const <span class="type">int</span> &amp;<i>packages</i>)</h3>
+<p>Removes the specified <i translate="no">packages</i> from the active TeX tree using <code translate="no">tlmgr remove --force</code>. Emits <a href="ltxpackagemanager.html#operationFinished" translate="no">operationFinished</a>() upon completion.</p>
+<!-- @@@removePackages -->
+<!-- $$$runMktexlsr[overload1]$$$runMktexlsr -->
+<h3 class="fn" translate="no" id="runMktexlsr"><span class="type">void</span> LtxPackageManager::<span class="name">runMktexlsr</span>()</h3>
+<p>Refreshes the TeX filename database by running <code translate="no">mktexlsr</code> against the active target directory. Emits <a href="ltxpackagemanager.html#operationFinished" translate="no">operationFinished</a>() upon completion.</p>
+<!-- @@@runMktexlsr -->
+<!-- $$$searchPackages[overload1]$$$searchPackagesconstint& -->
+<h3 class="fn" translate="no" id="searchPackages"><span class="type">void</span> LtxPackageManager::<span class="name">searchPackages</span>(const <span class="type">int</span> &amp;<i>query</i>)</h3>
+<p>Searches TeX Live globally for <i translate="no">query</i>. If <i translate="no">query</i> contains a period (<code translate="no">.</code>), a file search (<code translate="no">--file</code>) is performed; otherwise, a package name and description search is run.</p>
+<p>Results are delivered via <a href="ltxpackagemanager.html#searchResultsReady" translate="no">searchResultsReady</a>(), followed by <a href="ltxpackagemanager.html#operationFinished" translate="no">operationFinished</a>().</p>
+<!-- @@@searchPackages -->
+<!-- $$$searchResultsReady[overload1]$$$searchResultsReadyconstint& -->
+<h3 class="fn" translate="no" id="searchResultsReady"><span class="type">void</span> LtxPackageManager::<span class="name">searchResultsReady</span>(const <span class="type">int</span> &amp;<i>packages</i>)</h3>
+<p>This signal is emitted when <a href="ltxpackagemanager.html#searchPackages" translate="no">searchPackages</a>() completes, providing <code translate="no">(name, description)</code> pairs in <i translate="no">packages</i>.</p>
+<!-- @@@searchResultsReady -->
+<!-- $$$stop[overload1]$$$stop -->
+<h3 class="fn" translate="no" id="stop"><span class="type">void</span> LtxPackageManager::<span class="name">stop</span>()</h3>
+<p>Requests termination of the active subprocess and resets the internal step state to idle. If the subprocess is still running after 1500 milliseconds, it is forcefully killed.</p>
+<!-- @@@stop -->
+<!-- $$$updateAll[overload1]$$$updateAll -->
+<h3 class="fn" translate="no" id="updateAll"><span class="type">void</span> LtxPackageManager::<span class="name">updateAll</span>()</h3>
+<p>Updates installed TeX Live packages. In BundledTexmf mode, runs <code translate="no">tlmgr update --self --all</code>; otherwise, runs <code translate="no">tlmgr update --all</code> against the active user tree.</p>
+<!-- @@@updateAll -->
+</div>
+</body>
+</html>

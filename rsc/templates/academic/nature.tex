@@ -1,0 +1,40 @@
+\documentclass[9pt]{article}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage{multicol,booktabs,amsmath,xcolor,graphicx,hyperref}
+
+\definecolor{accent}{HTML}{1B4965}
+\setlength{\columnsep}{0.6cm}
+
+\begin{document}
+\noindent{\color{accent}\rule{\textwidth}{1.5pt}}\\[4pt]
+{\fontsize{18}{22}\selectfont\bfseries [Brief, High-Impact Scientific Title]}\\[6pt]
+{\normalsize [First Author]$^{1,\ast}$, [Second Author]$^{1,2}$, [Senior Author]$^{2}$}\\[4pt]
+{\footnotesize\color{gray} $^{1}$[Affiliation One] \quad $^{2}$[Affiliation Two] \quad $^{\ast}$Correspondence: [email@institution.edu]}\\[4pt]
+{\color{accent}\rule{\textwidth}{0.6pt}}
+
+\vspace{6pt}
+\noindent\textbf{Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.}
+\vspace{8pt}
+
+\begin{multicols}{2}
+\section*{Introduction}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit.
+
+\section*{Results}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\begin{center}
+    \small
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        [Condition] & [Mean] & [SD] \\
+        \midrule
+        [Control] & 0.00 & 0.00 \\
+        [Treatment] & 0.00 & 0.00 \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\section*{Discussion}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
+\end{multicols}
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+
+\title{\textbf{[Conference Paper Title: NeurIPS / ICML / ICLR Style]}}
+\author{
+  [Author One]\thanks{[Institution 1] — \texttt{[author1@example.edu]}} \quad
+  [Author Two]\thanks{[Institution 2] — \texttt{[author2@example.edu]}}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.
+\end{abstract}
+
+\section{Introduction}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\begin{itemize}
+    \item \textbf{[Contribution 1]:} Lorem ipsum dolor sit amet.
+    \item \textbf{[Contribution 2]:} Consectetur adipiscing elit.
+\end{itemize}
+
+\section{Method}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit:
+\begin{equation}
+    \mathcal{L}(\theta) = \mathbb{E}_{(x,y)\sim\mathcal{D}}\big[\ell(f_\theta(x), y)\big].
+\end{equation}
+
+\section{Experiments}
+\begin{table}[h]
+    \centering
+    \caption{[Benchmark Comparison on Dataset]}
+    \begin{tabular}{lccc}
+        \toprule
+        [Model] & [Params] & [Accuracy (\%)] & [Latency (ms)] \\
+        \midrule
+        [Baseline A] & 12.4M & 00.0 & 0.0 \\
+        [Baseline B] & 25.1M & 00.0 & 0.0 \\
+        \textbf{[Ours]} & 14.2M & \textbf{00.0} & \textbf{0.0} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Conclusion}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{document}

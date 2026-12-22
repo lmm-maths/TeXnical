@@ -1,0 +1,6 @@
+bin/*
+build/*
+scripts/*
+.qtcreator/*
+.vscode/*
+*.user

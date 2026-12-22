@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- TeXnical.qdoc -->
+  <meta name="description" content="The TeXnical module provides the core C++ foundation and user interface components for the TeXnical LaTeX IDE.">
+  <title>TeXnical API | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#namespaces">Namespaces</a></li>
+<li class="level1"><a href="#classes">Classes</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+<li class="level2"><a href="#the-architecture">The Architecture</a></li>
+<li class="level3"><a href="#application-lifecycle-and-ipc">Application Lifecycle and IPC</a></li>
+<li class="level3"><a href="#editor-lexers-and-language-services">Editor, Lexers, and Language Services</a></li>
+<li class="level3"><a href="#compilation-packages-and-synctex">Compilation, Packages, and SyncTeX</a></li>
+<li class="level3"><a href="#indexing-and-local-version-control">Indexing and Local Version Control</a></li>
+<li class="level2"><a href="#settings-and-persistence">Settings and Persistence</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">TeXnical API</h1>
+<!-- $$$TeXnical-brief -->
+<p>The TeXnical module provides the core C++ foundation and user interface components for the TeXnical LaTeX IDE. <a href="#details">More...</a></p>
+<!-- @@@TeXnical -->
+<h2 id="classes">Classes</h2>
+<div class="table"><table class="annotated">
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxaboutdialog.html">LtxAboutDialog</a></p></td><td class="tblDescr"><p>Creates an About dialog for the user to view</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxappconnectioninfo.html">LtxAppConnectionInfo</a></p></td><td class="tblDescr"><p>Tracks per-socket framing state on the primary instance's local server</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxappinstanceinfo.html">LtxAppInstanceInfo</a></p></td><td class="tblDescr"><p>Defines the fixed-layout shared memory coordination block</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxapplication.html">LtxApplication</a></p></td><td class="tblDescr"><p>Provides single-instance enforcement, inter-process messaging, and file-open event dispatch for TeXnical</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxbibapis.html">LtxBibApis</a></p></td><td class="tblDescr"><p>Context-aware autocompletion for BibTeX (.bib) files</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxbibentry.html">LtxBibEntry</a></p></td><td class="tblDescr"><p>Represents an indexed BibTeX or BibLaTeX bibliography entry</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxbiblexer.html">LtxBibLexer</a></p></td><td class="tblDescr"><p>Implements a syntax highlighter and folder for BibTeX (.bib) bibliography files</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxcolorscheme.html">LtxColorScheme</a></p></td><td class="tblDescr"><p>Defines syntax highlighting and editor UI color palettes and manages their persistence in application settings</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxcommandline.html">LtxCommandLine</a></p></td><td class="tblDescr"><p>Parses and serializes command-line arguments for TeXnical</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxcommandline-filetarget.html">LtxCommandLine::FileTarget</a></p></td><td class="tblDescr"><p>Represents a file argument with optional 1-based cursor coordinates</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxcommandline-result.html">LtxCommandLine::Result</a></p></td><td class="tblDescr"><p>Holds the complete parsed state of a command-line invocation</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxcommandpalette.html">LtxCommandPalette</a></p></td><td class="tblDescr"><p>Provides a frameless quick-open and command palette popup</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxcommandpalette-contextsnapshot.html">LtxCommandPalette::ContextSnapshot</a></p></td><td class="tblDescr"><p>Captures the IDE state used to populate command palette suggestions</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxcommandrefdialog.html">LtxCommandRefDialog</a></p></td><td class="tblDescr"><p>Offline reference browser for LaTeX commands and environments</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxcompiler.html">LtxCompiler</a></p></td><td class="tblDescr"><p>Manages asynchronous LaTeX compilation using latexmk</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxconfiglexer.html">LtxConfigLexer</a></p></td><td class="tblDescr"><p>Implements a syntax highlighter and folder for TeX and INI-style configuration files</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxcwlapis.html">LtxCwlApis</a></p></td><td class="tblDescr"><p>Context-aware autocompletion and call tips for LaTeX files using LtxCwlDatabase and LtxProjectIndexer</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxcwldatabase.html">LtxCwlDatabase</a></p></td><td class="tblDescr"><p>Read-only singleton database of LaTeX command scopes, roles, signatures, packages, environments, and hover documentation</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxdiffview.html">LtxDiffView</a></p></td><td class="tblDescr"><p>Displays a synchronized side-by-side diff view using QScintilla</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxeditor.html">LtxEditor</a></p></td><td class="tblDescr"><p>The QScintilla-based source editor for TeXnical</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxfigurewizarddialog.html">LtxFigureWizardDialog</a></p></td><td class="tblDescr"><p>Interactive wizard for generating LaTeX figure and image inclusion code</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxfilemodel.html">LtxFileModel</a></p></td><td class="tblDescr"><p>Extends QFileSystemModel to highlight the project's main TeX file</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxfiletree.html">LtxFileTree</a></p></td><td class="tblDescr"><p>Displays and manages the files and directories of the active project</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxfindbar.html">LtxFindBar</a></p></td><td class="tblDescr"><p>Provides an inline find-and-replace bar for the active LtxEditor</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxgeneralaction.html">LtxGeneralAction</a></p></td><td class="tblDescr"><p>Convenience QAction subclass with standardized object naming and menu setup</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxgeneralactiongroup.html">LtxGeneralActionGroup</a></p></td><td class="tblDescr"><p>Convenience QActionGroup subclass initialized from a list of actions</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxgeneralmenu.html">LtxGeneralMenu</a></p></td><td class="tblDescr"><p>Convenience QMenu subclass with standardized object naming and attachment</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxgitbisectstate.html">LtxGitBisectState</a></p></td><td class="tblDescr"><p>Tracks the state of an active binary-search bisect session</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxgitbranchinfo.html">LtxGitBranchInfo</a></p></td><td class="tblDescr"><p>Describes a local Git branch and whether it is the current HEAD</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxgitcommit.html">LtxGitCommit</a></p></td><td class="tblDescr"><p>Represents a commit entry returned by repository history queries</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxgitdifffileentry.html">LtxGitDiffFileEntry</a></p></td><td class="tblDescr"><p>Describes a file changed in a commit, including line statistics</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxgitdiffhunk.html">LtxGitDiffHunk</a></p></td><td class="tblDescr"><p>Represents a contiguous diff hunk and its constituent lines</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxgitdiffline.html">LtxGitDiffLine</a></p></td><td class="tblDescr"><p>Represents a single context, added, or deleted line within a diff hunk</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxgitdiffresult.html">LtxGitDiffResult</a></p></td><td class="tblDescr"><p>Holds the raw bytes, labels, and parsed hunks for a file comparison</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxgitfilestatus.html">LtxGitFileStatus</a></p></td><td class="tblDescr"><p>Describes the index and working tree status of a single file</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxgitgrephit.html">LtxGitGrepHit</a></p></td><td class="tblDescr"><p>Describes a single text or regular-expression match in a tracked file</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxgitmanager.html">LtxGitManager</a></p></td><td class="tblDescr"><p>Provides asynchronous, local-only Git operations powered by libgit2</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxgitrepoinfo.html">LtxGitRepoInfo</a></p></td><td class="tblDescr"><p>Holds metadata describing a discovered Git repository</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxgitstatussummary.html">LtxGitStatusSummary</a></p></td><td class="tblDescr"><p>Aggregates repository metadata, file statuses, and summary counts</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxgittaginfo.html">LtxGitTagInfo</a></p></td><td class="tblDescr"><p>Describes a Git tag and whether it uses the texnical/ snapshot prefix</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxhistorydialog.html">LtxHistoryDialog</a></p></td><td class="tblDescr"><p>Local Git history, staging, branching, search, and bisect interface</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxistlexer.html">LtxIstLexer</a></p></td><td class="tblDescr"><p>Implements a syntax highlighter for MakeIndex style (.ist) files</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxlabelentry.html">LtxLabelEntry</a></p></td><td class="tblDescr"><p>Represents an indexed LaTeX \label definition</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxlatexlexer.html">LtxLatexLexer</a></p></td><td class="tblDescr"><p>Implements a stateful syntax highlighter and folder for LaTeX source, class, and style files</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxlexerfactory.html">LtxLexerFactory</a></p></td><td class="tblDescr"><p>Constructs syntax lexers for project files and applies LtxColorScheme palettes uniformly across custom and built-in QScintilla lexers</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxlicensedialog.html">LtxLicenseDialog</a></p></td><td class="tblDescr"><p>Creates a License dialog for the user to view</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxlogdrawer.html">LtxLogDrawer</a></p></td><td class="tblDescr"><p>Provides a tabbed drawer for build diagnostics, raw logs, and project search</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxlogparser.html">LtxLogParser</a></p></td><td class="tblDescr"><p>Extracts diagnostics and missing-file references from TeX log files</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxlsrlexer.html">LtxLsRLexer</a></p></td><td class="tblDescr"><p>Implements a syntax highlighter and folder for Kpathsea ls-R filename database files</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxmainwindow.html">LtxMainWindow</a></p></td><td class="tblDescr"><p>Provides the primary three-pane IDE window for TeXnical</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxmenubar.html">LtxMenuBar</a></p></td><td class="tblDescr"><p>Defines the application menu bar, actions, and exclusive action groups</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxnolexer.html">LtxNoLexer</a></p></td><td class="tblDescr"><p>Plain-text lexer that applies base editor colors without syntax highlighting</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxoutlinetree.html">LtxOutlineTree</a></p></td><td class="tblDescr"><p>Displays a synchronized structural outline for the active editor</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxpackagedialog.html">LtxPackageDialog</a></p></td><td class="tblDescr"><p>Graphical interface for managing TeX packages and package storage locations</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxpackagemanager.html">LtxPackageManager</a></p></td><td class="tblDescr"><p>Wraps tlmgr and mktexlsr to resolve and manage TeX Live packages</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxpdfpane.html">LtxPdfPane</a></p></td><td class="tblDescr"><p>Combines the build toolbar and LtxPdfView preview pane</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxpdfview.html">LtxPdfView</a></p></td><td class="tblDescr"><p>Extends QPdfView with text selection, SyncTeX support, and gesture scrolling</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxpreferencesdialog.html">LtxPreferencesDialog</a></p></td><td class="tblDescr"><p>Categorized settings dialog for configuring TeXnical</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxprojectindexsnapshot.html">LtxProjectIndexSnapshot</a></p></td><td class="tblDescr"><p>Holds the result of an asynchronous full-project index scan</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxprojectindexer.html">LtxProjectIndexer</a></p></td><td class="tblDescr"><p>Indexes LaTeX labels and BibTeX entries across a project directory</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxsidebar.html">LtxSidebar</a></p></td><td class="tblDescr"><p>Hosts the project file browser and synchronized file outline</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxsingleapplication.html">LtxSingleApplication</a></p></td><td class="tblDescr"><p>Implements the shared-memory election and framed local-socket IPC protocol backing LtxApplication</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxsnippetentry.html">LtxSnippetEntry</a></p></td><td class="tblDescr"><p>Describes a built-in or user-defined LaTeX snippet</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxspellcheckdialog.html">LtxSpellCheckDialog</a></p></td><td class="tblDescr"><p>Interactive dialog for stepping through and correcting spelling issues in an LtxEditor</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxspellchecker.html">LtxSpellChecker</a></p></td><td class="tblDescr"><p>Wraps Hunspell to provide singleton spellchecking, suggestion lookup, session ignore lists, and persistent user dictionary management</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxstackedwidget.html">LtxStackedWidget</a></p></td><td class="tblDescr"><p>Manages per-project LtxTabWidget stacks alongside the welcome view</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxstatusbar.html">LtxStatusBar</a></p></td><td class="tblDescr"><p>Displays sidebar toggle, build status, cursor, word count, and encoding info</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxsymboldrawer.html">LtxSymbolDrawer</a></p></td><td class="tblDescr"><p>Provides a searchable drawer of LaTeX symbols and reusable snippets</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxsymbolentry.html">LtxSymbolEntry</a></p></td><td class="tblDescr"><p>Describes a LaTeX symbol displayed in the symbol drawer grid</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxsynctex.html">LtxSyncTex</a></p></td><td class="tblDescr"><p>Provides forward and inverse SyncTeX lookups between source and PDF</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxtabbar.html">LtxTabBar</a></p></td><td class="tblDescr"><p>Extends QTabBar with middle-click closing and a tab context menu</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxtabwidget.html">LtxTabWidget</a></p></td><td class="tblDescr"><p>Manages open LtxEditor tabs for a single project</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxtablewizarddialog.html">LtxTableWizardDialog</a></p></td><td class="tblDescr"><p>Interactive grid editor and previewer for generating LaTeX tables</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxtablewizarddialog-mergespan.html">LtxTableWizardDialog::MergeSpan</a></p></td><td class="tblDescr"><p>Struct records a horizontal \\multicolumn merge spanning multiple columns in a row</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxtemplatedialog.html">LtxTemplateDialog</a></p></td><td class="tblDescr"><p>Template gallery for creating new LaTeX projects or files</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxtemplateinfo.html">LtxTemplateInfo</a></p></td><td class="tblDescr"><p>Struct holds catalog metadata for a single built-in or user-imported LaTeX template</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxtikzwizarddialog.html">LtxTikzWizardDialog</a></p></td><td class="tblDescr"><p>Interactive wizard for generating TikZ diagrams, PGFPlots 2D plots, and LaTeX matrices</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxuserdictdialog.html">LtxUserDictDialog</a></p></td><td class="tblDescr"><p>Dialog for viewing, adding, and removing words in the persistent user spellcheck dictionary</p></td></tr>
+<tr class="odd topAlign"><td class="tblName" translate="no"><p><a href="ltxwelcomewidget.html">LtxWelcomeWidget</a></p></td><td class="tblDescr"><p>Displays the startup welcome card when no project is open</p></td></tr>
+<tr class="even topAlign"><td class="tblName" translate="no"><p><a href="ltxxmllexer.html">LtxXmlLexer</a></p></td><td class="tblDescr"><p>Implements a stateful syntax highlighter and folder for XML files</p></td></tr>
+</table></div>
+<!-- $$$TeXnical-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>TeXnical is an offline LaTeX integrated development environment built with C++ 17, CMake, and Qt 6 (<code translate="no">Widgets</code>, <code translate="no">Pdf</code>, <code translate="no">PdfWidgets</code>, <code translate="no">Concurrent</code>, <code translate="no">Network</code>). It internally uses Scintilla for editing, Hunspell for spellchecking, <code translate="no">libgit2</code> for local version control, and a standalone <code translate="no">synctex_parser</code> with <code translate="no">zlib</code> for dual source&ndash;PDF sync.</p>
+<p>All public types in this module are declared inside the <code translate="no">LaTeXnical</code> namespace (<code translate="no">LTX_NAMESPACE</code>) and follow the <code translate="no">Ltx</code> naming prefix. By default, the namespace is disabled. You can enable the namespace by uncommenting the <code translate="no">target_compile_definition</code> line in the project CMake file. (However, please don't do that, otherwise you'd be breaking QDoc. Unless would you enjoy our existing doc generated by our <code translate="no">qdoc...</code>)</p>
+<h3 id="the-architecture">The Architecture</h3>
+<p>TeXnical is organized into different subsystems that separate background services, document models, and widget composition, namely:</p>
+<h4 id="application-lifecycle-and-ipc">Application Lifecycle and IPC</h4>
+<ul>
+<li><a href="ltxapplication.html" translate="no">LtxApplication</a> subclasses <code translate="no">QApplication</code>, internally using <a href="ltxsingleapplication.html" translate="no">LtxSingleApplication</a>, to perform various application related jobs such as single app enforcement.</li>
+<li><a href="ltxcommandline.html" translate="no">LtxCommandLine</a> parses flags, <code translate="no">+&lt;line&gt;</code> and <code translate="no">:line[:col]</code> targets etc. You can summon <code translate="no">--help</code> for more.</li>
+<li><a href="ltxmainwindow.html" translate="no">LtxMainWindow</a> provides the main platform for interactions of any kind within the app. Note that due to single application and the inherent design, ideally only one main window should be present at any time during the program cycle.</li>
+</ul>
+<h4 id="editor-lexers-and-language-services">Editor, Lexers, and Language Services</h4>
+<ul>
+<li><a href="ltxeditor.html" translate="no">LtxEditor</a> inherits <code translate="no">QsciScintilla</code> with common features such as diagnostics annotations, (if the code compilation process fails), code folding (for supported languages only), inline spellchecking indicators (if misspelled), hover documentation, as well as word counting,</li>
+<li><a href="ltxlexerfactory.html" translate="no">LtxLexerFactory</a> helps select custom syntax lexers (<a href="ltxlatexlexer.html" translate="no">LtxLatexLexer</a>, <a href="ltxbiblexer.html" translate="no">LtxBibLexer</a>, <a href="ltxconfiglexer.html" translate="no">LtxConfigLexer</a>, <a href="ltxistlexer.html" translate="no">LtxIstLexer</a>, <a href="ltxlsrlexer.html" translate="no">LtxLsRLexer</a>, <a href="ltxxmllexer.html" translate="no">LtxXmlLexer</a>, and <a href="ltxnolexer.html" translate="no">LtxNoLexer</a>) using <a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a>. The choice of language is determined in a text-heuristic way.</li>
+<li><a href="ltxcwldatabase.html" translate="no">LtxCwlDatabase</a>, <a href="ltxcwlapis.html" translate="no">LtxCwlApis</a>, and <a href="ltxbibapis.html" translate="no">LtxBibApis</a> provide offline auto-completion and call tips backed by embedded CWL metadata (<code translate="no">:/docs/out_cwl.json</code> and <code translate="no">:/docs/out_docs.json</code>) and indexed bibliography entries.</li>
+<li><a href="ltxspellchecker.html" translate="no">LtxSpellChecker</a> loads Hunspell dictionary, plus provides user with custom dictionary management.</li>
+</ul>
+<h4 id="compilation-packages-and-synctex">Compilation, Packages, and SyncTeX</h4>
+<ul>
+<li><a href="ltxcompiler.html" translate="no">LtxCompiler</a> drives <code translate="no">pdfLaTeX</code>, <code translate="no">XeLaTeX</code>, <code translate="no">LuaLaTeX</code>, and <code translate="no">LaTeX</code> builds asynchronously and handles auxiliary file cleanup (via brutal deletion; will expand in the future).</li>
+<li><a href="ltxlogparser.html" translate="no">LtxLogParser</a>, <a href="ltxpackagemanager.html" translate="no">LtxPackageManager</a> and <a href="ltxsynctex.html" translate="no">LtxSyncTex</a> are helper classes.</li>
+</ul>
+<h4 id="indexing-and-local-version-control">Indexing and Local Version Control</h4>
+<ul>
+<li><a href="ltxprojectindexer.html" translate="no">LtxProjectIndexer</a> scans <code translate="no">.tex</code>, <code translate="no">.sty</code>, <code translate="no">.cls</code>, <code translate="no">.ltx</code>, and <code translate="no">.bib</code> files asynchronously, watches the project tree for updates, and supports debounced reindexing of unsaved buffers.</li>
+<li><a href="ltxgitmanager.html" translate="no">LtxGitManager</a> provides local Git operations via <code translate="no">libgit2</code>. It includes: discovery, <code translate="no">.gitignore</code> presets, staging, conflict resolution, commits, labeled and automatic snapshots, history, diffing, grep, branching, tagging, merging, rebasing, resetting, bisecting. Note that the absence of Git in end-users' computers are completely okay.</li>
+<li><a href="ltxdiffview.html" translate="no">LtxDiffView</a>: as the name suggests.</li>
+</ul>
+<p>Various common patterns such as kinetic scrolling or so are found in multiple places in the source code. They are worth taking a look at.</p>
+<h3 id="settings-and-persistence">Settings and Persistence</h3>
+<p>User preferences, session state, recent projects, custom shortcuts, recent symbols, and custom snippets are persisted via Qt's settings mechanism under organized groups such as <code translate="no">Editor</code>, <code translate="no">Build</code>, <code translate="no">TeX</code>, <code translate="no">Git</code>, <code translate="no">Tools</code>, <code translate="no">Session</code>, <code translate="no">Project</code>, <code translate="no">View</code>, <code translate="no">Window</code>, <code translate="no">Snippets</code>, and <code translate="no">Shortcuts</code>. You can take a look at your local directory (remember that TeXnical should store information only locally; ideally without Admin rights?)</p>
+</div>
+<!-- @@@TeXnical -->
+</body>
+</html>

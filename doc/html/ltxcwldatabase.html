@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxcwldatabase.cpp -->
+  <meta name="description" content="The LtxCwlDatabase class provides a read-only singleton database of LaTeX command scopes, roles, signatures, packages, environments, and hover documentation.">
+  <title>LtxCwlDatabase Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxCwlDatabase</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxCwlDatabase Class</h1>
+<!-- $$$LtxCwlDatabase-brief -->
+<p>The LtxCwlDatabase class provides a read-only singleton database of LaTeX command scopes, roles, signatures, packages, environments, and hover documentation. <a href="#details">More...</a></p>
+<!-- @@@LtxCwlDatabase -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxCwlDatabase&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxcwldatabase-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxcwldatabase.html#commandRoles" translate="no">commandRoles</a></b>(const int &amp;<i>cmd</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxcwldatabase.html#commandScope" translate="no">commandScope</a></b>(const int &amp;<i>cmd</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxcwldatabase.html#isKnownCommand" translate="no">isKnownCommand</a></b>(const int &amp;<i>cmd</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxcwldatabase.html#isMathEnvironment" translate="no">isMathEnvironment</a></b>(const int &amp;<i>envName</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxcwldatabase.html#isVerbatimEnvironment" translate="no">isVerbatimEnvironment</a></b>(const int &amp;<i>envName</i>) const</td></tr>
+</table></div>
+<!-- $$$LtxCwlDatabase-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>Data is loaded lazily from embedded JSON resources (<code translate="no">:/docs/out_cwl.json</code> and <code translate="no">:/docs/out_docs.json</code>), supplemented with built-in math/verbatim environment sets and fallback prose documentation for core commands.</p>
+</div>
+<p><b>See also </b><a href="ltxlatexlexer.html" translate="no">LtxLatexLexer</a>, <a href="ltxcwlapis.html" translate="no">LtxCwlApis</a>, and <a href="ltxcommandrefdialog.html" translate="no">LtxCommandRefDialog</a>.</p>
+<!-- @@@LtxCwlDatabase -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$commandRoles[overload1]$$$commandRolesconstint& -->
+<h3 class="fn" translate="no" id="commandRoles"><span class="type">int</span> LtxCwlDatabase::<span class="name">commandRoles</span>(const <span class="type">int</span> &amp;<i>cmd</i>) const</h3>
+<p>Returns the semantic role flags for <i translate="no">cmd</i>, or <code translate="no">RoleNone</code> if unknown or untagged.</p>
+<!-- @@@commandRoles -->
+<!-- $$$commandScope[overload1]$$$commandScopeconstint& -->
+<h3 class="fn" translate="no" id="commandScope"><span class="type">int</span> LtxCwlDatabase::<span class="name">commandScope</span>(const <span class="type">int</span> &amp;<i>cmd</i>) const</h3>
+<p>Returns the editing scope flags for <i translate="no">cmd</i>, or <code translate="no">ScopeNone</code> if unknown.</p>
+<!-- @@@commandScope -->
+<!-- $$$isKnownCommand[overload1]$$$isKnownCommandconstint& -->
+<h3 class="fn" translate="no" id="isKnownCommand"><span class="type">bool</span> LtxCwlDatabase::<span class="name">isKnownCommand</span>(const <span class="type">int</span> &amp;<i>cmd</i>) const</h3>
+<p>Returns <code translate="no">true</code> if <i translate="no">cmd</i> is present in the command scope table; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@isKnownCommand -->
+<!-- $$$isMathEnvironment[overload1]$$$isMathEnvironmentconstint& -->
+<h3 class="fn" translate="no" id="isMathEnvironment"><span class="type">bool</span> LtxCwlDatabase::<span class="name">isMathEnvironment</span>(const <span class="type">int</span> &amp;<i>envName</i>) const</h3>
+<p>Returns <code translate="no">true</code> if <i translate="no">envName</i> is a recognized LaTeX math environment; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@isMathEnvironment -->
+<!-- $$$isVerbatimEnvironment[overload1]$$$isVerbatimEnvironmentconstint& -->
+<h3 class="fn" translate="no" id="isVerbatimEnvironment"><span class="type">bool</span> LtxCwlDatabase::<span class="name">isVerbatimEnvironment</span>(const <span class="type">int</span> &amp;<i>envName</i>) const</h3>
+<p>Returns <code translate="no">true</code> if <i translate="no">envName</i> is treated as a verbatim or raw-content environment; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@isVerbatimEnvironment -->
+</div>
+</body>
+</html>

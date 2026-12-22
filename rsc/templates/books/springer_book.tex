@@ -1,0 +1,36 @@
+\documentclass[10pt]{book} % Or svmono if installed
+\usepackage[paperwidth=155mm,paperheight=235mm,margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{exercise}{Exercise}[chapter]
+
+\begin{document}
+\frontmatter
+\title{\textbf{[Springer-Style Mathematical Textbook Title]}}
+\author{[Author Name]}
+\date{[Year]}
+\maketitle
+\tableofcontents
+
+\mainmatter
+\chapter{[Foundations]}
+\section{[Preliminaries]}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+\begin{theorem}[Main Identity]
+For all $x \in \mathbb{R}$, [statement].
+\end{theorem}
+\begin{proof}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{proof}
+
+\section*{Problems}
+\begin{exercise}
+Prove that [claim].
+\end{exercise}
+\end{document}

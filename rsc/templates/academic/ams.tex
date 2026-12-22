@@ -1,0 +1,51 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[[Short Running Title]]{[Full Mathematical Paper Title]}
+\author{[Author Name]}
+\address{[Department of Mathematics, University, City, Country]}
+\email{[author@math.edu]}
+\subjclass[2020]{Primary [00A00]; Secondary [00B00]}
+\keywords{[Keyword 1], [Keyword 2]}
+
+\begin{document}
+
+\begin{abstract}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+\section{Main Results}
+\begin{definition}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Let $X$ be [space or object]. Then [statement of theorem].
+\end{theorem}
+
+\begin{proof}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit:
+\[
+    \sum_{n=1}^{\infty} a_n < \infty. \qedhere
+\]
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ref1} [A. Mathematician], \emph{[Paper or Book Title]}, [Publisher / Journal], [Year].
+\end{thebibliography}
+\end{document}

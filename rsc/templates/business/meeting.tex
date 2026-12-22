@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{booktabs,tabularx}
+
+\setlength{\parindent}{0pt}
+
+\begin{document}
+{\LARGE\bfseries Meeting Minutes: [Meeting Title]}\\[6pt]
+\begin{tabularx}{\textwidth}{@{}lXlX@{}}
+    \textbf{Date:} & [YYYY-MM-DD] & \textbf{Time:} & [00:00 -- 00:00] \\
+    \textbf{Location:} & [Room / Link] & \textbf{Facilitator:} & [Name] \\
+\end{tabularx}
+\vspace{6pt}\hrule\vspace{10pt}
+
+\textbf{Attendees:} [Name 1], [Name 2], [Name 3]
+
+\section*{Agenda & Discussion Notes}
+\begin{enumerate}
+    \item \textbf{[Agenda Item 1]:} Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    \item \textbf{[Agenda Item 2]:} Sed do eiusmod tempor incididunt ut labore.
+\end{enumerate}
+
+\section*{Action Items}
+\begin{tabularx}{\textwidth}{@{}Xll@{}}
+    \toprule
+    \textbf{Action Item} & \textbf{Owner} & \textbf{Deadline} \\
+    \midrule
+    [Task description] & [Name] & [YYYY-MM-DD] \\
+    [Task description] & [Name] & [YYYY-MM-DD] \\
+    \bottomrule
+\end{tabularx}
+\end{document}

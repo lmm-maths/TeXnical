@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxlogparser.cpp -->
+  <meta name="description" content="Extracts diagnostics and missing-file references from TeX log files.">
+  <title>LtxLogParser Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxLogParser</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxLogParser Class</h1>
+<!-- $$$LtxLogParser-brief -->
+<p>Extracts diagnostics and missing-file references from TeX log files. <a href="#details">More...</a></p>
+<!-- @@@LtxLogParser -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxLogParser&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxlogparser-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxlogparser.html#extractMissingFiles" translate="no">extractMissingFiles</a></b>(const int &amp;<i>rawBytes</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxlogparser.html#parseContent" translate="no">parseContent</a></b>(const int &amp;<i>rawBytes</i>, const int &amp;<i>projectDir</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxlogparser.html#parseFile" translate="no">parseFile</a></b>(const int &amp;<i>logPath</i>, const int &amp;<i>projectDir</i>)</td></tr>
+</table></div>
+<!-- $$$LtxLogParser-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxLogParser parses raw <code translate="no">.log</code> output produced by pdfTeX, XeTeX, or LuaTeX without using regular expressions. It unwraps 79-byte TeX line breaks and tracks the active source file stack using balanced parentheses in the log stream.</p>
+</div>
+<p><b>See also </b><a href="ltxcompiler.html" translate="no">LtxCompiler</a> and <a href="ltxpackagemanager.html" translate="no">LtxPackageManager</a>.</p>
+<!-- @@@LtxLogParser -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$extractMissingFiles[overload1]$$$extractMissingFilesconstint& -->
+<h3 class="fn" translate="no" id="extractMissingFiles"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> LtxLogParser::<span class="name">extractMissingFiles</span>(const <span class="type">int</span> &amp;<i>rawBytes</i>)</h3>
+<p>Scans <i translate="no">rawBytes</i> for missing-file errors and returns a deduplicated list of missing file names suitable for passing to LtxPackageManager::resolveAndInstall().</p>
+<p>The following error forms are recognized:</p>
+<ul>
+<li><code translate="no">! LaTeX Error: File `&lt;name&gt;' not found.</code></li>
+<li><code translate="no">! I can't find file `&lt;name&gt;'.</code></li>
+<li><code translate="no">Package biblatex Error: Style '&lt;style&gt;' not found.</code>, which is mapped to <code translate="no">&lt;style&gt;.bbx</code>.</li>
+<li><code translate="no">! Font ...=&lt;fontname&gt; ...: Metric (TFM) file not found.</code>, which is mapped to <code translate="no">&lt;fontname&gt;.tfm</code>.</li>
+</ul>
+<!-- @@@extractMissingFiles -->
+<!-- $$$parseContent[overload1]$$$parseContentconstint&constint& -->
+<h3 class="fn" translate="no" id="parseContent"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> LtxLogParser::<span class="name">parseContent</span>(const <span class="type">int</span> &amp;<i>rawBytes</i>, const <span class="type">int</span> &amp;<i>projectDir</i>)</h3>
+<p>Parses raw log data from <i translate="no">rawBytes</i> and returns a list of extracted LtxLogEntry diagnostics. Relative file paths are resolved against <i translate="no">projectDir</i>.</p>
+<p>The parser recognizes the following diagnostic formats:</p>
+<ul>
+<li><code translate="no">-file-line-error</code> entries of the form <code translate="no">&lt;path&gt;:&lt;line&gt;: &lt;message&gt;</code>.</li>
+<li>Classic TeX error lines prefixed with <code translate="no">&quot;! &quot;</code>, scanning forward up to eight lines for an <code translate="no">l.&lt;line&gt;</code> indicator.</li>
+<li>LaTeX, font, package, and class warnings, including indented continuation lines and trailing <code translate="no">&quot;on input line &lt;n&gt;&quot;</code> markers.</li>
+<li>Overfull and underfull <code translate="no">\hbox</code> and <code translate="no">\vbox</code> bad-box notices.</li>
+</ul>
+<p><b>See also </b><a href="ltxlogparser.html#parseFile" translate="no">parseFile</a>() and <a href="ltxlogparser.html#extractMissingFiles" translate="no">extractMissingFiles</a>().</p>
+<!-- @@@parseContent -->
+<!-- $$$parseFile[overload1]$$$parseFileconstint&constint& -->
+<h3 class="fn" translate="no" id="parseFile"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> LtxLogParser::<span class="name">parseFile</span>(const <span class="type">int</span> &amp;<i>logPath</i>, const <span class="type">int</span> &amp;<i>projectDir</i>)</h3>
+<p>Parses the TeX log file at <i translate="no">logPath</i> and returns a list of extracted LtxLogEntry diagnostics. Relative paths are resolved against <i translate="no">projectDir</i>.</p>
+<p>Returns an empty list if <i translate="no">logPath</i> cannot be opened for reading.</p>
+<p><b>See also </b><a href="ltxlogparser.html#parseContent" translate="no">parseContent</a>().</p>
+<!-- @@@parseFile -->
+</div>
+</body>
+</html>

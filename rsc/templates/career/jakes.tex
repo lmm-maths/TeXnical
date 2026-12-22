@@ -1,0 +1,43 @@
+\documentclass[letterpaper,10.5pt]{article}
+\usepackage[left=0.5in,right=0.5in,top=0.45in,bottom=0.45in]{geometry}
+\usepackage{tabularx,hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\ressection}[1]{\vspace{6pt}\textbf{\large\MakeUppercase{#1}}\vspace{2pt}\hrule\vspace{4pt}}
+
+\begin{document}
+\begin{center}
+    {\Huge\bfseries [First Last]}\\[4pt]
+    [Phone] $\;\vert\;$ \href{mailto:email@example.com}{[email@example.com]} $\;\vert\;$
+    \href{https://linkedin.com}{[linkedin.com/in/username]} $\;\vert\;$ \href{https://github.com}{[github.com/username]}
+\end{center}
+
+\ressection{Education}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+    \textbf{[University Name]} & [City, Country] \\
+    \textit{[B.S. in Computer Science]} & [Expected May 2027] \\
+\end{tabularx}
+
+\ressection{Experience}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+    \textbf{[Job Title]} & [Month Year -- Month Year] \\
+    \textit{[Company Name]} & [City, Country] \\
+\end{tabularx}
+\begin{itemize}
+    \item Lorem ipsum dolor sit amet, consectetur adipiscing elit; reduced latency by [X\%].
+    \item Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+\end{itemize}
+
+\ressection{Projects}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+    \textbf{[Project Name]} $|$ \textit{[C++, Qt, CMake]} & [Month Year] \\
+\end{tabularx}
+\begin{itemize}
+    \item Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{itemize}
+
+\ressection{Technical Skills}
+\textbf{Languages:} [C++, Python, TypeScript, LaTeX] \\
+\textbf{Frameworks & Tools:} [Qt, CMake, Git, Linux]
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,left=2cm,right=6.2cm,top=2cm,bottom=2cm,marginparwidth=4.6cm,marginparsep=0.6cm]{geometry}
+\usepackage{amsmath,amssymb,tcolorbox,xcolor}
+
+\newcommand{\cue}[1]{\marginpar{\footnotesize\color{teal!80!black}\textbf{#1}}}
+\newtcolorbox{keyidea}[1][Key Idea]{colback=teal!5,colframe=teal!60!black,fonttitle=\bfseries,title={#1}}
+
+\begin{document}
+\noindent{\LARGE\bfseries [Course: Lecture Topic]}\\[4pt]
+{\small\color{gray} [Course Code] \textbullet\ Lecturer: [Name] \textbullet\ Date: [YYYY-MM-DD]}
+\vspace{6pt}\hrule\vspace{10pt}
+
+\section*{1. [Main Section]}
+\cue{[Cue / Question 1]}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+\begin{keyidea}[Definition: Term]
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{keyidea}
+
+\cue{[Key Formula]}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+\vfill
+\begin{tcolorbox}[colback=gray!6,colframe=gray!50,title={\textbf{Lecture Summary}}]
+[Summarize the core takeaways of this lecture in 2--3 sentences.]
+\end{tcolorbox}
+\end{document}

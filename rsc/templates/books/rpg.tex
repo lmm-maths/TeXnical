@@ -1,0 +1,28 @@
+\documentclass[10pt]{article} % Or dndbook if installed
+\usepackage[letterpaper,margin=1.6cm]{geometry}
+\usepackage{multicol,tcolorbox,xcolor}
+
+\definecolor{parchment}{HTML}{F7F1E1}
+\definecolor{crimson}{HTML}{7F1D1D}
+\definecolor{goldLine}{HTML}{B45309}
+\pagecolor{parchment}
+
+\newtcolorbox{statblock}[1]{colback=amber!8!parchment,colframe=crimson,coltitle=white,fonttitle=\bfseries,title={#1}}
+
+\begin{document}
+{\Huge\bfseries\color{crimson} [Homebrew Adventure / Creature Title]}
+\vspace{4pt}{\color{goldLine}\hrule height 2pt}\vspace{10pt}
+
+\begin{multicols}{2}
+\section*{[Lore & Overview]}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+\begin{statblock}{[Creature Name] — [Medium Monstrosity]}
+    \textbf{AC:} [15] \quad \textbf{HP:} [45 (6d8 + 18)] \quad \textbf{Speed:} [30 ft.] \\
+    \rule{\linewidth}{0.5pt}\\
+    \textbf{STR} 16 (+3) \;\; \textbf{DEX} 12 (+1) \;\; \textbf{CON} 16 (+3) \\
+    \rule{\linewidth}{0.5pt}\\
+    \textbf{Actions.} \textit{[Attack Name]:} +5 to hit, reach 5 ft., 1d8+3 damage.
+\end{statblock}
+\end{multicols}
+\end{document}

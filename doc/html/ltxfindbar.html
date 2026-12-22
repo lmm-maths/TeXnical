@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxfindbar.cpp -->
+  <meta name="description" content="Provides an inline find-and-replace bar for the active LtxEditor.">
+  <title>LtxFindBar Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxFindBar</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#protected-functions">Protected Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxFindBar Class</h1>
+<!-- $$$LtxFindBar-brief -->
+<p>Provides an inline find-and-replace bar for the active <a href="ltxeditor.html" translate="no">LtxEditor</a>. <a href="#details">More...</a></p>
+<!-- @@@LtxFindBar -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxFindBar&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxfindbar-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfindbar.html#findPrevious" translate="no">findPrevious</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfindbar.html#replaceAll" translate="no">replaceAll</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfindbar.html#replaceCurrent" translate="no">replaceCurrent</a></b>()</td></tr>
+</table></div>
+<h2 id="protected-functions">Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxfindbar.html#eventFilter" translate="no">eventFilter</a></b>(int *<i>watched</i>, QEvent *<i>event</i>) override</td></tr>
+</table></div>
+<!-- $$$LtxFindBar-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxFindBar highlights up to 5,000 matches using a Scintilla round-box indicator and supports case-sensitive, whole-word, and C++11 regular expression search and replacement.</p>
+</div>
+<!-- @@@LtxFindBar -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$eventFilter[overload1]$$$eventFilterint*QEvent* -->
+<h3 class="fn" translate="no" id="eventFilter"><code class="details extra" translate="no">[protected]</code> <span class="type">bool</span> LtxFindBar::<span class="name">eventFilter</span>(<span class="type">int</span> *<i>watched</i>, <span class="type"><a href="https://doc.qt.io/qt/qevent.html" translate="no">QEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@eventFilter -->
+<!-- $$$findPrevious[overload1]$$$findPrevious -->
+<h3 class="fn" translate="no" id="findPrevious"><span class="type">void</span> LtxFindBar::<span class="name">findPrevious</span>()</h3>
+<p>Selects and scrolls to the previous occurrence matching the current query and search flags, wrapping around to the end of the document if needed.</p>
+<!-- @@@findPrevious -->
+<!-- $$$replaceAll[overload1]$$$replaceAll -->
+<h3 class="fn" translate="no" id="replaceAll"><span class="type">void</span> LtxFindBar::<span class="name">replaceAll</span>()</h3>
+<p>Replaces all occurrences matching the current query and search flags inside a single undo action and displays the replacement count. Does nothing if the editor is read-only.</p>
+<!-- @@@replaceAll -->
+<!-- $$$replaceCurrent[overload1]$$$replaceCurrent -->
+<h3 class="fn" translate="no" id="replaceCurrent"><span class="type">void</span> LtxFindBar::<span class="name">replaceCurrent</span>()</h3>
+<p>Replaces the current selection if it exactly matches the query and search flags, then advances to the next match. Does nothing if the editor is read-only.</p>
+<!-- @@@replaceCurrent -->
+</div>
+</body>
+</html>

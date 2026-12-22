@@ -1,0 +1,32 @@
+\documentclass[10pt]{book} % Replace with krantz if installed
+\usepackage[paperwidth=6.14in,paperheight=9.21in,margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+    \raggedright
+    \vspace*{2.5cm}
+    {\Huge\bfseries [Monograph / Textbook Title]}\\[0.5cm]
+    {\Large [Subtitle]}\\[2cm]
+    {\Large\textbf{[Author Name]}}\\[0.3cm]
+    {\normalsize [Affiliation]}
+    \vfill
+    {\small [Publisher / Imprint Name]}
+\end{titlepage}
+
+\chapter*{Preface}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\tableofcontents
+
+\mainmatter
+\chapter{[Chapter Title]}
+\section{[Section Title]}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\begin{definition}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{definition}
+\end{document}

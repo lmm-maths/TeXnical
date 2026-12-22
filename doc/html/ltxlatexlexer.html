@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxlatexlexer.cpp -->
+  <meta name="description" content="The LtxLatexLexer class implements a stateful syntax highlighter and folder for LaTeX source, class, and style files.">
+  <title>LtxLatexLexer Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxLatexLexer</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxLatexLexer Class</h1>
+<!-- $$$LtxLatexLexer-brief -->
+<p>The LtxLatexLexer class implements a stateful syntax highlighter and folder for LaTeX source, class, and style files. <a href="#details">More...</a></p>
+<!-- @@@LtxLatexLexer -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxLatexLexer&gt;</code></td></tr>
+</table></div>
+<!-- $$$LtxLatexLexer-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxLatexLexer subclasses QsciLexerCustom and tracks math modes (<code translate="no">$...$</code>, <code translate="no">$$...$$</code>, <code translate="no">\(...\)</code>, <code translate="no">\[...\]</code>, and math environments from <a href="ltxcwldatabase.html" translate="no">LtxCwlDatabase</a>), verbatim environments (<code translate="no">verbatim</code>, <code translate="no">lstlisting</code>, <code translate="no">minted</code>, <code translate="no">comment</code>, <code translate="no">filecontents</code>, and <code translate="no">\\verb</code>), <code translate="no">\\makeatletter</code> and <code translate="no">\\ExplSyntaxOn</code> state, environment nesting, and sectioning fold levels across lines. Math-only commands used outside math mode are flagged with the <code translate="no">MathError</code> style.</p>
+<p>On construction, the lexer attaches an <a href="ltxcwlapis.html" translate="no">LtxCwlApis</a> completion provider.</p>
+</div>
+<p><b>See also </b><a href="ltxcwldatabase.html" translate="no">LtxCwlDatabase</a>, <a href="ltxcwlapis.html" translate="no">LtxCwlApis</a>, and <a href="ltxbiblexer.html" translate="no">LtxBibLexer</a>.</p>
+<!-- @@@LtxLatexLexer -->
+</body>
+</html>

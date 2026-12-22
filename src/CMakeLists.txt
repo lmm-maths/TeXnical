@@ -1,0 +1,21 @@
+add_subdirectory(compile)
+add_subdirectory(dialogs)
+add_subdirectory(editor)
+add_subdirectory(git)
+add_subdirectory(indexer)
+add_subdirectory(models)
+add_subdirectory(widgets)
+
+target_sources(TeXnical
+    PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/ltxapplication.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxapplication.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxcommandline.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxcommandline.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxglobals.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxmainwindow.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxmainwindow.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxsingleapplication.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxsingleapplication.h
+    ${CMAKE_CURRENT_LIST_DIR}/main.cpp
+)

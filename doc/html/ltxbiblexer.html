@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxbiblexer.cpp -->
+  <meta name="description" content="The LtxBibLexer class implements a syntax highlighter and folder for BibTeX (&lt;@op&gt;.&lt;/@op&gt;bib) bibliography files.">
+  <title>LtxBibLexer Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxBibLexer</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxBibLexer Class</h1>
+<!-- $$$LtxBibLexer-brief -->
+<p>The LtxBibLexer class implements a syntax highlighter and folder for BibTeX (<code translate="no">.bib</code>) bibliography files. <a href="#details">More...</a></p>
+<!-- @@@LtxBibLexer -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxBibLexer&gt;</code></td></tr>
+</table></div>
+<!-- $$$LtxBibLexer-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxBibLexer subclasses QsciLexerCustom and performs single-pass, line-state driven tokenization covering entry types (<code translate="no">@article</code>, <code translate="no">@comment</code>, and others), citation keys, field names, quoted and nested-brace values, embedded LaTeX commands, numeric literals, string macros, and comments. Entry blocks delimited by braces or parentheses are exposed as collapsible fold regions.</p>
+<p>On construction, the lexer attaches an <a href="ltxbibapis.html" translate="no">LtxBibApis</a> instance for autocompletion.</p>
+</div>
+<p><b>See also </b><a href="ltxlatexlexer.html" translate="no">LtxLatexLexer</a> and <a href="ltxbibapis.html" translate="no">LtxBibApis</a>.</p>
+<!-- @@@LtxBibLexer -->
+</body>
+</html>

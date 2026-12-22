@@ -1,0 +1,30 @@
+\documentclass[12pt,landscape]{article}
+\usepackage[a4paper,landscape,margin=1.5cm]{geometry}
+\usepackage{tikz,xcolor}
+
+\pagestyle{empty}
+\definecolor{certGold}{HTML}{B45309}
+\definecolor{certNavy}{HTML}{1E3A8A}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+    \draw[certNavy,line width=3pt] ([xshift=1cm,yshift=-1cm]current page.north west) rectangle ([xshift=-1cm,yshift=1cm]current page.south east);
+    \draw[certGold,line width=1pt] ([xshift=1.25cm,yshift=-1.25cm]current page.north west) rectangle ([xshift=-1.25cm,yshift=1.25cm]current page.south east);
+\end{tikzpicture}
+
+\centering
+\vspace*{1.5cm}
+{\color{certNavy}\fontsize{32}{38}\selectfont\bfseries CERTIFICATE OF COMPLETION}\\[0.8cm]
+{\large This certifies that}\\[0.6cm]
+{\fontsize{24}{28}\selectfont\itshape [Recipient Full Name]}\\[0.6cm]
+{\large has successfully completed}\\[0.4cm]
+{\Large\bfseries [Program / Course Name]}\\[0.6cm]
+{\normalsize Awarded on [Month Day, Year]}
+
+\vfill
+\begin{tabular*}{0.8\textwidth}{@{\extracolsep{\fill}}ccc@{}}
+    \rule{5cm}{0.6pt} & \tikz\draw[certGold,thick] (0,0) circle (0.9cm) node {\small [Seal]}; & \rule{5cm}{0.6pt} \\
+    [Instructor / Director] & & [Organization Head]
+\end{tabular*}
+\vspace{1cm}
+\end{document}

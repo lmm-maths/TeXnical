@@ -1,0 +1,24 @@
+project = TeXnical
+description = API Documentation for TeXnical
+version = 0.7.0
+
+headerdirs = ../src
+sourcedirs = ../src
+
+includepaths += ../src \
+    ~/Qt/6.11.3/gcc_64/include \
+    ~/Qt/6.11.3/gcc_64/include/QtCore \
+    ~/Qt/6.11.3/gcc_64/include/QtGui \
+    ~/Qt/6.11.3/gcc_64/include/QtWidgets
+
+headers.fileextensions = "*.h"
+sources.fileextensions = "*.cpp *.qdoc"
+
+defines += "LTX_NAMESPACE=namespace LaTeXnical {" \
+    "END_LTX_NAMESPACE=}"
+
+depends += qtcore qtgui qtwidgets
+
+outputdir = html
+outputformats = HTML
+

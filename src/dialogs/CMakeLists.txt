@@ -1,0 +1,26 @@
+target_sources(TeXnical
+    PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/ltxaboutdialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxaboutdialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxcommandrefdialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxcommandrefdialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxfigurewizarddialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxfigurewizarddialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxhistorydialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxhistorydialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxlicensedialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxlicensedialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxpackagedialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxpackagedialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxpreferencesdialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxpreferencesdialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxspellcheckdialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxspellcheckdialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtablewizarddialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtablewizarddialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtemplatedialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtemplatedialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtikzwizarddialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtikzwizarddialog.h
+)
+

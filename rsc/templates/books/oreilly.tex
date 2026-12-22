@@ -1,0 +1,36 @@
+\documentclass[10pt]{book}
+\usepackage[paperwidth=7in,paperheight=9.19in,margin=0.8in]{geometry}
+\usepackage{listings,tcolorbox,xcolor,hyperref}
+
+\definecolor{codeBg}{HTML}{F8FAFC}
+\definecolor{noteBlue}{HTML}{0284C7}
+\lstset{backgroundcolor=\color{codeBg},basicstyle=\ttfamily\small,frame=single,breaklines=true}
+
+\newtcolorbox{tipbox}[1][Tip]{colback=blue!5,colframe=noteBlue,fonttitle=\bfseries,title={#1}}
+\newtcolorbox{terminalbox}{colback=black!90,colframe=black,coltext=green!80!white,fontupper=\ttfamily\small}
+
+\begin{document}
+\frontmatter
+\title{\textbf{[Technical Programming Book Title]}}
+\author{[Author Name]}
+\date{[Edition / Year]}
+\maketitle
+\tableofcontents
+
+\mainmatter
+\chapter{[Getting Started]}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+\begin{lstlisting}[language=Python]
+def greet(name: str) -> str:
+    return f"Hello, {name}"
+\end{lstlisting}
+
+\begin{tipbox}[Best Practice]
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{tipbox}
+
+\begin{terminalbox}
+\$ cmake -B build && cmake --build build
+\end{terminalbox}
+\end{document}

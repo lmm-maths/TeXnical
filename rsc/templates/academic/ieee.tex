@@ -1,0 +1,51 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+
+\title{[Paper Title: Concise and Descriptive]}
+\author{[First Author],~\IEEEmembership{[Member Grade],~IEEE,} and [Second Author]%
+\thanks{[First Author] is with [Department, Institution, City, Country] (e-mail: [author@example.edu]).}%
+\thanks{Manuscript received [Month Day, Year]; revised [Month Day, Year].}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+\end{abstract}
+
+\begin{IEEEkeywords}
+[Keyword 1], [Keyword 2], [Keyword 3], [Keyword 4].
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{L}{orem} ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.
+
+\section{Methodology}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit:
+\begin{equation}
+    y = f(x; \theta) + \varepsilon
+\end{equation}
+
+\section{Experimental Results}
+\begin{table}[!t]
+    \centering
+    \caption{[Summary of Experimental Results]}
+    \label{tab:results}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        [Method] & [Metric A] & [Metric B] \\
+        \midrule
+        [Baseline] & 0.00 & 0.00 \\
+        [Proposed] & \textbf{0.00} & \textbf{0.00} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Conclusion}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} [A. Author], ``[Title of Referenced Work],'' \textit{[Journal Name]}, vol. [X], no. [Y], pp. [1--10], [Year].
+\end{thebibliography}
+\end{document}

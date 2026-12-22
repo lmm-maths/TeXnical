@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxcwlapis.cpp -->
+  <meta name="description" content="The LtxCwlApis class provides context-aware autocompletion and call tips for LaTeX files using LtxCwlDatabase and LtxProjectIndexer.">
+  <title>LtxCwlApis Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxCwlApis</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxCwlApis Class</h1>
+<!-- $$$LtxCwlApis-brief -->
+<p>The LtxCwlApis class provides context-aware autocompletion and call tips for LaTeX files using <a href="ltxcwldatabase.html" translate="no">LtxCwlDatabase</a> and <a href="ltxprojectindexer.html" translate="no">LtxProjectIndexer</a>. <a href="#details">More...</a></p>
+<!-- @@@LtxCwlApis -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxCwlApis&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxcwlapis-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcwlapis.html#autoCompletionSelected" translate="no">autoCompletionSelected</a></b>(const int &amp;<i>selection</i>) override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxcwlapis.html#callTips" translate="no">callTips</a></b>(const int &amp;<i>context</i>, int <i>commas</i>, int <i>style</i>, int &amp;<i>shifts</i>) override</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcwlapis.html#setProjectIndexer" translate="no">setProjectIndexer</a></b>(LtxProjectIndexer *<i>indexer</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcwlapis.html#updateAutoCompletionList" translate="no">updateAutoCompletionList</a></b>(const int &amp;<i>context</i>, int &amp;<i>list</i>) override</td></tr>
+</table></div>
+<!-- $$$LtxCwlApis-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>Depending on the text preceding the caret, LtxCwlApis suggests cross-reference labels, bibliography citation keys, environment names after <code translate="no">\\begin{ or \c \\end{ (prioritizing the innermost unclosed environment on \c \\end{), or LaTeX commands ranked by editing context (math mode, preamble, or body text). \sa LtxLatexLexer, LtxCwlDatabase, LtxProjectIndexer</code></p>
+</div>
+<!-- @@@LtxCwlApis -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$autoCompletionSelected[overload1]$$$autoCompletionSelectedconstint& -->
+<h3 class="fn" translate="no" id="autoCompletionSelected"><span class="type">void</span> LtxCwlApis::<span class="name">autoCompletionSelected</span>(const <span class="type">int</span> &amp;<i>selection</i>)</h3>
+<p>Inserts empty mandatory brace argument pairs for the selected command <i translate="no">selection</i> based on its signature in <a href="ltxcwldatabase.html" translate="no">LtxCwlDatabase</a>, and places the caret inside the first pair.</p>
+<p>When <i translate="no">selection</i> is a single-argument reference or citation command, autocompletion is re-triggered immediately to offer project keys.</p>
+<!-- @@@autoCompletionSelected -->
+<!-- $$$callTips[overload1]$$$callTipsconstint&intintint& -->
+<h3 class="fn" translate="no" id="callTips"><span class="type">int</span> LtxCwlApis::<span class="name">callTips</span>(const <span class="type">int</span> &amp;<i>context</i>, <span class="type">int</span> <i>commas</i>, <span class="type">int</span> <i>style</i>, <span class="type">int</span> &amp;<i>shifts</i>)</h3>
+<p>Returns command signatures from <a href="ltxcwldatabase.html" translate="no">LtxCwlDatabase</a> for the most recent backslash-prefixed token in <i translate="no">context</i>. The <i translate="no">commas</i>, <i translate="no">style</i>, and <i translate="no">shifts</i> parameters are unused.</p>
+<!-- @@@callTips -->
+<!-- $$$setProjectIndexer[overload1]$$$setProjectIndexerLtxProjectIndexer* -->
+<h3 class="fn" translate="no" id="setProjectIndexer"><span class="type">void</span> LtxCwlApis::<span class="name">setProjectIndexer</span>(<span class="type"><a href="ltxprojectindexer.html" translate="no">LtxProjectIndexer</a></span> *<i>indexer</i>)</h3>
+<p>Associates <i translate="no">indexer</i> with this completion provider to enable live <code translate="no">\\ref</code> and <code translate="no">\\cite</code> key completion.</p>
+<!-- @@@setProjectIndexer -->
+<!-- $$$updateAutoCompletionList[overload1]$$$updateAutoCompletionListconstint&int& -->
+<h3 class="fn" translate="no" id="updateAutoCompletionList"><span class="type">void</span> LtxCwlApis::<span class="name">updateAutoCompletionList</span>(const <span class="type">int</span> &amp;<i>context</i>, <span class="type">int</span> &amp;<i>list</i>)</h3>
+<p>Populates <i translate="no">list</i> with up to 60 completion candidates matching <i translate="no">context</i>.</p>
+<p>Completion is suppressed inside verbatim regions. When a <a href="ltxprojectindexer.html" translate="no">LtxProjectIndexer</a> is attached and the caret sits inside a reference or citation command's brace argument, matching label or BibTeX keys are returned first.</p>
+<!-- @@@updateAutoCompletionList -->
+</div>
+</body>
+</html>

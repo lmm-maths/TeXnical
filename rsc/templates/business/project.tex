@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs,tabularx,tikz,tcolorbox,xcolor}
+
+\definecolor{brand}{HTML}{1E3A8A}
+
+\begin{document}
+\begin{tcolorbox}[colback=brand,colframe=brand,coltext=white]
+    \vspace{6pt}
+    {\LARGE\bfseries [Project Proposal Title]}\\[4pt]
+    {\normalsize Prepared for [Client / Sponsor] \quad\textbullet\quad Prepared by [Team / Company] \quad\textbullet\quad [Date]}
+    \vspace{6pt}
+\end{tcolorbox}
+
+\section{Executive Summary}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+\section{Timeline}
+\begin{center}
+\begin{tikzpicture}[xscale=1.1,yscale=0.55]
+    \draw[gray!40] (0,0) grid (8,3);
+    \fill[brand!70] (0,2.2) rectangle (3,2.8); \node[left] at (0,2.5) {[Phase 1]};
+    \fill[brand!50] (2.5,1.2) rectangle (6,1.8); \node[left] at (0,1.5) {[Phase 2]};
+    \fill[brand!85] (5.5,0.2) rectangle (8,0.8); \node[left] at (0,0.5) {[Delivery]};
+    \foreach \w in {1,...,8} \node[below] at (\w-0.5,0) {\footnotesize W\w};
+\end{tikzpicture}
+\end{center}
+
+\section{Budget Breakdown}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+    \toprule
+    \textbf{Deliverable / Resource} & \textbf{Estimated Cost} \\
+    \midrule
+    [Item 1] & [\$0,000] \\
+    [Item 2] & [\$0,000] \\
+    \midrule
+    \textbf{Total} & \textbf{[\$0,000]} \\
+    \bottomrule
+\end{tabularx}
+\end{document}

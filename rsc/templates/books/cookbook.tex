@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage{multicol,tcolorbox,xcolor}
+
+\definecolor{warmOrange}{HTML}{C2410C}
+\definecolor{creamBg}{HTML}{FFF7ED}
+
+\begin{document}
+\begin{tcolorbox}[colback=creamBg,colframe=warmOrange,boxrule=1pt]
+    {\LARGE\bfseries\color{warmOrange} [Recipe Name]}\\[4pt]
+    \textbf{Prep:} [15 min] \quad \textbullet\quad \textbf{Cook:} [30 min] \quad \textbullet\quad \textbf{Servings:} [4]
+\end{tcolorbox}
+
+\begin{multicols}{2}
+\subsection*{Ingredients}
+\begin{itemize}
+    \item [200 g] [Ingredient 1]
+    \item [2 tbsp] [Ingredient 2]
+    \item [1 tsp] [Ingredient 3]
+\end{itemize}
+
+\columnbreak
+\subsection*{Instructions}
+\begin{enumerate}
+    \item Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    \item Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    \item Ut enim ad minim veniam, quis nostrud exercitation.
+\end{enumerate}
+\end{multicols}
+\end{document}

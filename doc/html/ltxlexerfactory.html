@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxlexerfactory.cpp -->
+  <meta name="description" content="The LtxLexerFactory class constructs syntax lexers for project files and applies LtxColorScheme palettes uniformly across custom and built-in QScintilla lexers.">
+  <title>LtxLexerFactory Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxLexerFactory</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxLexerFactory Class</h1>
+<!-- $$$LtxLexerFactory-brief -->
+<p>The LtxLexerFactory class constructs syntax lexers for project files and applies <a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a> palettes uniformly across custom and built-in QScintilla lexers. <a href="#details">More...</a></p>
+<!-- @@@LtxLexerFactory -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxLexerFactory&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxlexerfactory-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxlexerfactory.html#applyColorScheme" translate="no">applyColorScheme</a></b>(QsciLexer *<i>lexer</i>, const LtxColorScheme &amp;<i>scheme</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QsciLexer *</td><td class="memItemRight bottomAlign"><b><a href="ltxlexerfactory.html#createForFile" translate="no">createForFile</a></b>(const int &amp;<i>filePath</i>, int *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> QsciLexer *</td><td class="memItemRight bottomAlign"><b><a href="ltxlexerfactory.html#createForFile-1" translate="no">createForFile</a></b>(const int &amp;<i>filePath</i>, const int &amp;<i>contentSample</i>, int *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxlexerfactory.html#looksLikeXml" translate="no">looksLikeXml</a></b>(const int &amp;<i>contentSample</i>)</td></tr>
+</table></div>
+<!-- $$$LtxLexerFactory-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+</div>
+<p><b>See also </b><a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a>, <a href="ltxlatexlexer.html" translate="no">LtxLatexLexer</a>, <a href="ltxbiblexer.html" translate="no">LtxBibLexer</a>, and <a href="ltxxmllexer.html" translate="no">LtxXmlLexer</a>.</p>
+<!-- @@@LtxLexerFactory -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$applyColorScheme[overload1]$$$applyColorSchemeQsciLexer*constLtxColorScheme& -->
+<h3 class="fn" translate="no" id="applyColorScheme"><code class="details extra" translate="no">[static]</code> <span class="type">void</span> LtxLexerFactory::<span class="name">applyColorScheme</span>(<span class="type">QsciLexer</span> *<i>lexer</i>, const <span class="type"><a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a></span> &amp;<i>scheme</i>)</h3>
+<p>Applies <i translate="no">scheme</i> to <i translate="no">lexer</i>. Custom <a href="texnical-module.html" translate="no">TeXnical</a> lexers delegate directly to their <code translate="no">applyColorScheme()</code> member; built-in QScintilla lexers are themed by matching their style description strings.</p>
+<!-- @@@applyColorScheme -->
+<!-- $$$createForFile[overload1]$$$createForFileconstint&int* -->
+<h3 class="fn" translate="no" id="createForFile"><code class="details extra" translate="no">[static]</code> <span class="type">QsciLexer</span> *LtxLexerFactory::<span class="name">createForFile</span>(const <span class="type">int</span> &amp;<i>filePath</i>, <span class="type">int</span> *<i>parent</i> = nullptr)</h3>
+<p>Overload that creates a lexer for <i translate="no">filePath</i> without inspecting file contents.</p>
+<!-- @@@createForFile -->
+<!-- $$$createForFile$$$createForFileconstint&constint&int* -->
+<h3 class="fn" translate="no" id="createForFile-1"><code class="details extra" translate="no">[static]</code> <span class="type">QsciLexer</span> *LtxLexerFactory::<span class="name">createForFile</span>(const <span class="type">int</span> &amp;<i>filePath</i>, const <span class="type">int</span> &amp;<i>contentSample</i>, <span class="type">int</span> *<i>parent</i> = nullptr)</h3>
+<p>Creates and returns a QsciLexer parented to <i translate="no">parent</i> matching <i translate="no">filePath</i> and optional <i translate="no">contentSample</i>.</p>
+<p>Exact TeX filenames (<code translate="no">ls-R</code>, <code translate="no">biber.conf</code>, <code translate="no">texmf.cnf</code>, etc.) are checked first, followed by TeX/style, BibTeX, XML, MakeIndex style, XML content heuristic, INI config, and common programming-language extensions, falling back to <a href="ltxnolexer.html" translate="no">LtxNoLexer</a>. Style-file mode is automatically enabled on <a href="ltxlatexlexer.html" translate="no">LtxLatexLexer</a> for <code translate="no">.sty</code>, <code translate="no">.cls</code>, <code translate="no">.dtx</code>, and related extensions.</p>
+<!-- @@@createForFile -->
+<!-- $$$looksLikeXml[overload1]$$$looksLikeXmlconstint& -->
+<h3 class="fn" translate="no" id="looksLikeXml"><code class="details extra" translate="no">[static]</code> <span class="type">bool</span> LtxLexerFactory::<span class="name">looksLikeXml</span>(const <span class="type">int</span> &amp;<i>contentSample</i>)</h3>
+<p>Returns <code translate="no">true</code> if <i translate="no">contentSample</i> appears to begin with XML markup (after an optional UTF-8 BOM and whitespace); otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@looksLikeXml -->
+</div>
+</body>
+</html>

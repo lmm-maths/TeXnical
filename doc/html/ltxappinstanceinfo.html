@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxsingleapplication.cpp -->
+  <meta name="description" content="Defines the fixed-layout shared memory coordination block.">
+  <title>LtxAppInstanceInfo Struct | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxAppInstanceInfo</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxAppInstanceInfo Struct</h1>
+<!-- $$$LtxAppInstanceInfo-brief -->
+<p>Defines the fixed-layout shared memory coordination block. <a href="#details">More...</a></p>
+<!-- @@@LtxAppInstanceInfo -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxAppInstanceInfo&gt;</code></td></tr>
+</table></div>
+<!-- $$$LtxAppInstanceInfo-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>This POD structure resides inside the <code translate="no">QSharedMemory</code> segment shared by all instances sharing the same IPC key. Access must be serialized with <code translate="no">QSharedMemory::lock()</code> and <code translate="no">QSharedMemory::unlock()</code>.</p>
+<ul>
+<li><i translate="no">primary</i> indicates whether a primary instance currently owns the local socket server.</li>
+<li><i translate="no">primaryPid</i> stores the process identifier of the primary instance, or <code translate="no">-1</code> when no primary is active.</li>
+<li><i translate="no">primaryUser</i> stores a null-terminated UTF-8 username buffer (maximum 128 bytes) identifying the owner of the primary process.</li>
+<li><i translate="no">secondary</i> tracks the highest assigned secondary instance counter.</li>
+<li><i translate="no">checksum</i> stores the CRC-16 checksum (<code translate="no">qChecksum()</code>) computed over all preceding bytes up to <code translate="no">offsetof(LtxAppInstanceInfo, checksum)</code>.</li>
+</ul>
+</div>
+<!-- @@@LtxAppInstanceInfo -->
+</body>
+</html>

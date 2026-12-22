@@ -1,0 +1,24 @@
+name listingsutf8
+category Package
+revision 79461
+shortdesc Allow UTF-8 in listings input
+longdesc Package listings does not support files with multi-byte
+longdesc encodings such as UTF-8. In the case of \lstinputlisting, a
+longdesc simple workaround is possible if a one-byte encoding exists
+longdesc that the file can be converted to. The package requires the
+longdesc e-TeX extensions under pdfTeX (in either PDF or DVI output
+longdesc mode).
+containersize 2276
+containerchecksum d5e844b184389d19497162685ef0407fd8a911d4a4937c9956b0c4de18c0f2e0f5b8e23295036ebb1bdb6129a602961b6db202860a128c2e952fef36fd08ddd6
+doccontainersize 299004
+doccontainerchecksum 516273501ccfe675d07ce375615795f444423bbf5eb9d85118c3a9576e27f2f714ef5c13fa9489b28bfaa2a02d6d24e8c8b5b26e89044478d7adc26ff5662b44
+srccontainersize 5632
+srccontainerchecksum bc3fe122a33805ec8025590a957517d3944c8a1633f5d139f88e3551cb6326d70807a16616574e46872c23427d7d228a4e1624469570804a8fec221b0f2ddf43
+runfiles size=2
+ texmf-dist/tex/latex/listingsutf8/listingsutf8.sty
+catalogue-contact-bugs https://github.com/LaTeX-Package-Repositories/listingsutf8/issues
+catalogue-contact-repository https://github.com/LaTeX-Package-Repositories/listingsutf8
+catalogue-ctan /macros/latex/contrib/listingsutf8
+catalogue-license lppl1.3
+catalogue-topics listing synt-hlt tagged-pdf-incompatible utf8-adapt
+catalogue-version 1.5

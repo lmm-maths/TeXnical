@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxfiletree.cpp -->
+  <meta name="description" content="Displays and manages the files and directories of the active project.">
+  <title>LtxFileTree Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxFileTree</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#protected-functions">Protected Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxFileTree Class</h1>
+<!-- $$$LtxFileTree-brief -->
+<p>Displays and manages the files and directories of the active project. <a href="#details">More...</a></p>
+<!-- @@@LtxFileTree -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxFileTree&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxfiletree-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="protected-functions">Protected Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfiletree.html#dragEnterEvent" translate="no">dragEnterEvent</a></b>(QDragEnterEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfiletree.html#dropEvent" translate="no">dropEvent</a></b>(QDropEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfiletree.html#mouseDoubleClickEvent" translate="no">mouseDoubleClickEvent</a></b>(QMouseEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfiletree.html#mouseMoveEvent" translate="no">mouseMoveEvent</a></b>(QMouseEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfiletree.html#mousePressEvent" translate="no">mousePressEvent</a></b>(QMouseEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfiletree.html#mouseReleaseEvent" translate="no">mouseReleaseEvent</a></b>(QMouseEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxfiletree.html#viewportEvent" translate="no">viewportEvent</a></b>(QEvent *<i>event</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxfiletree.html#wheelEvent" translate="no">wheelEvent</a></b>(QWheelEvent *<i>event</i>)</td></tr>
+</table></div>
+<!-- $$$LtxFileTree-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxFileTree extends <a href="https://doc.qt.io/qt/qtreeview.html" translate="no">QTreeView</a> with an internal <a href="ltxfilemodel.html" translate="no">LtxFileModel</a>, inline creation and renaming of files and folders, trash-based deletion, external directory drag-and-drop, touch-friendly kinetic scrolling with long-press context menus, and trackpad inertial scrolling.</p>
+</div>
+<!-- @@@LtxFileTree -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$dragEnterEvent[overload1]$$$dragEnterEventQDragEnterEvent* -->
+<h3 class="fn" translate="no" id="dragEnterEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxFileTree::<span class="name">dragEnterEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qdragenterevent.html" translate="no">QDragEnterEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@dragEnterEvent -->
+<!-- $$$dropEvent[overload1]$$$dropEventQDropEvent* -->
+<h3 class="fn" translate="no" id="dropEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxFileTree::<span class="name">dropEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qdropevent.html" translate="no">QDropEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@dropEvent -->
+<!-- $$$mouseDoubleClickEvent[overload1]$$$mouseDoubleClickEventQMouseEvent* -->
+<h3 class="fn" translate="no" id="mouseDoubleClickEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxFileTree::<span class="name">mouseDoubleClickEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qmouseevent.html" translate="no">QMouseEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@mouseDoubleClickEvent -->
+<!-- $$$mouseMoveEvent[overload1]$$$mouseMoveEventQMouseEvent* -->
+<h3 class="fn" translate="no" id="mouseMoveEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxFileTree::<span class="name">mouseMoveEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qmouseevent.html" translate="no">QMouseEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@mouseMoveEvent -->
+<!-- $$$mousePressEvent[overload1]$$$mousePressEventQMouseEvent* -->
+<h3 class="fn" translate="no" id="mousePressEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxFileTree::<span class="name">mousePressEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qmouseevent.html" translate="no">QMouseEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@mousePressEvent -->
+<!-- $$$mouseReleaseEvent[overload1]$$$mouseReleaseEventQMouseEvent* -->
+<h3 class="fn" translate="no" id="mouseReleaseEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxFileTree::<span class="name">mouseReleaseEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qmouseevent.html" translate="no">QMouseEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@mouseReleaseEvent -->
+<!-- $$$viewportEvent[overload1]$$$viewportEventQEvent* -->
+<h3 class="fn" translate="no" id="viewportEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">bool</span> LtxFileTree::<span class="name">viewportEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qevent.html" translate="no">QEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@viewportEvent -->
+<!-- $$$wheelEvent[overload1]$$$wheelEventQWheelEvent* -->
+<h3 class="fn" translate="no" id="wheelEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxFileTree::<span class="name">wheelEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qwheelevent.html" translate="no">QWheelEvent</a></span> *<i>event</i>)</h3>
+<!-- @@@wheelEvent -->
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+target_sources(TeXnical
+    PRIVATE
+    ${CMAKE_CURRENT_LIST_DIR}/ltxcommandpalette.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxcommandpalette.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxdiffview.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxdiffview.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxfiletree.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxfiletree.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxfindbar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxfindbar.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxgeneralaction.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxgeneralaction.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxgeneralactiongroup.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxgeneralactiongroup.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxgeneralmenu.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxgeneralmenu.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxlogdrawer.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxlogdrawer.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxmenubar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxmenubar.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxoutlinetree.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxoutlinetree.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxpdfpane.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxpdfpane.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxpdfview.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxpdfview.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxsidebar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxsidebar.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxstackedwidget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxstackedwidget.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxstatusbar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxstatusbar.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxsymboldrawer.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxsymboldrawer.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtabbar.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtabbar.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtabwidget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtabwidget.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxwelcomewidget.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxwelcomewidget.h
+)
+

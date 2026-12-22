@@ -1,0 +1,48 @@
+\documentclass[11pt,oneside]{book} % Or use memoir / report
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+    \centering
+    \vspace*{2.5cm}
+    {\Huge\bfseries [Thesis Title]}\\[0.5cm]
+    {\Large [Optional Subtitle]}\\[2cm]
+    {\large A thesis submitted for the degree of\\[4pt]
+    \textbf{[Doctor of Philosophy / Master of Science]}}\\[1.5cm]
+    {\Large [Candidate Full Name]}\\[0.4cm]
+    {\normalsize [Department Name]\\[2pt] [University Name]\\[1cm] [Month Year]}
+    \vfill
+\end{titlepage}
+
+\chapter*{Abstract}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+\chapter*{Acknowledgements}
+[Acknowledgements go here.]
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\chapter{Introduction}
+\section{Motivation}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+% For modular multi-file theses, replace with: \include{chapters/chapter1}
+
+\chapter{Literature Review}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+\chapter{Methodology}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+\chapter{Results and Conclusion}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+\backmatter
+% \bibliographystyle{plain}
+% \bibliography{references}
+\end{document}

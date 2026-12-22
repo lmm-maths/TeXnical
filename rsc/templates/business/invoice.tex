@@ -1,0 +1,37 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{booktabs,tabularx,xcolor}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+    {\Huge\bfseries INVOICE} & \textbf{[Your Business Name]} \\
+    Invoice \#: \textbf{[INV-0001]} & [Street Address] \\
+    Date: [YYYY-MM-DD] \quad Due: [YYYY-MM-DD] & [email@business.com]
+\end{tabularx}
+\vspace{12pt}\hrule\vspace{12pt}
+
+\textbf{Bill To:}\\
+[Client Name / Company]\\
+[Client Address]
+\vspace{14pt}
+
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+    \toprule
+    \textbf{Description} & \textbf{Qty} & \textbf{Unit Price} & \textbf{Line Total} \\
+    \midrule
+    [Service or Product 1] & 1 & [\$0.00] & [\$0.00] \\
+    [Service or Product 2] & 2 & [\$0.00] & [\$0.00] \\
+    \midrule
+    & & \textbf{Subtotal} & [\$0.00] \\
+    & & \textbf{Tax ([0\%])} & [\$0.00] \\
+    \cmidrule{3-4}
+    & & \textbf{\large Total Due} & \textbf{\large [\$0.00]} \\
+    \bottomrule
+\end{tabularx}
+
+\vspace{20pt}
+\textbf{Payment Notes:} [Bank details / Payment terms (e.g., Net 30)].
+\end{document}

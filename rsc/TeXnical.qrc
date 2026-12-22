@@ -1,0 +1,54 @@
+<RCC>
+    <qresource prefix="/">
+        <file>app/dark.svg</file>
+        <file>app/light.svg</file>
+        <file>docs/gpl-3.0.txt</file>
+        <file>docs/out_cwl.json</file>
+        <file>docs/out_docs.json</file>
+        <file>templates/academic/acm.tex</file>
+        <file>templates/academic/ams.tex</file>
+        <file>templates/academic/aps.tex</file>
+        <file>templates/academic/elsevier.tex</file>
+        <file>templates/academic/ieee.tex</file>
+        <file>templates/academic/ml.tex</file>
+        <file>templates/academic/nature.tex</file>
+        <file>templates/academic/springer.tex</file>
+        <file>templates/books/cookbook.tex</file>
+        <file>templates/books/crc.tex</file>
+        <file>templates/books/fiction.tex</file>
+        <file>templates/books/oreilly.tex</file>
+        <file>templates/books/rpg.tex</file>
+        <file>templates/books/springer_book.tex</file>
+        <file>templates/business/api.tex</file>
+        <file>templates/business/business_letter.tex</file>
+        <file>templates/business/invoice.tex</file>
+        <file>templates/business/meeting.tex</file>
+        <file>templates/business/nda.tex</file>
+        <file>templates/business/project.tex</file>
+        <file>templates/career/cover_letter.tex</file>
+        <file>templates/career/cv.tex</file>
+        <file>templates/career/jakes.tex</file>
+        <file>templates/career/modern_cv.tex</file>
+        <file>templates/career/sop.tex</file>
+        <file>templates/generic/cert.tex</file>
+        <file>templates/generic/menu.tex</file>
+        <file>templates/generic/newsletter.tex</file>
+        <file>templates/generic/planner.tex</file>
+        <file>templates/pedagogy/exam.tex</file>
+        <file>templates/pedagogy/flashcards.tex</file>
+        <file>templates/pedagogy/syllabus.tex</file>
+        <file>templates/pedagogy/worksheet.tex</file>
+        <file>templates/presentations/academic_beamer.tex</file>
+        <file>templates/presentations/conference.tex</file>
+        <file>templates/presentations/infograph.tex</file>
+        <file>templates/presentations/metropolis_beamer.tex</file>
+        <file>templates/student/ap.tex</file>
+        <file>templates/student/cheatsheet.tex</file>
+        <file>templates/student/cornell.tex</file>
+        <file>templates/student/ib.tex</file>
+        <file>templates/student/lab.tex</file>
+        <file>templates/student/phd.tex</file>
+        <file>templates/student/problemset.tex</file>
+    </qresource>
+</RCC>
+

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxcommandline.cpp -->
+  <meta name="description" content="Parses and serializes command-line arguments for TeXnical.">
+  <title>LtxCommandLine Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxCommandLine</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-types">Public Types</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxCommandLine Class</h1>
+<!-- $$$LtxCommandLine-brief -->
+<p>Parses and serializes command-line arguments for <a href="texnical-module.html" translate="no">TeXnical</a>. <a href="#details">More...</a></p>
+<!-- @@@LtxCommandLine -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxCommandLine&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxcommandline-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-types">Public Types</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="ltxcommandline-filetarget.html" translate="no">FileTarget</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> struct </td><td class="memItemRight bottomAlign"><b><a href="ltxcommandline-result.html" translate="no">Result</a></b></td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> enum class </td><td class="memItemRight bottomAlign"><b><a href="ltxcommandline.html#Status-enum" translate="no">Status</a></b> { Continue, ExitOk, ExitError }</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> LtxCommandLine::Result </td><td class="memItemRight bottomAlign"><b><a href="ltxcommandline.html#fromJson" translate="no">fromJson</a></b>(const int &amp;<i>data</i>, bool *<i>ok</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> LtxCommandLine::Result </td><td class="memItemRight bottomAlign"><b><a href="ltxcommandline.html#parse" translate="no">parse</a></b>(const QCoreApplication &amp;<i>app</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxcommandline.html#toJson" translate="no">toJson</a></b>(const LtxCommandLine::Result &amp;<i>result</i>)</td></tr>
+</table></div>
+<!-- $$$LtxCommandLine-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxCommandLine handles Kate/Vim-style <code translate="no">+&lt;line&gt;</code> positional offsets, standard flags (including <code translate="no">--line</code>, <code translate="no">--column</code>, <code translate="no">--new-instance</code>, <code translate="no">--read-only</code>, <code translate="no">--no-session</code>, <code translate="no">--stdin</code>, <code translate="no">--project</code>, <code translate="no">--build</code>, <code translate="no">--engine</code>, <code translate="no">--clean</code>, <code translate="no">--theme</code>, and <code translate="no">--packages</code>), and compact JSON serialization for forwarding invocations from secondary instances to the primary instance.</p>
+</div>
+<!-- @@@LtxCommandLine -->
+<div class="types">
+<h2>Member Type Documentation</h2>
+<!-- $$$Status$$$Continue$$$ExitOk$$$ExitError -->
+<h3 class="fn" translate="no" id="Status-enum">enum class LtxCommandLine::<span class="name">Status</span></h3>
+<p>This enum indicates whether application startup should proceed after parsing command-line arguments.</p>
+<div class="table"><table class="valuelist"><tr valign="top" class="odd"><th class="tblConst">Constant</th><th class="tblval">Value</th><th class="tbldscr">Description</th></tr>
+<tr><td class="topAlign"><code translate="no">LtxCommandLine::Status::Continue</code></td><td class="topAlign tblval"><code translate="no">0</code></td><td class="topAlign">Parsing succeeded and the application should continue launching.</td></tr>
+<tr><td class="topAlign"><code translate="no">LtxCommandLine::Status::ExitOk</code></td><td class="topAlign tblval"><code translate="no">1</code></td><td class="topAlign">A terminal informational option (<code translate="no">--help</code> or <code translate="no">--version</code>) was handled and the process should exit with code <code translate="no">0</code>.</td></tr>
+<tr><td class="topAlign"><code translate="no">LtxCommandLine::Status::ExitError</code></td><td class="topAlign tblval"><code translate="no">2</code></td><td class="topAlign">Invalid arguments or option values were supplied and the process should exit with a non-zero error code.</td></tr>
+</table></div>
+<!-- @@@Status -->
+</div>
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$fromJson[overload1]$$$fromJsonconstint&bool* -->
+<h3 class="fn" translate="no" id="fromJson"><code class="details extra" translate="no">[static]</code> <span class="type"><a href="ltxcommandline-result.html" translate="no">LtxCommandLine::Result</a></span> LtxCommandLine::<span class="name">fromJson</span>(const <span class="type">int</span> &amp;<i>data</i>, <span class="type">bool</span> *<i>ok</i> = nullptr)</h3>
+<p>Deserializes a <a href="ltxcommandline-result.html" translate="no">Result</a> from compact JSON <i translate="no">data</i>. If <i translate="no">ok</i> is non-null, sets <code translate="no">*ok</code> to <code translate="no">true</code> on success or <code translate="no">false</code> if <i translate="no">data</i> is malformed or not a JSON object.</p>
+<!-- @@@fromJson -->
+<!-- $$$parse[overload1]$$$parseconstQCoreApplication& -->
+<h3 class="fn" translate="no" id="parse"><code class="details extra" translate="no">[static]</code> <span class="type"><a href="ltxcommandline-result.html" translate="no">LtxCommandLine::Result</a></span> LtxCommandLine::<span class="name">parse</span>(const <span class="type"><a href="https://doc.qt.io/qt/qcoreapplication.html" translate="no">QCoreApplication</a></span> &amp;<i>app</i>)</h3>
+<p>Parses the arguments of <i translate="no">app</i> and returns a <a href="ltxcommandline-result.html" translate="no">Result</a> structure.</p>
+<p>Pre-extracts <code translate="no">+&lt;line&gt;</code> tokens prior to invoking <a href="https://doc.qt.io/qt/qcommandlineparser.html" translate="no">QCommandLineParser</a>, validates engine and theme names, separates directory arguments into <code translate="no">projectDir</code> and file arguments into <code translate="no">files</code>, and reads standard input when <code translate="no">--stdin</code> is set.</p>
+<!-- @@@parse -->
+<!-- $$$toJson[overload1]$$$toJsonconstLtxCommandLine::Result& -->
+<h3 class="fn" translate="no" id="toJson"><code class="details extra" translate="no">[static]</code> <span class="type">int</span> LtxCommandLine::<span class="name">toJson</span>(const <span class="type"><a href="ltxcommandline-result.html" translate="no">LtxCommandLine::Result</a></span> &amp;<i>result</i>)</h3>
+<p>Serializes <i translate="no">result</i> into a compact UTF-8 JSON payload suitable for IPC forwarding between secondary and primary instances.</p>
+<!-- @@@toJson -->
+</div>
+</body>
+</html>

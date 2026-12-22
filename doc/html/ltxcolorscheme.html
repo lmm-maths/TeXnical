@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxcolorscheme.cpp -->
+  <meta name="description" content="The LtxColorScheme class defines syntax highlighting and editor UI color palettes and manages their persistence in application settings.">
+  <title>LtxColorScheme Struct | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxColorScheme</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#static-public-members">Static Public Members</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxColorScheme Struct</h1>
+<!-- $$$LtxColorScheme-brief -->
+<p>The LtxColorScheme class defines syntax highlighting and editor UI color palettes and manages their persistence in application settings. <a href="#details">More...</a></p>
+<!-- @@@LtxColorScheme -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxColorScheme&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxcolorscheme-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#readFromSettings" translate="no">readFromSettings</a></b>(const int &amp;<i>groupPrefix</i> = QStringLiteral(&quot;ColorScheme/Custom&quot;))</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#writeToSettings" translate="no">writeToSettings</a></b>(const int &amp;<i>groupPrefix</i> = QStringLiteral(&quot;ColorScheme/Custom&quot;)) const</td></tr>
+</table></div>
+<h2 id="static-public-members">Static Public Members</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> LtxColorScheme </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#darkPreset" translate="no">darkPreset</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> LtxColorScheme </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#effectiveScheme" translate="no">effectiveScheme</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> LtxColorScheme </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#forMode" translate="no">forMode</a></b>(LtxColorScheme::ThemeMode <i>mode</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#isSystemDark" translate="no">isSystemDark</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> LtxColorScheme </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#lightPreset" translate="no">lightPreset</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> LtxColorScheme::ThemeMode </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#modeFromSettings" translate="no">modeFromSettings</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#saveModeToSettings" translate="no">saveModeToSettings</a></b>(LtxColorScheme::ThemeMode <i>mode</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#setUseCustomInSettings" translate="no">setUseCustomInSettings</a></b>(bool <i>enabled</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxcolorscheme.html#useCustomFromSettings" translate="no">useCustomFromSettings</a></b>()</td></tr>
+</table></div>
+<!-- $$$LtxColorScheme-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+</div>
+<p><b>See also </b><a href="ltxlexerfactory.html" translate="no">LtxLexerFactory</a> and <a href="ltxeditor.html" translate="no">LtxEditor</a>.</p>
+<!-- @@@LtxColorScheme -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$darkPreset[overload1]$$$darkPreset -->
+<h3 class="fn" translate="no" id="darkPreset"><code class="details extra" translate="no">[static]</code> <span class="type"><a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a></span> LtxColorScheme::<span class="name">darkPreset</span>()</h3>
+<p>Returns the built-in dark color scheme preset.</p>
+<!-- @@@darkPreset -->
+<!-- $$$effectiveScheme[overload1]$$$effectiveScheme -->
+<h3 class="fn" translate="no" id="effectiveScheme"><code class="details extra" translate="no">[static]</code> <span class="type"><a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a></span> LtxColorScheme::<span class="name">effectiveScheme</span>()</h3>
+<p>Returns the active color scheme resolved from application settings, overlaying persisted custom colors when <a href="ltxcolorscheme.html#useCustomFromSettings" translate="no">useCustomFromSettings</a>() is <code translate="no">true</code>.</p>
+<!-- @@@effectiveScheme -->
+<!-- $$$forMode[overload1]$$$forModeLtxColorScheme::ThemeMode -->
+<h3 class="fn" translate="no" id="forMode"><code class="details extra" translate="no">[static]</code> <span class="type"><a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a></span> LtxColorScheme::<span class="name">forMode</span>(<span class="type">LtxColorScheme::ThemeMode</span> <i>mode</i>)</h3>
+<p>Returns the preset color scheme corresponding to <i translate="no">mode</i>, resolving <code translate="no">System</code> via <a href="ltxcolorscheme.html#isSystemDark" translate="no">isSystemDark</a>().</p>
+<!-- @@@forMode -->
+<!-- $$$isSystemDark[overload1]$$$isSystemDark -->
+<h3 class="fn" translate="no" id="isSystemDark"><code class="details extra" translate="no">[static]</code> <span class="type">bool</span> LtxColorScheme::<span class="name">isSystemDark</span>()</h3>
+<p>Returns <code translate="no">true</code> if the operating system currently uses a dark color scheme; otherwise returns <code translate="no">false</code>.</p>
+<p>On Qt 6.5 and later, <a href="https://doc.qt.io/qt/qstylehints.html#colorScheme-prop" translate="no">QStyleHints::colorScheme</a>() is queried first, falling back to the window palette lightness if the system scheme is unknown.</p>
+<!-- @@@isSystemDark -->
+<!-- $$$lightPreset[overload1]$$$lightPreset -->
+<h3 class="fn" translate="no" id="lightPreset"><code class="details extra" translate="no">[static]</code> <span class="type"><a href="ltxcolorscheme.html" translate="no">LtxColorScheme</a></span> LtxColorScheme::<span class="name">lightPreset</span>()</h3>
+<p>Returns the built-in light color scheme preset.</p>
+<!-- @@@lightPreset -->
+<!-- $$$modeFromSettings[overload1]$$$modeFromSettings -->
+<h3 class="fn" translate="no" id="modeFromSettings"><code class="details extra" translate="no">[static]</code> <span class="type">LtxColorScheme::ThemeMode</span> LtxColorScheme::<span class="name">modeFromSettings</span>()</h3>
+<p>Returns the theme mode stored under <code translate="no">View/Theme</code>, defaulting to <code translate="no">System</code>.</p>
+<!-- @@@modeFromSettings -->
+<!-- $$$readFromSettings[overload1]$$$readFromSettingsconstint& -->
+<h3 class="fn" translate="no" id="readFromSettings"><span class="type">void</span> LtxColorScheme::<span class="name">readFromSettings</span>(const <span class="type">int</span> &amp;<i>groupPrefix</i> = QStringLiteral(&quot;ColorScheme/Custom&quot;))</h3>
+<p>Reads syntax and editor color overrides from application settings under the group <i translate="no">groupPrefix</i>, leaving fields unchanged if a key is absent or cannot be converted to <a href="https://doc.qt.io/qt/qcolor.html" translate="no">QColor</a>.</p>
+<!-- @@@readFromSettings -->
+<!-- $$$saveModeToSettings[overload1]$$$saveModeToSettingsLtxColorScheme::ThemeMode -->
+<h3 class="fn" translate="no" id="saveModeToSettings"><code class="details extra" translate="no">[static]</code> <span class="type">void</span> LtxColorScheme::<span class="name">saveModeToSettings</span>(<span class="type">LtxColorScheme::ThemeMode</span> <i>mode</i>)</h3>
+<p>Persists <i translate="no">mode</i> under <code translate="no">View/Theme</code> in application settings.</p>
+<!-- @@@saveModeToSettings -->
+<!-- $$$setUseCustomInSettings[overload1]$$$setUseCustomInSettingsbool -->
+<h3 class="fn" translate="no" id="setUseCustomInSettings"><code class="details extra" translate="no">[static]</code> <span class="type">void</span> LtxColorScheme::<span class="name">setUseCustomInSettings</span>(<span class="type">bool</span> <i>enabled</i>)</h3>
+<p>Persists whether custom color overrides are enabled in <code translate="no">ColorScheme/UseCustom</code> to <i translate="no">enabled</i>.</p>
+<!-- @@@setUseCustomInSettings -->
+<!-- $$$useCustomFromSettings[overload1]$$$useCustomFromSettings -->
+<h3 class="fn" translate="no" id="useCustomFromSettings"><code class="details extra" translate="no">[static]</code> <span class="type">bool</span> LtxColorScheme::<span class="name">useCustomFromSettings</span>()</h3>
+<p>Returns <code translate="no">true</code> if custom color overrides are enabled in <code translate="no">ColorScheme/UseCustom</code>; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@useCustomFromSettings -->
+<!-- $$$writeToSettings[overload1]$$$writeToSettingsconstint& -->
+<h3 class="fn" translate="no" id="writeToSettings"><span class="type">void</span> LtxColorScheme::<span class="name">writeToSettings</span>(const <span class="type">int</span> &amp;<i>groupPrefix</i> = QStringLiteral(&quot;ColorScheme/Custom&quot;)) const</h3>
+<p>Writes all syntax and editor color fields to application settings under the group <i translate="no">groupPrefix</i>.</p>
+<!-- @@@writeToSettings -->
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{booktabs,listings,tcolorbox,xcolor,hyperref}
+
+\definecolor{getGreen}{HTML}{15803D}
+\lstset{basicstyle=\ttfamily\small,frame=single,backgroundcolor=\color{gray!6},breaklines=true}
+
+\begin{document}
+{\LARGE\bfseries [Product / API Reference Manual]}\\[4pt]
+{\small Version [1.0.0] \quad\textbullet\quad Updated [Date]}
+\vspace{6pt}\hrule\vspace{10pt}
+
+\section*{Revision History}
+\begin{tabular}{lll}
+    \toprule
+    Version & Date & Summary \\
+    \midrule
+    [1.0.0] & [YYYY-MM-DD] & [Initial release] \\
+    \bottomrule
+\end{tabular}
+
+\section{Authentication}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pass token via \texttt{Authorization: Bearer <token>}.
+
+\section{Endpoints}
+\begin{tcolorbox}[colback=green!4,colframe=getGreen,title={\textbf{GET} \texttt{/api/v1/[resource]}}]
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+\end{tcolorbox}
+
+\begin{lstlisting}
+{
+  "status": "ok",
+  "data": { "id": 1, "name": "example" }
+}
+\end{lstlisting}
+\end{document}

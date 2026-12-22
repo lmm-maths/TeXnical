@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxgitmanager.cpp -->
+  <meta name="description" content="Provides asynchronous, local-only Git operations powered by libgit2.">
+  <title>LtxGitManager Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxGitManager</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxGitManager Class</h1>
+<!-- $$$LtxGitManager-brief -->
+<p>Provides asynchronous, local-only Git operations powered by <code translate="no">libgit2</code>. <a href="#details">More...</a></p>
+<!-- @@@LtxGitManager -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxGitManager&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxgitmanager-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#abortMerge" translate="no">abortMerge</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#abortRebase" translate="no">abortRebase</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#addGitignorePatterns" translate="no">addGitignorePatterns</a></b>(const int &amp;<i>patterns</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#applyGitignorePreset" translate="no">applyGitignorePreset</a></b>(bool <i>ignoreAux</i>, bool <i>ignorePdf</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#bisectUpdated" translate="no">bisectUpdated</a></b>(const LtxGitBisectState &amp;<i>state</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#cloneLocalRepository" translate="no">cloneLocalRepository</a></b>(const int &amp;<i>localSourceDir</i>, const int &amp;<i>destDir</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#commitCreated" translate="no">commitCreated</a></b>(const int &amp;<i>oid</i>, const int &amp;<i>message</i>, bool <i>isAutoSnapshot</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#commitFilesLoaded" translate="no">commitFilesLoaded</a></b>(const int &amp;<i>commitOid</i>, const int &amp;<i>files</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#computeDiff" translate="no">computeDiff</a></b>(int <i>leftSide</i>, const int &amp;<i>leftCommitOid</i>, int <i>rightSide</i>, const int &amp;<i>rightCommitOid</i>, const int &amp;<i>relPath</i>, const int &amp;<i>liveBuffer</i> = QByteArray())</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#continueRebase" translate="no">continueRebase</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#createAutoSnapshot" translate="no">createAutoSnapshot</a></b>(const int &amp;<i>reason</i> = QStringLiteral(&quot;Compile&quot;))</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#createBranch" translate="no">createBranch</a></b>(const int &amp;<i>branchName</i>, const int &amp;<i>startCommitOid</i> = QString(), bool <i>switchToIt</i> = false)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#createCommit" translate="no">createCommit</a></b>(const int &amp;<i>message</i>, bool <i>stageAllFirst</i> = false, const int &amp;<i>tagName</i> = QString(), bool <i>allowEmpty</i> = false)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#createLabeledSnapshot" translate="no">createLabeledSnapshot</a></b>(const int &amp;<i>label</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#createTag" translate="no">createTag</a></b>(const int &amp;<i>tagName</i>, const int &amp;<i>targetCommitOid</i> = QString(), const int &amp;<i>annotationMessage</i> = QString())</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#deleteBranch" translate="no">deleteBranch</a></b>(const int &amp;<i>branchName</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#deleteTag" translate="no">deleteTag</a></b>(const int &amp;<i>tagName</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#diffReady" translate="no">diffReady</a></b>(const LtxGitDiffResult &amp;<i>diff</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#fileBlobLoaded" translate="no">fileBlobLoaded</a></b>(const int &amp;<i>commitOid</i>, const int &amp;<i>relPath</i>, const int &amp;<i>content</i>, bool <i>isBinary</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#gitignoreLoaded" translate="no">gitignoreLoaded</a></b>(bool <i>exists</i>, bool <i>ignoresAux</i>, bool <i>ignoresPdf</i>, const int &amp;<i>lines</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#grepFinished" translate="no">grepFinished</a></b>(const int &amp;<i>hits</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#grepRepository" translate="no">grepRepository</a></b>(const int &amp;<i>pattern</i>, const int &amp;<i>commitOid</i> = QString(), bool <i>caseSensitive</i> = false, bool <i>useRegex</i> = false)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#historyLoaded" translate="no">historyLoaded</a></b>(const int &amp;<i>commits</i>, int <i>offset</i>, bool <i>hasMore</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#loadCommitFiles" translate="no">loadCommitFiles</a></b>(const int &amp;<i>commitOid</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#loadFileBlob" translate="no">loadFileBlob</a></b>(const int &amp;<i>commitOid</i>, const int &amp;<i>relPath</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#loadGitignoreState" translate="no">loadGitignoreState</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#loadHistory" translate="no">loadHistory</a></b>(int <i>offset</i> = 0, int <i>limit</i> = 100, const int &amp;<i>refOrOid</i> = QString(), const int &amp;<i>filterRelPath</i> = QString(), const int &amp;<i>searchText</i> = QString())</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#loadRefs" translate="no">loadRefs</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#markBisect" translate="no">markBisect</a></b>(bool <i>isGood</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#mergeBranch" translate="no">mergeBranch</a></b>(const int &amp;<i>branchName</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#mergeConflictsDetected" translate="no">mergeConflictsDetected</a></b>(const int &amp;<i>conflictedRelPaths</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#moveFile" translate="no">moveFile</a></b>(const int &amp;<i>oldRelPath</i>, const int &amp;<i>newRelPath</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#operationFailed" translate="no">operationFailed</a></b>(const int &amp;<i>errorMessage</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#operationInfo" translate="no">operationInfo</a></b>(const int &amp;<i>message</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#rebaseOnto" translate="no">rebaseOnto</a></b>(const int &amp;<i>upstreamBranch</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#refreshStatus" translate="no">refreshStatus</a></b>(bool <i>includeIgnored</i> = false)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#refsLoaded" translate="no">refsLoaded</a></b>(const int &amp;<i>branches</i>, const int &amp;<i>tags</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#removeFiles" translate="no">removeFiles</a></b>(const int &amp;<i>relPaths</i>, bool <i>cachedOnly</i> = false)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#removeGitignorePatterns" translate="no">removeGitignorePatterns</a></b>(const int &amp;<i>patterns</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#renameBranch" translate="no">renameBranch</a></b>(const int &amp;<i>oldName</i>, const int &amp;<i>newName</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#resetBisect" translate="no">resetBisect</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#resetToCommit" translate="no">resetToCommit</a></b>(const int &amp;<i>commitOid</i>, LtxGitManager::ResetMode <i>mode</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#resolveConflict" translate="no">resolveConflict</a></b>(const int &amp;<i>relPath</i>, LtxGitManager::ConflictChoice <i>choice</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#restoreFiles" translate="no">restoreFiles</a></b>(const int &amp;<i>relPaths</i>, const int &amp;<i>fromCommitOid</i> = QString())</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#stageAll" translate="no">stageAll</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#stageFiles" translate="no">stageFiles</a></b>(const int &amp;<i>relPaths</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#startBisect" translate="no">startBisect</a></b>(const int &amp;<i>goodCommitOid</i>, const int &amp;<i>badCommitOid</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#statusUpdated" translate="no">statusUpdated</a></b>(const LtxGitStatusSummary &amp;<i>summary</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#switchBranch" translate="no">switchBranch</a></b>(const int &amp;<i>branchName</i>, bool <i>force</i> = false)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#unstageFiles" translate="no">unstageFiles</a></b>(const int &amp;<i>relPaths</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxgitmanager.html#workingTreeFilesModified" translate="no">workingTreeFilesModified</a></b>(const int &amp;<i>absFilePaths</i>)</td></tr>
+</table></div>
+<!-- $$$LtxGitManager-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxGitManager serializes repository operations on a single-threaded internal worker pool and delivers results back to the owning thread via signals. It supports repository discovery and initialization, <code translate="no">.gitignore</code> management, staging and conflict resolution, commits and labeled snapshots, history and diff computation, repository grep, branches, tags, merging, rebasing, resetting, and interactive bisecting.</p>
+<div class="admonition note">
+<p><b>Note: </b>LtxGitManager never automatically initializes a repository during discovery.</p>
+</div>
+</div>
+<!-- @@@LtxGitManager -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$abortMerge[overload1]$$$abortMerge -->
+<h3 class="fn" translate="no" id="abortMerge"><span class="type">void</span> LtxGitManager::<span class="name">abortMerge</span>()</h3>
+<p>Force-checks out <code translate="no">HEAD</code> and cleans up repository merge state, then emits repositoryChanged() and refreshes status.</p>
+<!-- @@@abortMerge -->
+<!-- $$$abortRebase[overload1]$$$abortRebase -->
+<h3 class="fn" translate="no" id="abortRebase"><span class="type">void</span> LtxGitManager::<span class="name">abortRebase</span>()</h3>
+<p>Aborts an in-progress rebase, emits repositoryChanged(), and refreshes status.</p>
+<!-- @@@abortRebase -->
+<!-- $$$addGitignorePatterns[overload1]$$$addGitignorePatternsconstint& -->
+<h3 class="fn" translate="no" id="addGitignorePatterns"><span class="type">void</span> LtxGitManager::<span class="name">addGitignorePatterns</span>(const <span class="type">int</span> &amp;<i>patterns</i>)</h3>
+<p>Appends each non-empty, non-duplicate entry in <i translate="no">patterns</i> to <code translate="no">.gitignore</code> and emits <a href="ltxgitmanager.html#gitignoreLoaded" translate="no">gitignoreLoaded</a>() on success or <a href="ltxgitmanager.html#operationFailed" translate="no">operationFailed</a>() on error.</p>
+<!-- @@@addGitignorePatterns -->
+<!-- $$$applyGitignorePreset[overload1]$$$applyGitignorePresetboolbool -->
+<h3 class="fn" translate="no" id="applyGitignorePreset"><span class="type">void</span> LtxGitManager::<span class="name">applyGitignorePreset</span>(<span class="type">bool</span> <i>ignoreAux</i>, <span class="type">bool</span> <i>ignorePdf</i>)</h3>
+<p>Updates <code translate="no">.gitignore</code> in the active working tree to add or remove the standard LaTeX auxiliary patterns according to <i translate="no">ignoreAux</i>, and to add or remove <code translate="no">*.pdf</code> according to <i translate="no">ignorePdf</i>.</p>
+<p>Emits <a href="ltxgitmanager.html#gitignoreLoaded" translate="no">gitignoreLoaded</a>() and <a href="ltxgitmanager.html#operationInfo" translate="no">operationInfo</a>() on success, or <a href="ltxgitmanager.html#operationFailed" translate="no">operationFailed</a>() if writing fails.</p>
+<!-- @@@applyGitignorePreset -->
+<!-- $$$bisectUpdated[overload1]$$$bisectUpdatedconstLtxGitBisectState& -->
+<h3 class="fn" translate="no" id="bisectUpdated"><span class="type">void</span> LtxGitManager::<span class="name">bisectUpdated</span>(const <span class="type"><a href="ltxgitbisectstate.html" translate="no">LtxGitBisectState</a></span> &amp;<i>state</i>)</h3>
+<p>This signal is emitted whenever the active bisect session <i translate="no">state</i> changes.</p>
+<!-- @@@bisectUpdated -->
+<!-- $$$cloneLocalRepository[overload1]$$$cloneLocalRepositoryconstint&constint& -->
+<h3 class="fn" translate="no" id="cloneLocalRepository"><span class="type">void</span> LtxGitManager::<span class="name">cloneLocalRepository</span>(const <span class="type">int</span> &amp;<i>localSourceDir</i>, const <span class="type">int</span> &amp;<i>destDir</i>)</h3>
+<p>Clones the local repository at <i translate="no">localSourceDir</i> into <i translate="no">destDir</i> without using hard links.</p>
+<p>Emits repositoryChanged() and <a href="ltxgitmanager.html#operationInfo" translate="no">operationInfo</a>() on success, or <a href="ltxgitmanager.html#operationFailed" translate="no">operationFailed</a>() if <i translate="no">localSourceDir</i> does not exist or cloning fails.</p>
+<!-- @@@cloneLocalRepository -->
+<!-- $$$commitCreated[overload1]$$$commitCreatedconstint&constint&bool -->
+<h3 class="fn" translate="no" id="commitCreated"><span class="type">void</span> LtxGitManager::<span class="name">commitCreated</span>(const <span class="type">int</span> &amp;<i>oid</i>, const <span class="type">int</span> &amp;<i>message</i>, <span class="type">bool</span> <i>isAutoSnapshot</i>)</h3>
+<p>This signal is emitted after creating a commit with <i translate="no">oid</i> and <i translate="no">message</i>. <i translate="no">isAutoSnapshot</i> is <code translate="no">true</code> for commits produced by <a href="ltxgitmanager.html#createAutoSnapshot" translate="no">createAutoSnapshot</a>().</p>
+<!-- @@@commitCreated -->
+<!-- $$$commitFilesLoaded[overload1]$$$commitFilesLoadedconstint&constint& -->
+<h3 class="fn" translate="no" id="commitFilesLoaded"><span class="type">void</span> LtxGitManager::<span class="name">commitFilesLoaded</span>(const <span class="type">int</span> &amp;<i>commitOid</i>, const <span class="type">int</span> &amp;<i>files</i>)</h3>
+<p>This signal is emitted when the changed <i translate="no">files</i> for <i translate="no">commitOid</i> finish loading.</p>
+<!-- @@@commitFilesLoaded -->
+<!-- $$$computeDiff[overload1]$$$computeDiffintconstint&intconstint&constint&constint& -->
+<h3 class="fn" translate="no" id="computeDiff"><span class="type">void</span> LtxGitManager::<span class="name">computeDiff</span>(<span class="type">int</span> <i>leftSide</i>, const <span class="type">int</span> &amp;<i>leftCommitOid</i>, <span class="type">int</span> <i>rightSide</i>, const <span class="type">int</span> &amp;<i>rightCommitOid</i>, const <span class="type">int</span> &amp;<i>relPath</i>, const <span class="type">int</span> &amp;<i>liveBuffer</i> = QByteArray())</h3>
+<p>Computes a unified diff with three context lines for <i translate="no">relPath</i> between <i translate="no">leftSide</i> (using <i translate="no">leftCommitOid</i> when applicable) and <i translate="no">rightSide</i> (using <i translate="no">rightCommitOid</i> when applicable), falling back to <i translate="no">liveBuffer</i> for DiffSide::LiveBuffer, and emits <a href="ltxgitmanager.html#diffReady" translate="no">diffReady</a>().</p>
+<!-- @@@computeDiff -->
+<!-- $$$continueRebase[overload1]$$$continueRebase -->
+<h3 class="fn" translate="no" id="continueRebase"><span class="type">void</span> LtxGitManager::<span class="name">continueRebase</span>()</h3>
+<p>Commits the current resolved rebase step and continues applying remaining operations until the rebase finishes or encounters another conflict.</p>
+<!-- @@@continueRebase -->
+<!-- $$$createAutoSnapshot[overload1]$$$createAutoSnapshotconstint& -->
+<h3 class="fn" translate="no" id="createAutoSnapshot"><span class="type">void</span> LtxGitManager::<span class="name">createAutoSnapshot</span>(const <span class="type">int</span> &amp;<i>reason</i> = QStringLiteral(&quot;Compile&quot;))</h3>
+<p>Stages all changes and creates an <code translate="no">[Auto-Snapshot]</code> commit tagged with <i translate="no">reason</i> if there are changes to record. Skips creation when the index is empty on an unborn branch.</p>
+<!-- @@@createAutoSnapshot -->
+<!-- $$$createBranch[overload1]$$$createBranchconstint&constint&bool -->
+<h3 class="fn" translate="no" id="createBranch"><span class="type">void</span> LtxGitManager::<span class="name">createBranch</span>(const <span class="type">int</span> &amp;<i>branchName</i>, const <span class="type">int</span> &amp;<i>startCommitOid</i> = QString(), <span class="type">bool</span> <i>switchToIt</i> = false)</h3>
+<p>Creates a local branch named <i translate="no">branchName</i> pointing to <i translate="no">startCommitOid</i>, or to <code translate="no">HEAD</code> if empty. If <i translate="no">switchToIt</i> is <code translate="no">true</code>, switches to the newly created branch; otherwise reloads references.</p>
+<!-- @@@createBranch -->
+<!-- $$$createCommit[overload1]$$$createCommitconstint&boolconstint&bool -->
+<h3 class="fn" translate="no" id="createCommit"><span class="type">void</span> LtxGitManager::<span class="name">createCommit</span>(const <span class="type">int</span> &amp;<i>message</i>, <span class="type">bool</span> <i>stageAllFirst</i> = false, const <span class="type">int</span> &amp;<i>tagName</i> = QString(), <span class="type">bool</span> <i>allowEmpty</i> = false)</h3>
+<p>Creates a commit with <i translate="no">message</i>. If <i translate="no">stageAllFirst</i> is <code translate="no">true</code>, all working tree changes are staged first. If <i translate="no">tagName</i> is non-empty, a lightweight tag is created at the new commit. When <i translate="no">allowEmpty</i> is <code translate="no">false</code>, a single-parent commit with no changes is skipped.</p>
+<p>Emits repositoryChanged(), <a href="ltxgitmanager.html#commitCreated" translate="no">commitCreated</a>(), and <a href="ltxgitmanager.html#operationInfo" translate="no">operationInfo</a>() on success, and refreshes repository status.</p>
+<!-- @@@createCommit -->
+<!-- $$$createLabeledSnapshot[overload1]$$$createLabeledSnapshotconstint& -->
+<h3 class="fn" translate="no" id="createLabeledSnapshot"><span class="type">void</span> LtxGitManager::<span class="name">createLabeledSnapshot</span>(const <span class="type">int</span> &amp;<i>label</i>)</h3>
+<p>Stages all changes and creates an empty-allowed commit prefixed with <code translate="no">[Snapshot]</code> along with a timestamped lightweight tag under <code translate="no">texnical/</code> derived from <i translate="no">label</i>.</p>
+<!-- @@@createLabeledSnapshot -->
+<!-- $$$createTag[overload1]$$$createTagconstint&constint&constint& -->
+<h3 class="fn" translate="no" id="createTag"><span class="type">void</span> LtxGitManager::<span class="name">createTag</span>(const <span class="type">int</span> &amp;<i>tagName</i>, const <span class="type">int</span> &amp;<i>targetCommitOid</i> = QString(), const <span class="type">int</span> &amp;<i>annotationMessage</i> = QString())</h3>
+<p>Creates a tag named <i translate="no">tagName</i> at <i translate="no">targetCommitOid</i> (or <code translate="no">HEAD</code> if empty). Creates a lightweight tag when <i translate="no">annotationMessage</i> is empty, or an annotated tag otherwise. Reloads references on success.</p>
+<!-- @@@createTag -->
+<!-- $$$deleteBranch[overload1]$$$deleteBranchconstint& -->
+<h3 class="fn" translate="no" id="deleteBranch"><span class="type">void</span> LtxGitManager::<span class="name">deleteBranch</span>(const <span class="type">int</span> &amp;<i>branchName</i>)</h3>
+<p>Deletes the local branch <i translate="no">branchName</i> and reloads references on success.</p>
+<!-- @@@deleteBranch -->
+<!-- $$$deleteTag[overload1]$$$deleteTagconstint& -->
+<h3 class="fn" translate="no" id="deleteTag"><span class="type">void</span> LtxGitManager::<span class="name">deleteTag</span>(const <span class="type">int</span> &amp;<i>tagName</i>)</h3>
+<p>Deletes the tag named <i translate="no">tagName</i> and reloads references on success.</p>
+<!-- @@@deleteTag -->
+<!-- $$$diffReady[overload1]$$$diffReadyconstLtxGitDiffResult& -->
+<h3 class="fn" translate="no" id="diffReady"><span class="type">void</span> LtxGitManager::<span class="name">diffReady</span>(const <span class="type"><a href="ltxgitdiffresult.html" translate="no">LtxGitDiffResult</a></span> &amp;<i>diff</i>)</h3>
+<p>This signal is emitted when <a href="ltxgitmanager.html#computeDiff" translate="no">computeDiff</a>() completes with <i translate="no">diff</i>.</p>
+<!-- @@@diffReady -->
+<!-- $$$fileBlobLoaded[overload1]$$$fileBlobLoadedconstint&constint&constint&bool -->
+<h3 class="fn" translate="no" id="fileBlobLoaded"><span class="type">void</span> LtxGitManager::<span class="name">fileBlobLoaded</span>(const <span class="type">int</span> &amp;<i>commitOid</i>, const <span class="type">int</span> &amp;<i>relPath</i>, const <span class="type">int</span> &amp;<i>content</i>, <span class="type">bool</span> <i>isBinary</i>)</h3>
+<p>This signal is emitted when the blob <i translate="no">content</i> for <i translate="no">relPath</i> at <i translate="no">commitOid</i> has been loaded. <i translate="no">isBinary</i> indicates whether <code translate="no">libgit2</code> classified the blob as binary.</p>
+<!-- @@@fileBlobLoaded -->
+<!-- $$$gitignoreLoaded[overload1]$$$gitignoreLoadedboolboolboolconstint& -->
+<h3 class="fn" translate="no" id="gitignoreLoaded"><span class="type">void</span> LtxGitManager::<span class="name">gitignoreLoaded</span>(<span class="type">bool</span> <i>exists</i>, <span class="type">bool</span> <i>ignoresAux</i>, <span class="type">bool</span> <i>ignoresPdf</i>, const <span class="type">int</span> &amp;<i>lines</i>)</h3>
+<p>This signal is emitted after reading or updating <code translate="no">.gitignore</code>. <i translate="no">exists</i> indicates whether the file exists on disk, <i translate="no">ignoresAux</i> and <i translate="no">ignoresPdf</i> indicate whether the corresponding presets are active, and <i translate="no">lines</i> holds the file contents.</p>
+<!-- @@@gitignoreLoaded -->
+<!-- $$$grepFinished[overload1]$$$grepFinishedconstint& -->
+<h3 class="fn" translate="no" id="grepFinished"><span class="type">void</span> LtxGitManager::<span class="name">grepFinished</span>(const <span class="type">int</span> &amp;<i>hits</i>)</h3>
+<p>This signal is emitted when <a href="ltxgitmanager.html#grepRepository" translate="no">grepRepository</a>() finishes with matching <i translate="no">hits</i>.</p>
+<!-- @@@grepFinished -->
+<!-- $$$grepRepository[overload1]$$$grepRepositoryconstint&constint&boolbool -->
+<h3 class="fn" translate="no" id="grepRepository"><span class="type">void</span> LtxGitManager::<span class="name">grepRepository</span>(const <span class="type">int</span> &amp;<i>pattern</i>, const <span class="type">int</span> &amp;<i>commitOid</i> = QString(), <span class="type">bool</span> <i>caseSensitive</i> = false, <span class="type">bool</span> <i>useRegex</i> = false)</h3>
+<p>Searches non-binary blobs (up to 4 MiB each) in <i translate="no">commitOid</i>, or <code translate="no">HEAD</code> if empty, for <i translate="no">pattern</i> using <i translate="no">caseSensitive</i> and <i translate="no">useRegex</i> matching.</p>
+<p>Stops after collecting 2,000 matches and emits <a href="ltxgitmanager.html#grepFinished" translate="no">grepFinished</a>().</p>
+<!-- @@@grepRepository -->
+<!-- $$$historyLoaded[overload1]$$$historyLoadedconstint&intbool -->
+<h3 class="fn" translate="no" id="historyLoaded"><span class="type">void</span> LtxGitManager::<span class="name">historyLoaded</span>(const <span class="type">int</span> &amp;<i>commits</i>, <span class="type">int</span> <i>offset</i>, <span class="type">bool</span> <i>hasMore</i>)</h3>
+<p>This signal is emitted when a commit history page starting at <i translate="no">offset</i> finishes loading into <i translate="no">commits</i>. <i translate="no">hasMore</i> is <code translate="no">true</code> when additional matching commits remain.</p>
+<!-- @@@historyLoaded -->
+<!-- $$$loadCommitFiles[overload1]$$$loadCommitFilesconstint& -->
+<h3 class="fn" translate="no" id="loadCommitFiles"><span class="type">void</span> LtxGitManager::<span class="name">loadCommitFiles</span>(const <span class="type">int</span> &amp;<i>commitOid</i>)</h3>
+<p>Loads the list of files changed in <i translate="no">commitOid</i> relative to its first parent (or an empty tree for root commits), including rename/copy detection and line counts, and emits <a href="ltxgitmanager.html#commitFilesLoaded" translate="no">commitFilesLoaded</a>().</p>
+<!-- @@@loadCommitFiles -->
+<!-- $$$loadFileBlob[overload1]$$$loadFileBlobconstint&constint& -->
+<h3 class="fn" translate="no" id="loadFileBlob"><span class="type">void</span> LtxGitManager::<span class="name">loadFileBlob</span>(const <span class="type">int</span> &amp;<i>commitOid</i>, const <span class="type">int</span> &amp;<i>relPath</i>)</h3>
+<p>Reads the raw content of <i translate="no">relPath</i> from <i translate="no">commitOid</i> asynchronously and emits <a href="ltxgitmanager.html#fileBlobLoaded" translate="no">fileBlobLoaded</a>().</p>
+<!-- @@@loadFileBlob -->
+<!-- $$$loadGitignoreState[overload1]$$$loadGitignoreState -->
+<h3 class="fn" translate="no" id="loadGitignoreState"><span class="type">void</span> LtxGitManager::<span class="name">loadGitignoreState</span>()</h3>
+<p>Reads <code translate="no">.gitignore</code> from the active working tree asynchronously and emits <a href="ltxgitmanager.html#gitignoreLoaded" translate="no">gitignoreLoaded</a>().</p>
+<!-- @@@loadGitignoreState -->
+<!-- $$$loadHistory[overload1]$$$loadHistoryintintconstint&constint&constint& -->
+<h3 class="fn" translate="no" id="loadHistory"><span class="type">void</span> LtxGitManager::<span class="name">loadHistory</span>(<span class="type">int</span> <i>offset</i> = 0, <span class="type">int</span> <i>limit</i> = 100, const <span class="type">int</span> &amp;<i>refOrOid</i> = QString(), const <span class="type">int</span> &amp;<i>filterRelPath</i> = QString(), const <span class="type">int</span> &amp;<i>searchText</i> = QString())</h3>
+<p>Loads up to <i translate="no">limit</i> commits starting at <i translate="no">offset</i>, ordered topologically and by commit time, and emits <a href="ltxgitmanager.html#historyLoaded" translate="no">historyLoaded</a>().</p>
+<p>If <i translate="no">refOrOid</i> is empty, history is walked from <code translate="no">HEAD</code>; if it is <code translate="no">&quot;*&quot;</code>, all local branches and tags are included; otherwise it is resolved as a commit OID or reference name. Results may be narrowed by <i translate="no">filterRelPath</i> and case-insensitive <i translate="no">searchText</i> matching the commit message, author name, or commit OID prefix.</p>
+<!-- @@@loadHistory -->
+<!-- $$$loadRefs[overload1]$$$loadRefs -->
+<h3 class="fn" translate="no" id="loadRefs"><span class="type">void</span> LtxGitManager::<span class="name">loadRefs</span>()</h3>
+<p>Enumerates all local branches and tags asynchronously and emits <a href="ltxgitmanager.html#refsLoaded" translate="no">refsLoaded</a>().</p>
+<!-- @@@loadRefs -->
+<!-- $$$markBisect[overload1]$$$markBisectbool -->
+<h3 class="fn" translate="no" id="markBisect"><span class="type">void</span> LtxGitManager::<span class="name">markBisect</span>(<span class="type">bool</span> <i>isGood</i>)</h3>
+<p>Marks the currently checked-out bisect candidate as good if <i translate="no">isGood</i> is <code translate="no">true</code>, or bad otherwise, checks out the next candidate (or identifies the culprit commit), and emits <a href="ltxgitmanager.html#bisectUpdated" translate="no">bisectUpdated</a>().</p>
+<!-- @@@markBisect -->
+<!-- $$$mergeBranch[overload1]$$$mergeBranchconstint& -->
+<h3 class="fn" translate="no" id="mergeBranch"><span class="type">void</span> LtxGitManager::<span class="name">mergeBranch</span>(const <span class="type">int</span> &amp;<i>branchName</i>)</h3>
+<p>Merges the local branch <i translate="no">branchName</i> into <code translate="no">HEAD</code>.</p>
+<p>Performs a fast-forward when possible, creates a merge commit automatically when there are no conflicts, or emits <a href="ltxgitmanager.html#mergeConflictsDetected" translate="no">mergeConflictsDetected</a>() when conflicts require manual resolution.</p>
+<!-- @@@mergeBranch -->
+<!-- $$$mergeConflictsDetected[overload1]$$$mergeConflictsDetectedconstint& -->
+<h3 class="fn" translate="no" id="mergeConflictsDetected"><span class="type">void</span> LtxGitManager::<span class="name">mergeConflictsDetected</span>(const <span class="type">int</span> &amp;<i>conflictedRelPaths</i>)</h3>
+<p>This signal is emitted when a merge or rebase stops with unresolved conflicts at <i translate="no">conflictedRelPaths</i>.</p>
+<!-- @@@mergeConflictsDetected -->
+<!-- $$$moveFile[overload1]$$$moveFileconstint&constint& -->
+<h3 class="fn" translate="no" id="moveFile"><span class="type">void</span> LtxGitManager::<span class="name">moveFile</span>(const <span class="type">int</span> &amp;<i>oldRelPath</i>, const <span class="type">int</span> &amp;<i>newRelPath</i>)</h3>
+<p>Moves <i translate="no">oldRelPath</i> to <i translate="no">newRelPath</i> on disk, updates the Git index to reflect the rename, emits <a href="ltxgitmanager.html#workingTreeFilesModified" translate="no">workingTreeFilesModified</a>(), and refreshes repository status.</p>
+<!-- @@@moveFile -->
+<!-- $$$operationFailed[overload1]$$$operationFailedconstint& -->
+<h3 class="fn" translate="no" id="operationFailed"><span class="type">void</span> LtxGitManager::<span class="name">operationFailed</span>(const <span class="type">int</span> &amp;<i>errorMessage</i>)</h3>
+<p>This signal is emitted with <i translate="no">errorMessage</i> when a Git operation fails.</p>
+<!-- @@@operationFailed -->
+<!-- $$$operationInfo[overload1]$$$operationInfoconstint& -->
+<h3 class="fn" translate="no" id="operationInfo"><span class="type">void</span> LtxGitManager::<span class="name">operationInfo</span>(const <span class="type">int</span> &amp;<i>message</i>)</h3>
+<p>This signal is emitted with a user-facing status <i translate="no">message</i> after an operation completes or is skipped.</p>
+<!-- @@@operationInfo -->
+<!-- $$$rebaseOnto[overload1]$$$rebaseOntoconstint& -->
+<h3 class="fn" translate="no" id="rebaseOnto"><span class="type">void</span> LtxGitManager::<span class="name">rebaseOnto</span>(const <span class="type">int</span> &amp;<i>upstreamBranch</i>)</h3>
+<p>Rebases the current branch onto the local branch <i translate="no">upstreamBranch</i>.</p>
+<p>Pauses and emits <a href="ltxgitmanager.html#mergeConflictsDetected" translate="no">mergeConflictsDetected</a>() if conflicts are encountered; otherwise finishes the rebase and refreshes status.</p>
+<!-- @@@rebaseOnto -->
+<!-- $$$refreshStatus[overload1]$$$refreshStatusbool -->
+<h3 class="fn" translate="no" id="refreshStatus"><span class="type">void</span> LtxGitManager::<span class="name">refreshStatus</span>(<span class="type">bool</span> <i>includeIgnored</i> = false)</h3>
+<p>Computes the index and working tree status asynchronously and emits <a href="ltxgitmanager.html#statusUpdated" translate="no">statusUpdated</a>(). If <i translate="no">includeIgnored</i> is <code translate="no">true</code>, ignored files are included in the summary.</p>
+<!-- @@@refreshStatus -->
+<!-- $$$refsLoaded[overload1]$$$refsLoadedconstint&constint& -->
+<h3 class="fn" translate="no" id="refsLoaded"><span class="type">void</span> LtxGitManager::<span class="name">refsLoaded</span>(const <span class="type">int</span> &amp;<i>branches</i>, const <span class="type">int</span> &amp;<i>tags</i>)</h3>
+<p>This signal is emitted when local <i translate="no">branches</i> and <i translate="no">tags</i> finish loading.</p>
+<!-- @@@refsLoaded -->
+<!-- $$$removeFiles[overload1]$$$removeFilesconstint&bool -->
+<h3 class="fn" translate="no" id="removeFiles"><span class="type">void</span> LtxGitManager::<span class="name">removeFiles</span>(const <span class="type">int</span> &amp;<i>relPaths</i>, <span class="type">bool</span> <i>cachedOnly</i> = false)</h3>
+<p>Removes each path in <i translate="no">relPaths</i> from the Git index. When <i translate="no">cachedOnly</i> is <code translate="no">false</code>, the corresponding files are also deleted from disk and <a href="ltxgitmanager.html#workingTreeFilesModified" translate="no">workingTreeFilesModified</a>() is emitted.</p>
+<!-- @@@removeFiles -->
+<!-- $$$removeGitignorePatterns[overload1]$$$removeGitignorePatternsconstint& -->
+<h3 class="fn" translate="no" id="removeGitignorePatterns"><span class="type">void</span> LtxGitManager::<span class="name">removeGitignorePatterns</span>(const <span class="type">int</span> &amp;<i>patterns</i>)</h3>
+<p>Removes each trimmed entry in <i translate="no">patterns</i> from <code translate="no">.gitignore</code> and emits <a href="ltxgitmanager.html#gitignoreLoaded" translate="no">gitignoreLoaded</a>() on success or <a href="ltxgitmanager.html#operationFailed" translate="no">operationFailed</a>() on error.</p>
+<!-- @@@removeGitignorePatterns -->
+<!-- $$$renameBranch[overload1]$$$renameBranchconstint&constint& -->
+<h3 class="fn" translate="no" id="renameBranch"><span class="type">void</span> LtxGitManager::<span class="name">renameBranch</span>(const <span class="type">int</span> &amp;<i>oldName</i>, const <span class="type">int</span> &amp;<i>newName</i>)</h3>
+<p>Renames the local branch <i translate="no">oldName</i> to <i translate="no">newName</i>, emits repositoryChanged() and <a href="ltxgitmanager.html#operationInfo" translate="no">operationInfo</a>(), and reloads references.</p>
+<!-- @@@renameBranch -->
+<!-- $$$resetBisect[overload1]$$$resetBisect -->
+<h3 class="fn" translate="no" id="resetBisect"><span class="type">void</span> LtxGitManager::<span class="name">resetBisect</span>()</h3>
+<p>Ends the active bisect session and restores the original branch or detached <code translate="no">HEAD</code> commit.</p>
+<!-- @@@resetBisect -->
+<!-- $$$resetToCommit[overload1]$$$resetToCommitconstint&LtxGitManager::ResetMode -->
+<h3 class="fn" translate="no" id="resetToCommit"><span class="type">void</span> LtxGitManager::<span class="name">resetToCommit</span>(const <span class="type">int</span> &amp;<i>commitOid</i>, <span class="type">LtxGitManager::ResetMode</span> <i>mode</i>)</h3>
+<p>Resets <code translate="no">HEAD</code> to <i translate="no">commitOid</i> using <i translate="no">mode</i>, then emits repositoryChanged() and refreshes status.</p>
+<!-- @@@resetToCommit -->
+<!-- $$$resolveConflict[overload1]$$$resolveConflictconstint&LtxGitManager::ConflictChoice -->
+<h3 class="fn" translate="no" id="resolveConflict"><span class="type">void</span> LtxGitManager::<span class="name">resolveConflict</span>(const <span class="type">int</span> &amp;<i>relPath</i>, <span class="type">LtxGitManager::ConflictChoice</span> <i>choice</i>)</h3>
+<p>Resolves the merge conflict at <i translate="no">relPath</i> according to <i translate="no">choice</i>, removes the conflict entry from the index, updates the index entry, and refreshes repository status.</p>
+<!-- @@@resolveConflict -->
+<!-- $$$restoreFiles[overload1]$$$restoreFilesconstint&constint& -->
+<h3 class="fn" translate="no" id="restoreFiles"><span class="type">void</span> LtxGitManager::<span class="name">restoreFiles</span>(const <span class="type">int</span> &amp;<i>relPaths</i>, const <span class="type">int</span> &amp;<i>fromCommitOid</i> = QString())</h3>
+<p>Restores each path in <i translate="no">relPaths</i> from <i translate="no">fromCommitOid</i>, or from <code translate="no">HEAD</code> (or the index if <code translate="no">HEAD</code> is unborn) when <i translate="no">fromCommitOid</i> is empty.</p>
+<p>Emits <a href="ltxgitmanager.html#workingTreeFilesModified" translate="no">workingTreeFilesModified</a>() and <a href="ltxgitmanager.html#operationInfo" translate="no">operationInfo</a>() on success, then refreshes repository status.</p>
+<!-- @@@restoreFiles -->
+<!-- $$$stageAll[overload1]$$$stageAll -->
+<h3 class="fn" translate="no" id="stageAll"><span class="type">void</span> LtxGitManager::<span class="name">stageAll</span>()</h3>
+<p>Stages all working tree changes, including untracked files and updates to tracked files, then refreshes repository status.</p>
+<!-- @@@stageAll -->
+<!-- $$$stageFiles[overload1]$$$stageFilesconstint& -->
+<h3 class="fn" translate="no" id="stageFiles"><span class="type">void</span> LtxGitManager::<span class="name">stageFiles</span>(const <span class="type">int</span> &amp;<i>relPaths</i>)</h3>
+<p>Stages additions, modifications, and deletions for each path in <i translate="no">relPaths</i> relative to the repository root, then refreshes repository status.</p>
+<!-- @@@stageFiles -->
+<!-- $$$startBisect[overload1]$$$startBisectconstint&constint& -->
+<h3 class="fn" translate="no" id="startBisect"><span class="type">void</span> LtxGitManager::<span class="name">startBisect</span>(const <span class="type">int</span> &amp;<i>goodCommitOid</i>, const <span class="type">int</span> &amp;<i>badCommitOid</i>)</h3>
+<p>Starts a bisect session between <i translate="no">goodCommitOid</i> and <i translate="no">badCommitOid</i>, checks out the midpoint candidate as a detached <code translate="no">HEAD</code>, and emits <a href="ltxgitmanager.html#bisectUpdated" translate="no">bisectUpdated</a>().</p>
+<!-- @@@startBisect -->
+<!-- $$$statusUpdated[overload1]$$$statusUpdatedconstLtxGitStatusSummary& -->
+<h3 class="fn" translate="no" id="statusUpdated"><span class="type">void</span> LtxGitManager::<span class="name">statusUpdated</span>(const <span class="type"><a href="ltxgitstatussummary.html" translate="no">LtxGitStatusSummary</a></span> &amp;<i>summary</i>)</h3>
+<p>This signal is emitted when a status refresh completes with <i translate="no">summary</i>.</p>
+<!-- @@@statusUpdated -->
+<!-- $$$switchBranch[overload1]$$$switchBranchconstint&bool -->
+<h3 class="fn" translate="no" id="switchBranch"><span class="type">void</span> LtxGitManager::<span class="name">switchBranch</span>(const <span class="type">int</span> &amp;<i>branchName</i>, <span class="type">bool</span> <i>force</i> = false)</h3>
+<p>Checks out the local branch <i translate="no">branchName</i> and updates <code translate="no">HEAD</code>. When <i translate="no">force</i> is <code translate="no">true</code>, a forced checkout is performed; otherwise a safe checkout is used. Emits repositoryChanged(), reloads references, and refreshes status on success.</p>
+<!-- @@@switchBranch -->
+<!-- $$$unstageFiles[overload1]$$$unstageFilesconstint& -->
+<h3 class="fn" translate="no" id="unstageFiles"><span class="type">void</span> LtxGitManager::<span class="name">unstageFiles</span>(const <span class="type">int</span> &amp;<i>relPaths</i>)</h3>
+<p>Removes each path in <i translate="no">relPaths</i> from the index (or resets it to <code translate="no">HEAD</code> if <code translate="no">HEAD</code> is born), then refreshes repository status.</p>
+<!-- @@@unstageFiles -->
+<!-- $$$workingTreeFilesModified[overload1]$$$workingTreeFilesModifiedconstint& -->
+<h3 class="fn" translate="no" id="workingTreeFilesModified"><span class="type">void</span> LtxGitManager::<span class="name">workingTreeFilesModified</span>(const <span class="type">int</span> &amp;<i>absFilePaths</i>)</h3>
+<p>This signal is emitted when an operation modifies, moves, or deletes the files listed in <i translate="no">absFilePaths</i> on disk.</p>
+<!-- @@@workingTreeFilesModified -->
+</div>
+</body>
+</html>
