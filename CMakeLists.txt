@@ -27,9 +27,9 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets Network Pdf PdfWidgets Concurrent)
 set(TEXNICAL_RESOURCES
     "${CMAKE_CURRENT_LIST_DIR}/rsc/TeXnical.qrc")
 
-if (WIN32)
-    list(APPEND TEXNICAL_RESOURCES "${CMAKE_CURRENT_LIST_DIR}/rsc/TeXnical.rc")
-endif ()
+# if (WIN32)
+#     list(APPEND TEXNICAL_RESOURCES "${CMAKE_CURRENT_LIST_DIR}/rsc/TeXnical.rc")
+# endif ()
 
 qt_add_executable(TeXnical
     MANUAL_FINALIZATION
@@ -69,7 +69,7 @@ endif (TEXNICAL_OS STREQUAL "win32")
 option(TEXNICAL_BUNDLE_TINYTEX "Bundle TinyTeX in install output (Full Variant)" ON)
 if (TEXNICAL_BUNDLE_TINYTEX AND EXISTS "${CMAKE_CURRENT_LIST_DIR}/assets/texmf")
     install (DIRECTORY "${CMAKE_CURRENT_LIST_DIR}/assets/texmf"
-        DESTINATION "${CMAKE_INSTALL_BINDIR}")
+        DESTINATION "${CMAKE_INSTALL_BINDIR}/assets" USE_SOURCE_PERMISSIONS)
 endif (TEXNICAL_BUNDLE_TINYTEX AND EXISTS "${CMAKE_CURRENT_LIST_DIR}/assets/texmf")
 
 message(STATUS "QScintilla library is at ${QSCINTILLA_LIB}")
@@ -113,5 +113,9 @@ install(TARGETS TeXnical
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+if (WIN32)
+    target_link_libraries(TeXnical PRIVATE shlwapi)
+endif (WIN32)
 
 qt_finalize_executable(TeXnical)
