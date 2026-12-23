@@ -59,6 +59,10 @@ target_link_libraries(TeXnicalTests PRIVATE
     "${TEST_ZLIB_LIB}"
 )
 
+if (WIN32)
+    target_link_libraries(TeXnicalTests PRIVATE shlwapi)
+endif (WIN32)
+
 set_target_properties(TeXnicalTests PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests"
     MACOSX_BUNDLE FALSE
