@@ -189,6 +189,13 @@ LtxEditor::LtxEditor(QWidget *parent)
     setCallTipsStyle(CallTipsNone);
     SendScintilla(QsciScintillaBase::SCI_SETMOUSEDWELLTIME, 450);
 
+    //******* Vertical / Rectangular block selection & multi-cursor typing
+    SendScintilla(QsciScintillaBase::SCI_SETRECTANGULARSELECTIONMODIFIER, QsciScintillaBase::SCMOD_ALT);
+    SendScintilla(QsciScintillaBase::SCI_SETMULTIPLESELECTION, true);
+    SendScintilla(QsciScintillaBase::SCI_SETADDITIONALSELECTIONTYPING, true);
+    SendScintilla(QsciScintillaBase::SCI_SETMULTIPASTE, QsciScintillaBase::SC_MULTIPASTE_EACH);
+    SendScintilla(QsciScintillaBase::SCI_SETVIRTUALSPACEOPTIONS, QsciScintillaBase::SCVS_RECTANGULARSELECTION);
+
     m_errorMarker = markerDefine(Circle);
     m_warningMarker = markerDefine(RightTriangle);
 
@@ -288,11 +295,21 @@ LtxEditor::LtxEditor(QWidget *parent)
 
     Returns \c true on success; otherwise returns \c false.
 */
-bool LtxEditor::openFile(const QString &filePath)
+bool LtxEditor::openFile(const QString &filePath, bool preservePosition)
 {
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         return false;
+    }
+
+    int savedFirstVis = 0;
+    int savedXOff = 0;
+    int savedLine = 0;
+    int savedCol = 0;
+    if (preservePosition) {
+        savedFirstVis = static_cast<int>(SendScintilla(QsciScintillaBase::SCI_GETFIRSTVISIBLELINE));
+        savedXOff = static_cast<int>(SendScintilla(QsciScintillaBase::SCI_GETXOFFSET));
+        getCursorPosition(&savedLine, &savedCol);
     }
 
     m_filePath = QFileInfo(filePath).absoluteFilePath();
@@ -314,6 +331,15 @@ bool LtxEditor::openFile(const QString &filePath)
     applyDefaultSettings();
     scheduleViewportSpellcheck();
     recomputeWordCount();
+
+    if (preservePosition && lines() > 0) {
+        const int targetLine = qBound(0, savedLine, lines() - 1);
+        const int lineLenBytes = text(targetLine).toUtf8().size();
+        setCursorPosition(targetLine, qBound(0, savedCol, lineLenBytes));
+        SendScintilla(QsciScintillaBase::SCI_SETFIRSTVISIBLELINE,
+            qBound(0, savedFirstVis, lines() - 1));
+        SendScintilla(QsciScintillaBase::SCI_SETXOFFSET, savedXOff);
+    }
 
     return true;
 }
@@ -854,32 +880,21 @@ void LtxEditor::keyPressEvent(QKeyEvent *event)
         return;
     }
 
-    DEF_SETTINGS;
-    const bool autoPair = GET_SETTINGS_WITH("Editor/AutoPair", bool, true);
-    const bool autoBeginEnd = GET_SETTINGS_WITH("Editor/AutoBeginEnd", bool, true);
+    const bool isRectOrMulti =
+        (SendScintilla(QsciScintillaBase::SCI_GETSELECTIONS) > 1)
+        || (SendScintilla(QsciScintillaBase::SCI_SELECTIONISRECTANGLE) != 0);
 
-    if (autoPair && toSelectionWrap(event)) {
-        return;
-    }
+    if (!isRectOrMulti) {
+        DEF_SETTINGS;
+        const bool autoPair = GET_SETTINGS_WITH("Editor/AutoPair", bool, true);
+        const bool autoBeginEnd = GET_SETTINGS_WITH("Editor/AutoBeginEnd", bool, true);
 
-    if (autoPair && toSmartBackspace(event)) {
-        return;
-    }
-
-    if (autoPair && toSmartDelete(event)) {
-        return;
-    }
-
-    if (autoBeginEnd && toAutoBeginEndOnEnter(event)) {
-        return;
-    }
-
-    if (autoPair && toAutoIndentOnEnter(event)) {
-        return;
-    }
-
-    if (autoPair && toAutoPair(event)) {
-        return;
+        if (autoPair && toSelectionWrap(event)) return;
+        if (autoPair && toSmartBackspace(event)) return;
+        if (autoPair && toSmartDelete(event)) return;
+        if (autoBeginEnd && toAutoBeginEndOnEnter(event)) return;
+        if (autoPair && toAutoIndentOnEnter(event)) return;
+        if (autoPair && toAutoPair(event)) return;
     }
 
     if (event->key() == Qt::Key_Space && (event->modifiers() & Qt::ControlModifier)) {

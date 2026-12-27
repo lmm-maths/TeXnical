@@ -4,7 +4,7 @@
 #include <QPdfDocument>
 #include <QWidget>
 
-#include <LtxGlobals>
+#include <widgets/LtxPdfView>
 
 class QComboBox;
 class QLabel;
@@ -13,8 +13,6 @@ class QStackedWidget;
 class QToolButton;
 
 LTX_NAMESPACE
-
-class LtxPdfView;
 
 class LtxPdfPane : public QWidget
 {
@@ -65,7 +63,7 @@ private:
     QPdfDocument *m_document;
 
     QString m_pdfPath;
-    qreal m_pendingScrollRatio;
+    LtxPdfView::PdfViewportAnchor m_pendingAnchor;
     bool m_compileEnabled = false;
     bool m_isCompiling = false;
 };

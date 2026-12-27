@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- ltxtexlivemanager.cpp -->
+  <meta name="description" content="Runs asynchronous TinyTeX and TeX Live inspection and maintenance tasks.">
+  <title>LtxTexLiveManager Class | TeXnical 0.7.0</title>
+</head>
+<body>
+<ul class="breadcrumb">
+<li><a href="texnical-module.html" translate="no">TeXnical</a></li>
+<li>LtxTexLiveManager</li>
+</ul>
+<div class="sidebar">
+<div class="toc">
+<h3 id="toc">Contents</h3>
+<ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
+<li class="level1"><a href="#details">Detailed Description</a></li>
+</ul>
+</div>
+<div class="sidebar-content" id="sidebar-content"></div></div>
+<h1 class="title" translate="no">LtxTexLiveManager Class</h1>
+<!-- $$$LtxTexLiveManager-brief -->
+<p>Runs asynchronous TinyTeX and TeX Live inspection and maintenance tasks. <a href="#details">More...</a></p>
+<!-- @@@LtxTexLiveManager -->
+<div class="table"><table class="alignedsummary requisites" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> Header:</td><td class="memItemRight bottomAlign"> <code translate="no">#include &lt;LtxTexLiveManager&gt;</code></td></tr>
+</table></div>
+<ul>
+<li><a href="ltxtexlivemanager-members.html">List of all members, including inherited members</a></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#diagnosticHint" translate="no">diagnosticHint</a></b>(const int &amp;<i>hintMessage</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#lookupFileKpsewhich" translate="no">lookupFileKpsewhich</a></b>(const int &amp;<i>filename</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#outputReceived" translate="no">outputReceived</a></b>(const int &amp;<i>chunk</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#rebuildFontMaps" translate="no">rebuildFontMaps</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#rebuildFormats" translate="no">rebuildFormats</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#refreshFilenameDb" translate="no">refreshFilenameDb</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#runCustomTlmgr" translate="no">runCustomTlmgr</a></b>(const int &amp;<i>args</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#runTlmgrCheckAll" translate="no">runTlmgrCheckAll</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#setRepositoryUrl" translate="no">setRepositoryUrl</a></b>(const int &amp;<i>repoUrl</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#stop" translate="no">stop</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#taskFinished" translate="no">taskFinished</a></b>(bool <i>success</i>, const int &amp;<i>summary</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#taskStarted" translate="no">taskStarted</a></b>(const int &amp;<i>label</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#updateAllPackages" translate="no">updateAllPackages</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxtexlivemanager.html#updateTlmgrSelf" translate="no">updateTlmgrSelf</a></b>()</td></tr>
+</table></div>
+<!-- $$$LtxTexLiveManager-description -->
+<div class="descr">
+<h2 id="details">Detailed Description</h2>
+<p>LtxTexLiveManager executes command-line tools such as <code translate="no">tlmgr</code>, <code translate="no">kpsewhich</code>, <code translate="no">mktexlsr</code>, <code translate="no">fmtutil</code>, and <code translate="no">updmap</code> through a single managed <a href="https://doc.qt.io/qt/qprocess.html" translate="no">QProcess</a> with merged standard output and error channels. Only one task runs at a time; calls that start a new operation return immediately while isBusy() is <code translate="no">true</code>.</p>
+<p>For each invocation, the manager prepends <code translate="no">TeX/CustomBinDir</code> (if set) to <code translate="no">PATH</code>, places <a href="ltxcompiler.html#bundledTexBinDir" translate="no">LtxCompiler::bundledTexBinDir</a>() ahead of or behind the system <code translate="no">PATH</code> according to <code translate="no">TeX/PreferSystemTex</code>, and exports <code translate="no">TEXMFHOME</code> when LtxPackageManager::activeUserTexmfHome() is non-empty.</p>
+</div>
+<p><b>See also </b><a href="ltxtexlivemanagerdialog.html" translate="no">LtxTexLiveManagerDialog</a>, <a href="ltxpackagemanager.html" translate="no">LtxPackageManager</a>, and <a href="ltxcompiler.html" translate="no">LtxCompiler</a>.</p>
+<!-- @@@LtxTexLiveManager -->
+<div class="func">
+<h2>Member Function Documentation</h2>
+<!-- $$$diagnosticHint[overload1]$$$diagnosticHintconstint& -->
+<h3 class="fn" translate="no" id="diagnosticHint"><span class="type">void</span> LtxTexLiveManager::<span class="name">diagnosticHint</span>(const <span class="type">int</span> &amp;<i>hintMessage</i>)</h3>
+<p>This signal is emitted with actionable guidance in <i translate="no">hintMessage</i> when live task output indicates a TeX Live year mismatch, a required <code translate="no">tlmgr</code> self-update, or an unreachable CTAN mirror.</p>
+<!-- @@@diagnosticHint -->
+<!-- $$$lookupFileKpsewhich[overload1]$$$lookupFileKpsewhichconstint& -->
+<h3 class="fn" translate="no" id="lookupFileKpsewhich"><span class="type">void</span> LtxTexLiveManager::<span class="name">lookupFileKpsewhich</span>(const <span class="type">int</span> &amp;<i>filename</i>)</h3>
+<p>Resolves <i translate="no">filename</i> asynchronously using <code translate="no">kpsewhich</code> and streams the result through <a href="ltxtexlivemanager.html#outputReceived" translate="no">outputReceived</a>().</p>
+<p>Leading and trailing whitespace is trimmed; empty names are ignored.</p>
+<!-- @@@lookupFileKpsewhich -->
+<!-- $$$outputReceived[overload1]$$$outputReceivedconstint& -->
+<h3 class="fn" translate="no" id="outputReceived"><span class="type">void</span> LtxTexLiveManager::<span class="name">outputReceived</span>(const <span class="type">int</span> &amp;<i>chunk</i>)</h3>
+<p>This signal is emitted with each UTF-8 text <i translate="no">chunk</i> produced by a non-captured task, as well as the echoed command line and error messages.</p>
+<!-- @@@outputReceived -->
+<!-- $$$rebuildFontMaps[overload1]$$$rebuildFontMaps -->
+<h3 class="fn" translate="no" id="rebuildFontMaps"><span class="type">void</span> LtxTexLiveManager::<span class="name">rebuildFontMaps</span>()</h3>
+<p>Rebuilds font map files asynchronously.</p>
+<p>Uses <code translate="no">updmap-sys</code> in bundled mode and <code translate="no">updmap-user</code> otherwise, falling back to <code translate="no">updmap</code> if the mode-specific wrapper is not found.</p>
+<!-- @@@rebuildFontMaps -->
+<!-- $$$rebuildFormats[overload1]$$$rebuildFormats -->
+<h3 class="fn" translate="no" id="rebuildFormats"><span class="type">void</span> LtxTexLiveManager::<span class="name">rebuildFormats</span>()</h3>
+<p>Rebuilds TeX format files asynchronously with <code translate="no">--all</code>.</p>
+<p>Uses <code translate="no">fmtutil-sys</code> in bundled mode and <code translate="no">fmtutil-user</code> otherwise, falling back to <code translate="no">fmtutil</code> if the mode-specific wrapper is not found.</p>
+<!-- @@@rebuildFormats -->
+<!-- $$$refreshFilenameDb[overload1]$$$refreshFilenameDb -->
+<h3 class="fn" translate="no" id="refreshFilenameDb"><span class="type">void</span> LtxTexLiveManager::<span class="name">refreshFilenameDb</span>()</h3>
+<p>Rebuilds the TeX filename database by running <code translate="no">mktexlsr</code>.</p>
+<p>In bundled mode, <code translate="no">&lt;bundledTexmfRoot&gt;/texmf-dist</code> is passed when it exists; otherwise LtxPackageManager::resolvedTargetDir() is passed.</p>
+<!-- @@@refreshFilenameDb -->
+<!-- $$$runCustomTlmgr[overload1]$$$runCustomTlmgrconstint& -->
+<h3 class="fn" translate="no" id="runCustomTlmgr"><span class="type">void</span> LtxTexLiveManager::<span class="name">runCustomTlmgr</span>(const <span class="type">int</span> &amp;<i>args</i>)</h3>
+<p>Executes <code translate="no">tlmgr</code> asynchronously with the custom argument list <i translate="no">args</i>.</p>
+<p>Does nothing if <i translate="no">args</i> is empty.</p>
+<!-- @@@runCustomTlmgr -->
+<!-- $$$runTlmgrCheckAll[overload1]$$$runTlmgrCheckAll -->
+<h3 class="fn" translate="no" id="runTlmgrCheckAll"><span class="type">void</span> LtxTexLiveManager::<span class="name">runTlmgrCheckAll</span>()</h3>
+<p>Runs <code translate="no">tlmgr check all</code> asynchronously to verify the consistency of the TeX Live installation.</p>
+<!-- @@@runTlmgrCheckAll -->
+<!-- $$$setRepositoryUrl[overload1]$$$setRepositoryUrlconstint& -->
+<h3 class="fn" translate="no" id="setRepositoryUrl"><span class="type">void</span> LtxTexLiveManager::<span class="name">setRepositoryUrl</span>(const <span class="type">int</span> &amp;<i>repoUrl</i>)</h3>
+<p>Configures the default CTAN mirror by running <code translate="no">tlmgr option repository &lt;repoUrl&gt;</code>.</p>
+<p>Leading and trailing whitespace is trimmed from <i translate="no">repoUrl</i>; empty strings are ignored. On success, inspectEnvironment() is automatically triggered to refresh the cached environment snapshot.</p>
+<!-- @@@setRepositoryUrl -->
+<!-- $$$stop[overload1]$$$stop -->
+<h3 class="fn" translate="no" id="stop"><span class="type">void</span> LtxTexLiveManager::<span class="name">stop</span>()</h3>
+<p>Terminates the currently running process, if any, and resets the manager to the idle state.</p>
+<p>If the process is still running after 1,500 milliseconds, it is forcibly killed.</p>
+<!-- @@@stop -->
+<!-- $$$taskFinished[overload1]$$$taskFinishedboolconstint& -->
+<h3 class="fn" translate="no" id="taskFinished"><span class="type">void</span> LtxTexLiveManager::<span class="name">taskFinished</span>(<span class="type">bool</span> <i>success</i>, const <span class="type">int</span> &amp;<i>summary</i>)</h3>
+<p>This signal is emitted when a task completes or fails to start. <i translate="no">success</i> is <code translate="no">true</code> for a normal exit with status code <code translate="no">0</code>, and <i translate="no">summary</i> describes the outcome.</p>
+<!-- @@@taskFinished -->
+<!-- $$$taskStarted[overload1]$$$taskStartedconstint& -->
+<h3 class="fn" translate="no" id="taskStarted"><span class="type">void</span> LtxTexLiveManager::<span class="name">taskStarted</span>(const <span class="type">int</span> &amp;<i>label</i>)</h3>
+<p>This signal is emitted when an asynchronous task begins, with a human-readable description in <i translate="no">label</i>.</p>
+<!-- @@@taskStarted -->
+<!-- $$$updateAllPackages[overload1]$$$updateAllPackages -->
+<h3 class="fn" translate="no" id="updateAllPackages"><span class="type">void</span> LtxTexLiveManager::<span class="name">updateAllPackages</span>()</h3>
+<p>Updates installed TeX Live packages asynchronously.</p>
+<p>When LtxPackageManager::effectiveInstallMode() is not LtxPackageManager::InstallMode::BundledTexmf, this runs <code translate="no">tlmgr</code> with <code translate="no">--usermode --usertree &lt;dir&gt; update --all</code>. In bundled mode, it runs <code translate="no">tlmgr update --self --all</code>.</p>
+<!-- @@@updateAllPackages -->
+<!-- $$$updateTlmgrSelf[overload1]$$$updateTlmgrSelf -->
+<h3 class="fn" translate="no" id="updateTlmgrSelf"><span class="type">void</span> LtxTexLiveManager::<span class="name">updateTlmgrSelf</span>()</h3>
+<p>Runs <code translate="no">tlmgr update --self</code> asynchronously to update the <code translate="no">tlmgr</code> package manager itself.</p>
+<!-- @@@updateTlmgrSelf -->
+</div>
+</body>
+</html>

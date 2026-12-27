@@ -15,6 +15,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QMessageBox>
+#include <QPlainTextEdit>
 #include <QProcess>
 #include <QPushButton>
 #include <QRadioButton>
@@ -30,6 +31,7 @@
 #include <compile/LtxLogParser>
 #include <compile/LtxPackageManager>
 #include <compile/LtxSyncTex>
+#include <compile/LtxTexLiveManager>
 #include <dialogs/LtxAboutDialog>
 #include <dialogs/LtxCommandRefDialog>
 #include <dialogs/LtxFigureWizardDialog>
@@ -40,6 +42,7 @@
 #include <dialogs/LtxSpellcheckDialog>
 #include <dialogs/LtxTableWizardDialog>
 #include <dialogs/LtxTemplateDialog>
+#include <dialogs/LtxTexLiveManagerDialog>
 #include <dialogs/LtxTikzWizardDialog>
 #include <editor/LtxEditor>
 #include <editor/LtxSpellchecker>
@@ -147,6 +150,7 @@ LtxMainWindow::LtxMainWindow(bool skipSessionRestore, QWidget *parent)
     m_compiler = new LtxCompiler(this);
     m_pkgManager = new LtxPackageManager(this);
     m_gitManager = new LtxGitManager(this);
+    m_texLiveManager = new LtxTexLiveManager(this);
 
     {
         QSignalBlocker blocker(m_menuBar->T_V_A);
@@ -427,23 +431,21 @@ void LtxMainWindow::connectSignals()
     connect(m_menuBar->F_Q, &QAction::triggered, this, &LtxMainWindow::onAction_F_Q);
 
     // Edit
-    auto bindSci = [this](QAction *action, unsigned int msg) {
+    auto bindEdit = [this](QAction *action, unsigned int msg) {
         connect(action, &QAction::triggered, this, [this, msg]() {
-            if (LtxEditor *ed = currentEditor()) {
-                ed->SendScintilla(msg);
-            }
+            routeEditAction(msg);
         });
     };
 
-    bindSci(m_menuBar->E_U,   QsciScintillaBase::SCI_UNDO);
-    bindSci(m_menuBar->E_R,   QsciScintillaBase::SCI_REDO);
-    bindSci(m_menuBar->E_T,   QsciScintillaBase::SCI_CUT);
-    bindSci(m_menuBar->E_C,   QsciScintillaBase::SCI_COPY);
-    bindSci(m_menuBar->E_P,   QsciScintillaBase::SCI_PASTE);
-    bindSci(m_menuBar->E_A,   QsciScintillaBase::SCI_SELECTALL);
+    bindEdit(m_menuBar->E_U, QsciScintillaBase::SCI_UNDO);
+    bindEdit(m_menuBar->E_R, QsciScintillaBase::SCI_REDO);
+    bindEdit(m_menuBar->E_T, QsciScintillaBase::SCI_CUT);
+    bindEdit(m_menuBar->E_C, QsciScintillaBase::SCI_COPY);
+    bindEdit(m_menuBar->E_P, QsciScintillaBase::SCI_PASTE);
+    bindEdit(m_menuBar->E_A, QsciScintillaBase::SCI_SELECTALL);
 
-    connect(m_menuBar->E_F, &QAction::triggered, this, [this]() {
-        m_findBar->openFind(false);
+    connect(qApp, &QApplication::focusChanged, this, [this](QWidget *, QWidget *) {
+        updateEditActionsForFocus();
     });
 
     connect(m_menuBar->E_O, &QAction::triggered, this, [this]() {
@@ -567,11 +569,11 @@ void LtxMainWindow::connectSignals()
         ed->endUndoAction();
     });
 
-    bindSci(m_menuBar->E_L_D, QsciScintillaBase::SCI_LINEDUPLICATE);
-    bindSci(m_menuBar->E_L_L, QsciScintillaBase::SCI_LINEDELETE);
-    bindSci(m_menuBar->E_L_U, QsciScintillaBase::SCI_MOVESELECTEDLINESUP);
-    bindSci(m_menuBar->E_L_W, QsciScintillaBase::SCI_MOVESELECTEDLINESDOWN);
-    bindSci(m_menuBar->E_V,   QsciScintillaBase::SCI_EDITTOGGLEOVERTYPE);
+    bindEdit(m_menuBar->E_L_D, QsciScintillaBase::SCI_LINEDUPLICATE);
+    bindEdit(m_menuBar->E_L_L, QsciScintillaBase::SCI_LINEDELETE);
+    bindEdit(m_menuBar->E_L_U, QsciScintillaBase::SCI_MOVESELECTEDLINESUP);
+    bindEdit(m_menuBar->E_L_W, QsciScintillaBase::SCI_MOVESELECTEDLINESDOWN);
+    bindEdit(m_menuBar->E_V,   QsciScintillaBase::SCI_EDITTOGGLEOVERTYPE);
 
     connect(m_menuBar->E_B, &QAction::triggered, this, [this]() {
         if (LtxEditor *ed = currentEditor()) {
@@ -956,6 +958,8 @@ void LtxMainWindow::connectSignals()
         QWhatsThis::enterWhatsThisMode();
     });
 
+    connect(m_menuBar->T_M, &QAction::triggered, this, &LtxMainWindow::onAction_T_M);
+
     // Help
     connect(m_menuBar->H_A, &QAction::triggered, this, [this]() {
         if (!m_aboutDialog)
@@ -1072,6 +1076,9 @@ void LtxMainWindow::loadProject(const QString &dirPath)
     auto *indexer = new LtxProjectIndexer(this);
     indexer->setRootPath(m_projectDir);
     m_projectIndexers.insert(m_projectDir, indexer);
+    connect(indexer, &LtxProjectIndexer::indexUpdated, this, [this]() {
+        autoDetectMainTexIfEmpty();
+    });
 
     {
         QSignalBlocker blocker(m_sidebar);
@@ -1117,6 +1124,7 @@ void LtxMainWindow::updateMenuAndTitle()
     const bool hasFilePath = hasEditor && !cur->filePath().isEmpty();
 
     m_menuBar->updateState(hasProject, hasMainTex, hasEditor, hasFilePath);
+    updateEditActionsForFocus();
     m_menuBar->syncEditorStates(cur);
     m_statusBar->setReadOnly(hasEditor && cur->isReadOnly());
 
@@ -1174,29 +1182,38 @@ LtxEditor *LtxMainWindow::currentEditor() const
 
 void LtxMainWindow::onExternalFileChanged(const QString &path)
 {
-    if (m_savingPaths.contains(path) || m_pendingWatchPaths.contains(path)) {
+    const QString absPath = QFileInfo(path).absoluteFilePath();
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    if (m_savingPaths.contains(absPath)
+        || (now - m_lastSelfSaveMs.value(absPath, 0) < 900)
+        || m_pendingWatchPaths.contains(absPath)) {
         return;
     }
 
-    m_pendingWatchPaths.insert(path);
+    m_pendingWatchPaths.insert(absPath);
 
-    QTimer::singleShot(100, this, [this, path]() {
-        m_pendingWatchPaths.remove(path);
+    QTimer::singleShot(100, this, [this, absPath]() {
+        m_pendingWatchPaths.remove(absPath);
 
-        LtxEditor *ed = findEditorByPath(path);
+        LtxEditor *ed = findEditorByPath(absPath);
         if (!ed) {
-            m_fileWatcher->removePath(path);
+            m_fileWatcher->removePath(absPath);
             return;
         }
 
-        if (QFileInfo::exists(path)) {
-            // if content modified externally
-            watchFile(path);
+        if (QFileInfo::exists(absPath)) {
+            watchFile(absPath);
             if (!ed->isModified()) {
-                ed->openFile(path);
+                QFile checkFile(absPath);
+                if (checkFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+                    const QByteArray diskBytes = checkFile.readAll();
+                    if (diskBytes == ed->text().toUtf8()) {
+                        return;  // identical to buffer
+                    }
+                }
+                ed->openFile(absPath, true);
                 m_statusBar->setBuildStatus(
-                    tr("Reloaded %1 (modified externally)").arg(QFileInfo(path).fileName())
-                    );
+                    tr("Reloaded %1 (modified externally)").arg(QFileInfo(absPath).fileName()));
             }
             return;
         }
@@ -1205,27 +1222,27 @@ void LtxMainWindow::onExternalFileChanged(const QString &path)
         QMessageBox msg(this);
         msg.setIcon(QMessageBox::Warning);
         msg.setWindowTitle(tr("File Missing on Disk"));
-        msg.setText(tr("'%1' was deleted or renamed outside TeXnical.").arg(path));
+        msg.setText(tr("'%1' was deleted or renamed outside TeXnical.").arg(absPath));
         msg.setInformativeText(tr("Save the current buffer back to disk or discard this tab."));
         QPushButton *btnSave = msg.addButton(tr("Save Now"), QMessageBox::AcceptRole);
         msg.addButton(tr("Discard"), QMessageBox::DestructiveRole);
         msg.exec();
 
         if (msg.clickedButton() == (QAbstractButton*)btnSave) {
-            QDir().mkpath(QFileInfo(path).absolutePath());
-            m_savingPaths.insert(path);
-            QFile file(path);
+            QDir().mkpath(QFileInfo(absPath).absolutePath());
+            m_savingPaths.insert(absPath);
+            QFile file(absPath);
             if (file.open(QIODevice::WriteOnly | QIODevice::Text)) {
                 file.write(ed->text().toUtf8());
                 file.close();
                 ed->setModified(false);
-                watchFile(path);
+                watchFile(absPath);
             }
 
-            m_savingPaths.remove(path);
+            m_savingPaths.remove(absPath);
         } else {
-            if (LtxTabWidget *tabs = tabWidgetForPath(path)) {
-                tabs->closeTabByPath(path);
+            if (LtxTabWidget *tabs = tabWidgetForPath(absPath)) {
+                tabs->closeTabByPath(absPath);
             }
         }
     });
@@ -1259,6 +1276,7 @@ void LtxMainWindow::onAction_F_F()
         file.close();
     }
 
+    autoDetectMainTexIfEmpty(fullPath);
     m_tabWidget->openEditor(fullPath);
 }
 
@@ -1335,15 +1353,16 @@ void LtxMainWindow::onAction_F_S_assistant(LtxEditor *ed)
         return;
     }
 
-    const QString path = ed->filePath();
+    const QString path = QFileInfo(ed->filePath()).absoluteFilePath();
     m_savingPaths.insert(path);
+    m_lastSelfSaveMs.insert(path, QDateTime::currentMSecsSinceEpoch());
+
     QFile file(path);
     if (file.open(QIODevice::WriteOnly | QIODevice::Text)) {
         file.write(ed->text().toUtf8());
         file.close();
         ed->setModified(false);
     }
-
     m_savingPaths.remove(path);
     watchFile(path);
 
@@ -1508,6 +1527,7 @@ void LtxMainWindow::onAction_W_S(bool checked)
 
 void LtxMainWindow::onFileOpenRequested(const QString &filePath)
 {
+    autoDetectMainTexIfEmpty(filePath);
     m_tabWidget->openEditor(filePath);
 }
 
@@ -1550,6 +1570,7 @@ void LtxMainWindow::onFilesDropped(const QStringList &filePaths)
 
     if (m_tabWidget) {
         for (const QString &path : filePaths) {
+            autoDetectMainTexIfEmpty(path);
             m_tabWidget->openEditor(path);
         }
 
@@ -1656,6 +1677,8 @@ void LtxMainWindow::onFileRenamed(const QString &oldPath, const QString &newPath
         } else if (isDir && it.value().startsWith(absOld + "/")) {
             updatedMain = absNew + it.value().mid(absOld.length());
         }
+
+        autoDetectMainTexIfEmpty(absNew);
 
         if (!updatedMain.isEmpty()) {
             it.value() = updatedMain;
@@ -2962,6 +2985,166 @@ bool LtxMainWindow::eventFilter(QObject *watched, QEvent *event)
     }
 
     return QMainWindow::eventFilter(watched, event);
+}
+
+void LtxMainWindow::autoDetectMainTexIfEmpty(const QString &candidateTexPath)
+{
+    if (m_projectDir.isEmpty() || !m_mainTexFile.isEmpty()) {
+        return;
+    }
+
+    QString detected = detectMainTexFile(m_projectDir);
+    if (detected.isEmpty() && !candidateTexPath.isEmpty()) {
+        const QFileInfo fi(candidateTexPath);
+        if (fi.exists() && fi.suffix().compare(QLatin1String("tex"), Qt::CaseInsensitive) == 0) {
+            const QString abs = QDir::cleanPath(fi.absoluteFilePath());
+            if (abs.startsWith(m_projectDir + QLatin1Char('/'))) {
+                detected = abs;
+            }
+        }
+    }
+
+    if (!detected.isEmpty()) {
+        onSetMainTexRequested(detected);
+        refreshProjectPdfPreview();
+    }
+}
+
+void LtxMainWindow::routeEditAction(unsigned int sciMsg)
+{
+    QWidget *fw = QApplication::focusWidget();
+    if (!fw) return;
+
+    if (LtxEditor *ed = qobject_cast<LtxEditor *>(fw)) {
+        ed->SendScintilla(sciMsg);
+        return;
+    }
+
+    if (fw->parentWidget()) {
+        if (LtxEditor *ed = qobject_cast<LtxEditor *>(fw->parentWidget())) {
+            ed->SendScintilla(sciMsg);
+            return;
+        }
+    }
+
+    if (LtxPdfView *pdf = qobject_cast<LtxPdfView *>(fw)) {
+        if (sciMsg == QsciScintillaBase::SCI_COPY) pdf->copySelection();
+        else if (sciMsg == QsciScintillaBase::SCI_SELECTALL) pdf->selectAllText();
+        return;
+    }
+
+    if (fw->parentWidget()) {
+        if (LtxPdfView *pdf = qobject_cast<LtxPdfView *>(fw->parentWidget())) {
+            if (sciMsg == QsciScintillaBase::SCI_COPY) pdf->copySelection();
+            else if (sciMsg == QsciScintillaBase::SCI_SELECTALL) pdf->selectAllText();
+            return;
+        }
+    }
+
+    if (auto *le = qobject_cast<QLineEdit *>(fw)) {
+        if (sciMsg == QsciScintillaBase::SCI_UNDO) le->undo();
+        else if (sciMsg == QsciScintillaBase::SCI_REDO) le->redo();
+        else if (sciMsg == QsciScintillaBase::SCI_CUT) le->cut();
+        else if (sciMsg == QsciScintillaBase::SCI_COPY) le->copy();
+        else if (sciMsg == QsciScintillaBase::SCI_PASTE) le->paste();
+        else if (sciMsg == QsciScintillaBase::SCI_SELECTALL) le->selectAll();
+        return;
+    }
+
+    if (auto *pte = qobject_cast<QPlainTextEdit *>(fw)) {
+        if (sciMsg == QsciScintillaBase::SCI_UNDO) pte->undo();
+        else if (sciMsg == QsciScintillaBase::SCI_REDO) pte->redo();
+        else if (sciMsg == QsciScintillaBase::SCI_CUT) pte->cut();
+        else if (sciMsg == QsciScintillaBase::SCI_COPY) pte->copy();
+        else if (sciMsg == QsciScintillaBase::SCI_PASTE) pte->paste();
+        else if (sciMsg == QsciScintillaBase::SCI_SELECTALL) pte->selectAll();
+        return;
+    }
+
+    if (auto *te = qobject_cast<QTextEdit *>(fw)) {
+        if (sciMsg == QsciScintillaBase::SCI_UNDO) te->undo();
+        else if (sciMsg == QsciScintillaBase::SCI_REDO) te->redo();
+        else if (sciMsg == QsciScintillaBase::SCI_CUT) te->cut();
+        else if (sciMsg == QsciScintillaBase::SCI_COPY) te->copy();
+        else if (sciMsg == QsciScintillaBase::SCI_PASTE) te->paste();
+        else if (sciMsg == QsciScintillaBase::SCI_SELECTALL) te->selectAll();
+        return;
+    }
+
+    if (auto *tbl = qobject_cast<QTableWidget *>(fw)) {
+        if (sciMsg == QsciScintillaBase::SCI_COPY && tbl->currentRow() >= 0) {
+            QStringList cols;
+            for (int c = 0; c < tbl->columnCount(); ++c) {
+                if (auto *it = tbl->item(tbl->currentRow(), c)) cols << it->text();
+            }
+            QGuiApplication::clipboard()->setText(cols.join(QLatin1Char('\t')));
+        } else if (sciMsg == QsciScintillaBase::SCI_SELECTALL) {
+            tbl->selectAll();
+        }
+
+        return;
+    }
+
+    if (auto *tree = qobject_cast<QTreeWidget *>(fw)) {
+        if (sciMsg == QsciScintillaBase::SCI_COPY && tree->currentItem()) {
+            QGuiApplication::clipboard()->setText(tree->currentItem()->text(0));
+        } else if (sciMsg == QsciScintillaBase::SCI_SELECTALL) {
+            tree->selectAll();
+        }
+
+        return;
+    }
+}
+
+void LtxMainWindow::updateEditActionsForFocus()
+{
+    QWidget *fw = QApplication::focusWidget();
+    const bool inPdf = fw && (qobject_cast<LtxPdfView *>(fw)
+        || (fw->parentWidget() && qobject_cast<LtxPdfView *>(fw->parentWidget())));
+    const bool inTextInput = fw && (qobject_cast<QLineEdit *>(fw)
+        || qobject_cast<QPlainTextEdit *>(fw)
+        || qobject_cast<QTextEdit *>(fw));
+    const bool inItemView = fw && (qobject_cast<QTableWidget *>(fw) || qobject_cast<QTreeWidget *>(fw));
+    const bool inEditor = (currentEditor() != nullptr)
+        && fw && (fw == currentEditor() || currentEditor()->isAncestorOf(fw));
+
+    if (inPdf) {
+        m_menuBar->E_C->setEnabled(true);
+        m_menuBar->E_A->setEnabled(true);
+        m_menuBar->E_U->setEnabled(false);
+        m_menuBar->E_R->setEnabled(false);
+        m_menuBar->E_T->setEnabled(false);
+        m_menuBar->E_P->setEnabled(false);
+    } else if (inTextInput) {
+        m_menuBar->E_U->setEnabled(true);
+        m_menuBar->E_R->setEnabled(true);
+        m_menuBar->E_T->setEnabled(true);
+        m_menuBar->E_C->setEnabled(true);
+        m_menuBar->E_P->setEnabled(true);
+        m_menuBar->E_A->setEnabled(true);
+    } else if (inItemView) {
+        m_menuBar->E_C->setEnabled(true);
+        m_menuBar->E_A->setEnabled(true);
+        m_menuBar->E_U->setEnabled(false);
+        m_menuBar->E_R->setEnabled(false);
+        m_menuBar->E_T->setEnabled(false);
+        m_menuBar->E_P->setEnabled(false);
+    } else {
+        const bool edOk = inEditor;
+        m_menuBar->E_U->setEnabled(edOk);
+        m_menuBar->E_R->setEnabled(edOk);
+        m_menuBar->E_T->setEnabled(edOk);
+        m_menuBar->E_C->setEnabled(edOk);
+        m_menuBar->E_P->setEnabled(edOk);
+        m_menuBar->E_A->setEnabled(edOk);
+    }
+}
+
+void LtxMainWindow::onAction_T_M()
+{
+    if (!m_texLiveManager) return;
+    LtxTexLiveManagerDialog dlg(m_texLiveManager, this);
+    dlg.exec();
 }
 
 LTX_END_NAMESPACE

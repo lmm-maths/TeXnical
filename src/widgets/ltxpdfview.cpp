@@ -284,6 +284,82 @@ void LtxPdfView::clearSelection()
     viewport()->update();
 }
 
+/*!
+    It captures the current viewport anchor; this is helpful when we want to
+    restore the PDF position
+
+    \sa restoreViewportAnchor()
+*/
+LtxPdfView::PdfViewportAnchor LtxPdfView::captureViewportAnchor() const
+{
+    PdfViewportAnchor anchor;
+    QPdfDocument *doc = document();
+    if (!doc || doc->status() != QPdfDocument::Status::Ready || doc->pageCount() <= 0) {
+        return anchor;
+    }
+
+    int page0 = 0;
+    QPointF pdfPt;
+    if (viewportPointToPdf(QPoint(viewport()->width() / 2, 0), page0, pdfPt)) {
+        anchor.valid = true;
+        anchor.page0 = page0;
+        anchor.pdfPoint = pdfPt;
+    } else {
+        anchor.valid = true;
+        anchor.page0 = qBound(0, pageNavigator()->currentPage(), doc->pageCount() - 1);
+    }
+
+    anchor.horizScroll = horizontalScrollBar() ? horizontalScrollBar()->value() : 0;
+    anchor.vertScroll = verticalScrollBar() ? verticalScrollBar()->value() : 0;
+    return anchor;
+}
+
+/*!
+    It restores the previously captured viewport anchor via \a anchor.
+
+    \sa captureViewportAnchor()
+*/
+void LtxPdfView::restoreViewportAnchor(const PdfViewportAnchor &anchor)
+{
+    QPdfDocument *doc = document();
+    if (!anchor.valid || !doc || doc->status() != QPdfDocument::Status::Ready || doc->pageCount() <= 0) {
+        return;
+    }
+
+    const int pageCount = doc->pageCount();
+    const bool exceeded = (anchor.page0 >= pageCount);
+    const int targetPage = exceeded ? (pageCount - 1) : qMax(0, anchor.page0);
+    const QPointF targetPdfPt = exceeded ? QPointF(0.0, 0.0) : anchor.pdfPoint;
+
+    if (pageMode() == QPdfView::PageMode::SinglePage) {
+        pageNavigator()->jump(targetPage, QPointF(0.0, 0.0));
+        if (!exceeded) {
+            if (QScrollBar *vBar = verticalScrollBar()) {
+                vBar->setValue(qBound(vBar->minimum(), anchor.vertScroll, vBar->maximum()));
+            }
+        }
+    } else {
+        const QMargins margins = documentMargins();
+        qreal docY = margins.top();
+        for (int p = 0; p < targetPage; ++p) {
+            docY += doc->pagePointSize(p).height() * effectiveScaleForPage(p) + pageSpacing();
+        }
+
+        const qreal pageH = doc->pagePointSize(targetPage).height();
+        docY += qBound<qreal>(0.0, targetPdfPt.y(), pageH) * effectiveScaleForPage(targetPage);
+
+        if (QScrollBar *vBar = verticalScrollBar()) {
+            vBar->setValue(qBound(vBar->minimum(), qRound(docY), vBar->maximum()));
+        }
+    }
+
+    if (!exceeded) {
+        if (QScrollBar *hBar = horizontalScrollBar()) {
+            hBar->setValue(qBound(hBar->minimum(), anchor.horizScroll, hBar->maximum()));
+        }
+    }
+}
+
 void LtxPdfView::ensureDocumentBound()
 {
     QPdfDocument *doc = document();

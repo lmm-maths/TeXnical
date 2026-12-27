@@ -28,6 +28,16 @@ class LtxPdfView : public QPdfView
     Q_OBJECT
 
 public:
+    struct PdfViewportAnchor
+    {
+        bool valid = false;
+        int page0 = 0;
+        QPointF pdfPoint;
+        int horizScroll = 0;
+        int vertScroll = 0;
+    };
+
+public:
     explicit LtxPdfView(QWidget *parent = nullptr);
 
     void zoomInStep();
@@ -43,6 +53,9 @@ public:
     void copySelection();
     void selectAllText();
     void clearSelection();
+
+    PdfViewportAnchor captureViewportAnchor() const;
+    void restoreViewportAnchor(const PdfViewportAnchor &anchor);
 
 signals:
     void inverseSyncRequested(int page0, const QPointF &pdfPoint);

@@ -36,7 +36,7 @@ public:
 public:
     explicit LtxEditor(QWidget *parent = nullptr);
 
-    bool openFile(const QString &filePath);
+    bool openFile(const QString &filePath, bool preservePosition = false);
     void applyDefaultSettings();
 
     void foldHere();
@@ -109,7 +109,7 @@ private:
     bool toAutoIndentOnEnter(QKeyEvent *event);
     bool toAutoPair(QKeyEvent *event);
     QString extractTokenAt(int pos, int &outStyle,
-                           int *outStartPos = nullptr, int *outEndPos = nullptr) const;
+        int *outStartPos = nullptr, int *outEndPos = nullptr) const;
     QString buildHoverHtml(const QString &token, int style) const;
     void showHoverPopup(const QString &html, int x, int y);
 

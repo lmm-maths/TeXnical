@@ -33,6 +33,7 @@ class LtxStackedWidget;
 class LtxStatusBar;
 class LtxSymbolDrawer;
 class LtxTabWidget;
+class LtxTexLiveManager;
 
 class LtxMainWindow : public QMainWindow
 {
@@ -75,6 +76,10 @@ private:
         const QStringList &packages,
         bool ensurePreamblePackages);
 
+    void autoDetectMainTexIfEmpty(const QString &candidateTexPath = QString());
+    void routeEditAction(unsigned int sciMsg);
+    void updateEditActionsForFocus();
+
 private slots:
     void onAction_F_N();
     void onAction_F_F();
@@ -105,6 +110,7 @@ private slots:
     void onAction_T_V_B();
     void onAction_T_C();
     void onAction_T_P();
+    void onAction_T_M();
     void onAction_H_L();
     void onAction_W_S(bool checked);
 
@@ -156,6 +162,8 @@ private:
     QString m_projectDir;
     QString m_mainTexFile;
     QHash<QString, QString> m_projectMainFiles;
+    QHash<QString, qint64> m_lastSelfSaveMs;
+    LtxTexLiveManager *m_texLiveManager = nullptr;
 
     QFileSystemWatcher *m_fileWatcher;
     QTimer *m_sessionSaveTimer;

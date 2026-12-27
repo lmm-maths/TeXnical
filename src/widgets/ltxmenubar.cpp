@@ -178,6 +178,7 @@ LtxMenuBar::LtxMenuBar(QWidget *parent)
     T_C = new LtxGeneralAction(T, tr("Open &Command Reference (F1)"), QKeySequence(Qt::Key_F1), true, false, false);
     T_W = new LtxGeneralAction(T, tr("Project &Word Count..."), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_W));
     T_X = new LtxGeneralAction(T, tr("Te&X Packages..."), QKeySequence(), true, false, false);
+    T_M = new LtxGeneralAction(T, tr("TinyTeX && TeX Live &Maintenance..."), QKeySequence(), true, false, false);
     T->addSeparator();
     T_P = new LtxGeneralAction(T, tr("&Preferences..."), QKeySequence::Preferences, true);
 

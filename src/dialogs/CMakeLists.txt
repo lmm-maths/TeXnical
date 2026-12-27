@@ -20,6 +20,8 @@ target_sources(TeXnical
     ${CMAKE_CURRENT_LIST_DIR}/ltxtablewizarddialog.h
     ${CMAKE_CURRENT_LIST_DIR}/ltxtemplatedialog.cpp
     ${CMAKE_CURRENT_LIST_DIR}/ltxtemplatedialog.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtexlivemanagerdialog.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtexlivemanagerdialog.h
     ${CMAKE_CURRENT_LIST_DIR}/ltxtikzwizarddialog.cpp
     ${CMAKE_CURRENT_LIST_DIR}/ltxtikzwizarddialog.h
 )

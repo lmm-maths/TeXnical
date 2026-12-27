@@ -6,11 +6,11 @@
 #include <QPushButton>
 #include <QScrollBar>
 #include <QStackedWidget>
+#include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
 
 #include <widgets/LtxPdfPane>
-#include <widgets/LtxPdfView>
 
 LTX_NAMESPACE
 
@@ -56,8 +56,7 @@ LTX_NAMESPACE
 */
 LtxPdfPane::LtxPdfPane(QWidget *parent)
     : QWidget(parent),
-      m_document(new QPdfDocument(this)),
-      m_pendingScrollRatio(-1.0)
+      m_document(new QPdfDocument(this))
 {
     setObjectName("pdfPane");
     setupUi();
@@ -169,13 +168,9 @@ void LtxPdfPane::loadPdf(const QString &pdfPath)
         return;
     }
 
-    // preserve the vert scroll ratio when reloading the same doc
-    m_pendingScrollRatio = -1.0;
+    m_pendingAnchor = LtxPdfView::PdfViewportAnchor();
     if (pdfPath == m_pdfPath && m_document->status() == QPdfDocument::Status::Ready) {
-        QScrollBar *vBar = m_pdfView->verticalScrollBar();
-        if (vBar && vBar->maximum() > 0) {
-            m_pendingScrollRatio = static_cast<qreal>(vBar->value()) / vBar->maximum();
-        }
+        m_pendingAnchor = m_pdfView->captureViewportAnchor();
     }
 
     m_pdfPath = pdfPath;
@@ -189,7 +184,7 @@ void LtxPdfPane::loadPdf(const QString &pdfPath)
 void LtxPdfPane::clearPdf()
 {
     m_pdfPath.clear();
-    m_pendingScrollRatio = -1.0;
+    m_pendingAnchor = LtxPdfView::PdfViewportAnchor();
     m_document->close();
     m_stack->setCurrentIndex(0);
     m_pageLabel->setText(tr("—"));
@@ -248,18 +243,21 @@ void LtxPdfPane::onDocumentStatusChanged(QPdfDocument::Status status)
         m_stack->setCurrentIndex(1);
         updatePageLabel();
 
-        if (m_pendingScrollRatio >= 0.0) {
-            QScrollBar *vBar = m_pdfView->verticalScrollBar();
-            if (vBar && vBar->maximum() > 0) {
-                vBar->setValue(qRound(m_pendingScrollRatio * vBar->maximum()));
-            }
-            m_pendingScrollRatio = -1.0;
+        if (m_pendingAnchor.valid) {
+            const LtxPdfView::PdfViewportAnchor anchor = m_pendingAnchor;
+            m_pendingAnchor = LtxPdfView::PdfViewportAnchor();
+            // Defer one event-loop tick so QPdfView finishes recalculating scrollbar ranges
+            QTimer::singleShot(0, m_pdfView, [this, anchor]() {
+                m_pdfView->restoreViewportAnchor(anchor);
+                updatePageLabel();
+            });
         }
     } else if (status == QPdfDocument::Status::Error) {
         m_stack->setCurrentIndex(0);
         m_pageLabel->setText(tr("—"));
     }
 }
+
 
 void LtxPdfPane::updatePageLabel()
 {

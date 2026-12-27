@@ -175,6 +175,7 @@ public:
     //     [[Action]] Open &Command Reference (F1)
     //     [[Action]] Project &Word Count...
     //     [[Action]] Te&X Packages...
+    //     [[Action]] TinyTeX & TeX Live &Maintenance...
     //     [[Separator]]
     //     [[Action]] &Preferences...
     // [[Menu]] &Window:
@@ -317,6 +318,7 @@ public:
     LtxGeneralAction *T_C;
     LtxGeneralAction *T_W;
     LtxGeneralAction *T_X;
+    LtxGeneralAction *T_M;
     LtxGeneralAction *T_P;
     LtxGeneralMenu *W;
     LtxGeneralAction *W_S;

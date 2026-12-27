@@ -8,5 +8,7 @@ target_sources(TeXnical
     ${CMAKE_CURRENT_LIST_DIR}/ltxpackagemanager.h
     ${CMAKE_CURRENT_LIST_DIR}/ltxsynctex.cpp
     ${CMAKE_CURRENT_LIST_DIR}/ltxsynctex.h
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtexlivemanager.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/ltxtexlivemanager.h
 )
 

@@ -47,7 +47,7 @@
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#insertEnvironmentSnippet" translate="no">insertEnvironmentSnippet</a></b>(const int &amp;<i>envName</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#isInlineSpellcheckEnabled" translate="no">isInlineSpellcheckEnabled</a></b>() const</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#isTexFile" translate="no">isTexFile</a></b>() const</td></tr>
-<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#openFile" translate="no">openFile</a></b>(const int &amp;<i>filePath</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#openFile" translate="no">openFile</a></b>(const int &amp;<i>filePath</i>, bool <i>preservePosition</i> = false)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#scanSpellcheckRange" translate="no">scanSpellcheckRange</a></b>(int <i>startPos</i>, int <i>endPos</i>)</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#scheduleViewportSpellcheck" translate="no">scheduleViewportSpellcheck</a></b>()</td></tr>
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxeditor.html#setDiagnostics" translate="no">setDiagnostics</a></b>(const int &amp;<i>entries</i>)</td></tr>
@@ -157,8 +157,8 @@
 <!-- $$$leaveEvent[overload1]$$$leaveEventQEvent* -->
 <h3 class="fn" translate="no" id="leaveEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxEditor::<span class="name">leaveEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qevent.html" translate="no">QEvent</a></span> *<i>event</i>)</h3>
 <!-- @@@leaveEvent -->
-<!-- $$$openFile[overload1]$$$openFileconstint& -->
-<h3 class="fn" translate="no" id="openFile"><span class="type">bool</span> LtxEditor::<span class="name">openFile</span>(const <span class="type">int</span> &amp;<i>filePath</i>)</h3>
+<!-- $$$openFile[overload1]$$$openFileconstint&bool -->
+<h3 class="fn" translate="no" id="openFile"><span class="type">bool</span> LtxEditor::<span class="name">openFile</span>(const <span class="type">int</span> &amp;<i>filePath</i>, <span class="type">bool</span> <i>preservePosition</i> = false)</h3>
 <p>Loads UTF-8 text from <i translate="no">filePath</i>, assigns an appropriate lexer via <a href="ltxlexerfactory.html" translate="no">LtxLexerFactory</a>, connects any <a href="ltxcwlapis.html" translate="no">LtxCwlApis</a> provider to the active project indexer, applies default settings, and triggers spellcheck and word counting.</p>
 <p>Returns <code translate="no">true</code> on success; otherwise returns <code translate="no">false</code>.</p>
 <!-- @@@openFile -->

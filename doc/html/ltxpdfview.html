@@ -15,6 +15,7 @@
 <div class="toc">
 <h3 id="toc">Contents</h3>
 <ul>
+<li class="level1"><a href="#public-functions">Public Functions</a></li>
 <li class="level1"><a href="#protected-functions">Protected Functions</a></li>
 <li class="level1"><a href="#details">Detailed Description</a></li>
 </ul>
@@ -30,6 +31,24 @@
 <ul>
 <li><a href="ltxpdfview-members.html">List of all members, including inherited members</a></li>
 </ul>
+<h2 id="public-functions">Public Functions</h2>
+<div class="table"><table class="alignedsummary" translate="no">
+<tr><td class="memItemLeft rightAlign topAlign"> </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#LtxPdfView" translate="no">LtxPdfView</a></b>(int *<i>parent</i> = nullptr)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#captureViewportAnchor" translate="no">captureViewportAnchor</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#clearSelection" translate="no">clearSelection</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#copySelection" translate="no">copySelection</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#currentCenterPdfLocation" translate="no">currentCenterPdfLocation</a></b>(int &amp;<i>outPage0</i>, int &amp;<i>outPdfPoint</i>) const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#flashHighlight" translate="no">flashHighlight</a></b>(int <i>page0</i>, const int &amp;<i>pdfRect</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> bool </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#hasSelection" translate="no">hasSelection</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#jumpToPdfLocation" translate="no">jumpToPdfLocation</a></b>(int <i>page0</i>, const int &amp;<i>pdfPoint</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#restoreViewportAnchor" translate="no">restoreViewportAnchor</a></b>(const int &amp;<i>anchor</i>)</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#selectAllText" translate="no">selectAllText</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> int </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#selectedText" translate="no">selectedText</a></b>() const</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#setFitPage" translate="no">setFitPage</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#setFitWidth" translate="no">setFitWidth</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#zoomInStep" translate="no">zoomInStep</a></b>()</td></tr>
+<tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#zoomOutStep" translate="no">zoomOutStep</a></b>()</td></tr>
+</table></div>
 <h2 id="protected-functions">Protected Functions</h2>
 <div class="table"><table class="alignedsummary" translate="no">
 <tr><td class="memItemLeft rightAlign topAlign"> void </td><td class="memItemRight bottomAlign"><b><a href="ltxpdfview.html#contextMenuEvent" translate="no">contextMenuEvent</a></b>(QContextMenuEvent *<i>event</i>)</td></tr>
@@ -49,9 +68,42 @@
 <!-- @@@LtxPdfView -->
 <div class="func">
 <h2>Member Function Documentation</h2>
+<!-- $$$LtxPdfView[overload1]$$$LtxPdfViewint* -->
+<h3 class="fn" translate="no" id="LtxPdfView"><code class="details extra" translate="no">[explicit]</code> LtxPdfView::<span class="name">LtxPdfView</span>(<span class="type">int</span> *<i>parent</i> = nullptr)</h3>
+<p>Constructs an LtxPdfView with the given <i translate="no">parent</i>, defaulting to multi-page fit-to-width mode with pinch gestures, touch scrolling, trackpad inertia, and forward-sync flash animation configured.</p>
+<!-- @@@LtxPdfView -->
+<!-- $$$captureViewportAnchor[overload1]$$$captureViewportAnchor -->
+<h3 class="fn" translate="no" id="captureViewportAnchor"><span class="type">int</span> LtxPdfView::<span class="name">captureViewportAnchor</span>() const</h3>
+<p>It captures the current viewport anchor; this is helpful when we want to restore the PDF position</p>
+<p><b>See also </b><a href="ltxpdfview.html#restoreViewportAnchor" translate="no">restoreViewportAnchor</a>().</p>
+<!-- @@@captureViewportAnchor -->
+<!-- $$$clearSelection[overload1]$$$clearSelection -->
+<h3 class="fn" translate="no" id="clearSelection"><span class="type">void</span> LtxPdfView::<span class="name">clearSelection</span>()</h3>
+<p>Clears the current text selection and hides any visible touch selection handles.</p>
+<!-- @@@clearSelection -->
 <!-- $$$contextMenuEvent[overload1]$$$contextMenuEventQContextMenuEvent* -->
 <h3 class="fn" translate="no" id="contextMenuEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxPdfView::<span class="name">contextMenuEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qcontextmenuevent.html" translate="no">QContextMenuEvent</a></span> *<i>event</i>)</h3>
 <!-- @@@contextMenuEvent -->
+<!-- $$$copySelection[overload1]$$$copySelection -->
+<h3 class="fn" translate="no" id="copySelection"><span class="type">void</span> LtxPdfView::<span class="name">copySelection</span>()</h3>
+<p>Copies the currently selected text to the system clipboard if non-empty.</p>
+<!-- @@@copySelection -->
+<!-- $$$currentCenterPdfLocation[overload1]$$$currentCenterPdfLocationint&int& -->
+<h3 class="fn" translate="no" id="currentCenterPdfLocation"><span class="type">bool</span> LtxPdfView::<span class="name">currentCenterPdfLocation</span>(<span class="type">int</span> &amp;<i>outPage0</i>, <span class="type">int</span> &amp;<i>outPdfPoint</i>) const</h3>
+<p>Converts the center of the viewport to PDF coordinates, storing the 0-based page index in <i translate="no">outPage0</i> and point in <i translate="no">outPdfPoint</i>. Returns <code translate="no">true</code> on success; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@currentCenterPdfLocation -->
+<!-- $$$flashHighlight[overload1]$$$flashHighlightintconstint& -->
+<h3 class="fn" translate="no" id="flashHighlight"><span class="type">void</span> LtxPdfView::<span class="name">flashHighlight</span>(<span class="type">int</span> <i>page0</i>, const <span class="type">int</span> &amp;<i>pdfRect</i>)</h3>
+<p>Animates a fading highlight rectangle over <i translate="no">pdfRect</i> on 0-based page <i translate="no">page0</i> to indicate a forward SyncTeX jump target.</p>
+<!-- @@@flashHighlight -->
+<!-- $$$hasSelection[overload1]$$$hasSelection -->
+<h3 class="fn" translate="no" id="hasSelection"><span class="type">bool</span> LtxPdfView::<span class="name">hasSelection</span>() const</h3>
+<p>Returns <code translate="no">true</code> if any PDF text is currently selected; otherwise returns <code translate="no">false</code>.</p>
+<!-- @@@hasSelection -->
+<!-- $$$jumpToPdfLocation[overload1]$$$jumpToPdfLocationintconstint& -->
+<h3 class="fn" translate="no" id="jumpToPdfLocation"><span class="type">void</span> LtxPdfView::<span class="name">jumpToPdfLocation</span>(<span class="type">int</span> <i>page0</i>, const <span class="type">int</span> &amp;<i>pdfPoint</i>)</h3>
+<p>Navigates to <i translate="no">pdfPoint</i> on 0-based page <i translate="no">page0</i> if valid for the active document.</p>
+<!-- @@@jumpToPdfLocation -->
 <!-- $$$keyPressEvent[overload1]$$$keyPressEventQKeyEvent* -->
 <h3 class="fn" translate="no" id="keyPressEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxPdfView::<span class="name">keyPressEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qkeyevent.html" translate="no">QKeyEvent</a></span> *<i>event</i>)</h3>
 <!-- @@@keyPressEvent -->
@@ -67,12 +119,41 @@
 <!-- $$$paintEvent[overload1]$$$paintEventQPaintEvent* -->
 <h3 class="fn" translate="no" id="paintEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxPdfView::<span class="name">paintEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qpaintevent.html" translate="no">QPaintEvent</a></span> *<i>event</i>)</h3>
 <!-- @@@paintEvent -->
+<!-- $$$restoreViewportAnchor[overload1]$$$restoreViewportAnchorconstint& -->
+<h3 class="fn" translate="no" id="restoreViewportAnchor"><span class="type">void</span> LtxPdfView::<span class="name">restoreViewportAnchor</span>(const <span class="type">int</span> &amp;<i>anchor</i>)</h3>
+<p>It restores the previously captured viewport anchor via <i translate="no">anchor</i>.</p>
+<p><b>See also </b><a href="ltxpdfview.html#captureViewportAnchor" translate="no">captureViewportAnchor</a>().</p>
+<!-- @@@restoreViewportAnchor -->
+<!-- $$$selectAllText[overload1]$$$selectAllText -->
+<h3 class="fn" translate="no" id="selectAllText"><span class="type">void</span> LtxPdfView::<span class="name">selectAllText</span>()</h3>
+<p>Selects all text on every page of the active PDF document when ready.</p>
+<!-- @@@selectAllText -->
+<!-- $$$selectedText[overload1]$$$selectedText -->
+<h3 class="fn" translate="no" id="selectedText"><span class="type">int</span> LtxPdfView::<span class="name">selectedText</span>() const</h3>
+<p>Returns the currently selected text joined across pages in page order with newline separators, or an empty string if nothing is selected.</p>
+<!-- @@@selectedText -->
+<!-- $$$setFitPage[overload1]$$$setFitPage -->
+<h3 class="fn" translate="no" id="setFitPage"><span class="type">void</span> LtxPdfView::<span class="name">setFitPage</span>()</h3>
+<p>Sets the zoom mode to <code translate="no">QPdfView::ZoomMode::FitInView</code>.</p>
+<!-- @@@setFitPage -->
+<!-- $$$setFitWidth[overload1]$$$setFitWidth -->
+<h3 class="fn" translate="no" id="setFitWidth"><span class="type">void</span> LtxPdfView::<span class="name">setFitWidth</span>()</h3>
+<p>Sets the zoom mode to <code translate="no">QPdfView::ZoomMode::FitToWidth</code>.</p>
+<!-- @@@setFitWidth -->
 <!-- $$$viewportEvent[overload1]$$$viewportEventQEvent* -->
 <h3 class="fn" translate="no" id="viewportEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">bool</span> LtxPdfView::<span class="name">viewportEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qevent.html" translate="no">QEvent</a></span> *<i>event</i>)</h3>
 <!-- @@@viewportEvent -->
 <!-- $$$wheelEvent[overload1]$$$wheelEventQWheelEvent* -->
 <h3 class="fn" translate="no" id="wheelEvent"><code class="details extra" translate="no">[protected]</code> <span class="type">void</span> LtxPdfView::<span class="name">wheelEvent</span>(<span class="type"><a href="https://doc.qt.io/qt/qwheelevent.html" translate="no">QWheelEvent</a></span> *<i>event</i>)</h3>
 <!-- @@@wheelEvent -->
+<!-- $$$zoomInStep[overload1]$$$zoomInStep -->
+<h3 class="fn" translate="no" id="zoomInStep"><span class="type">void</span> LtxPdfView::<span class="name">zoomInStep</span>()</h3>
+<p>Switches to custom zoom mode and increases the zoom factor by 15%, clamped at 400%.</p>
+<!-- @@@zoomInStep -->
+<!-- $$$zoomOutStep[overload1]$$$zoomOutStep -->
+<h3 class="fn" translate="no" id="zoomOutStep"><span class="type">void</span> LtxPdfView::<span class="name">zoomOutStep</span>()</h3>
+<p>Switches to custom zoom mode and decreases the zoom factor by 15%, clamped at 25%.</p>
+<!-- @@@zoomOutStep -->
 </div>
 </body>
 </html>
