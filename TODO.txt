@@ -1,0 +1,9 @@
+Bugs:
+  - Saving file: always reaching to the topmost of the file while moving the cursor to the bottom of the file instead of staying as is (viewport + cursor)
+  - PDF after 'big' compilation (eg appendages of a few tens of pages): only travels relative to the scroll bar's delta instead of staying where the original page is; the original stuff to be working on (supposed) is that we need to fix the page number, most ideally the current viewport position no matter how many pages have been added or changed in terms of content; the only exception is when the pre-compilation viewport is on the page exceeding the total number of page post-copmiled (let say an outrageous removal of content) only then can we fall back to the last page
+  - Loading (no template; 'open directory Ctrl+O') project: does not automatically update the main tex file even if immediately after the creation of the project/ loading of an empty directory and the users manually adds one tex file by themselves
+  - Somehow the copy/pasting functions in log drawer do not work via shortcut, must be triggered by context menus or so (mostly due to conflicts with the editor), so do the shortcuts in the pdf widget or so, which would be quite annoying. I suggest doing so based on the current focused widget or what.
+
+Features:
+  - Can implement a manager-ish instance in compile/ as well as a dialog-lik widget in dialogs/ to handle not latex compilation per se but instead the TinyTeX itself (eg most notably the constant update: tlmgr needs to be updated etc! run tlmgr update --self. Sometimes even doing so won't settle the issue, let alone the sheer locating for the tlmgr binary being already a nightmare). We can of course have yet another one to handle with these kinds of issues.
+  - Vertical (block etc.) selection?
