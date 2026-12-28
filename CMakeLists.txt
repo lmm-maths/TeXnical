@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(TeXnical VERSION 0.7.0 LANGUAGES C CXX)
+project(TeXnical VERSION 0.7.1 LANGUAGES C CXX)
 
 if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
     set(TEXNICAL_OS "win32")
@@ -27,9 +27,9 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets Network Pdf PdfWidgets Concurrent)
 set(TEXNICAL_RESOURCES
     "${CMAKE_CURRENT_LIST_DIR}/rsc/TeXnical.qrc")
 
-# if (WIN32)
-#     list(APPEND TEXNICAL_RESOURCES "${CMAKE_CURRENT_LIST_DIR}/rsc/TeXnical.rc")
-# endif ()
+if (WIN32)
+    list(APPEND TEXNICAL_RESOURCES "${CMAKE_CURRENT_LIST_DIR}/rsc/TeXnical.rc")
+endif ()
 
 qt_add_executable(TeXnical
     MANUAL_FINALIZATION

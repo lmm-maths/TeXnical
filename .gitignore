@@ -1,5 +1,7 @@
 bin/*
 build/*
+dist/*
+install/*
 scripts/*
 .qtcreator/*
 .vscode/*
