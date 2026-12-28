@@ -13,7 +13,7 @@
 
 #define LTX_VERSION_MAJOR 0
 #define LTX_VERSION_MINOR 7
-#define LTX_VERSION_PATCH 0
+#define LTX_VERSION_PATCH 1
 
 #define DEF_SETTINGS QSettings settings
 #define INIT_SETTINGS(key, val) settings.setValue(key, settings.value(key, val))
